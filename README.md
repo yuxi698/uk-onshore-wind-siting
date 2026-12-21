@@ -1,50 +1,123 @@
-# UK onshore wind siting
+# Where should the UK add 10 GW of onshore wind?
 
-This project screens the UK for twenty 500 MW wind projects. It combines a 1 km suitability index, a land requirement of 100 km² per project and discounted cash flows. The locations are search areas for further investigation. A second selection tests whether the full area can form one edge-connected parcel.
+This study selects twenty survey areas in Great Britain from a UK-wide land screen. The question is whether each 500 MW project can cover its own costs while respecting land, spacing and network concentration limits. The national screen includes Northern Ireland. Comparable grid supply point data cover Great Britain only.
 
-## Run the analysis
+[View the twenty sites and cash flows](sites.csv) · [Download the results](reference.zip) · [Read the source notes](SOURCES.md)
 
-Download **Code → Download ZIP**, extract the repository and open a terminal in the extracted folder. Use a fresh Python 3.12 environment. The scripts were tested on Windows with Python 3.12.9. The input archive is part of the repository. No login, API key or separate data download is required for the default run.
+![Proposed survey areas with project NPVs, local footprints and transmission corridors](shortlist.png)
 
-```text
+| Geographic choice | Generation, TWh/year | CAPEX, £bn | Revenue, £bn/year | NPV, £bn | LCOE, £/MWh | Positive projects |
+|---|---:|---:|---:|---:|---:|---:|
+| Initial connected ranking | 29.36 | 18.05 | 2.12 | 0.93 | 69.38 | 15 |
+| Four replacements | 30.09 | 18.15 | 2.17 | 1.40 | 68.02 | 19 |
+| Proposed allocation | 30.81 | 18.47 | 2.23 | 1.66 | 67.35 | 20 |
+
+All three rows price routes at 1.25 times straight-line distance to a screened grid supply point (GSP) and use £72.24/MWh for 25 years. The proposed design allows six sites per zone. Limits of four or five allow at most 18 or 19 individually profitable projects under the new filters. The financial advantage includes that change in policy.
+
+The household and bird screens led to revised turbine positions within the same twenty footprints. Of 2,380 initial coordinates, 56 recur in the same project. The refined geometry has 2,380 machines with a minimum spacing of 632 m. Eight preliminary positions intersected The Wash SPA. None remain inside it. Special Protection Areas can affect birds well beyond their boundaries.
+
+Under the 2025 generation pattern, simulated output earns 88.06% of the average APXMIDP index price. At a time-average £72.24/MWh, the resulting real NPV is £1.42bn if only years 21–25 are indexed and −£1.27bn if all years are indexed. This test isolates timing and does not forecast future prices.
+
+The weakest project has a £4.46m margin at the footprint mean and £1.78m under turbine-level sampling. An extra 2.15 km of overhead line would absorb the footprint-based margin. With unpaid losses of 0.5% outside Scotland, the portfolio breaks even at 13.73% Scottish curtailment. All twenty areas require consent, on-site measurements, ecology and access surveys, and firm transmission offers.
+
+The full-market case leaves an annual gap of £115.34m across the portfolio or £138.81m if each project must break even separately. The calculation discounts constant annual payments at 7.6% over 25 years. In **outputs/evidence/support.csv**, years_paid is the duration of the hypothetical payment, with 25 years of generation in every case. The rate per MWh uses total portfolio generation even for the separate rule. Actual support payments would depend on the contract terms and future market prices.
+
+## Existing wind capacity
+
+[Map of onshore projects by stage](register.png) · [Matched density maps](density.png) · [Project coordinates and capacities](onshore.csv)
+
+The onshore file retains 1,509 distinct REPD IDs, including 90 records without rated capacity and five without coordinates. Empty fields are missing values. Stages 01 and 09 supply exploratory comparisons. Use stage 22 for the report maps. The stage 22 map shows all 1,504 located records with a separate overlay for two documented centres and two indicative proxies. [See the location sources](location_audit.csv). The resulting 1,508 points can overlap. UK planned capacity with a known rating totals 18.53 GW, including 7.50 GW with consent awaiting construction. Project phases and repowering make these gross figures unsuitable for estimating net additions.
+
+The 25 km grid contains all operating points, including those in coastal cells. Eight offshore cells and 25 onshore cells hold half the corresponding national capacity. The ordering holds across 12 combinations of origin and size, and when adding construction projects. Relative to occupied cells, those counts represent 25% offshore and 10% onshore. The smaller offshore count coexists with greater concentration within the occupied onshore grid. Both results survive all 12 grid definitions. The registered points do not map the land or sea area leased.
+
+## How preferences affect selection
+
+For fixed footprints, all 300 perturbations admit the original 20 choices. The optimum under the union of eligible variants limits what any draw can earn. The original portfolio reaches that value. Giving half the weight to population and landscape together changes two footprints, reducing NPV by £10.03m. The alternatives share 89 and 91 of the original 100 cells. The detailed checks for the baseline layouts do not carry over to these altered boundaries.
+
+## Evidence from British studies
+
+On the same physical and financial screens, AHP and TOPSIS retain the same twenty choices when each admits 8,895 variants. With a tighter quota of 7,281, the upper bounds fall to seventeen sites under AHP and nineteen under TOPSIS. For the original twenty, an annual production decline of 0.85% erases the fixed-price portfolio NPV. Re-optimising for a 0.5% decline admits at most twelve positive projects. The historical UK decline is a sensitivity assumption.
+
+Using the 2025 embedded solar profile, an equal-energy comparison requires 34.26 GW of solar or 10 GW of proposed wind. Over the 876 half-hours of highest adjusted demand, average power is 2.56 GW and 4.43 GW respectively. Neither figure measures firm capacity. The generic PV LCOE and the wind portfolio cost have different scopes. Using the generic onshore wind cost reverses the apparent ranking.
+
+Use the [reference archive](reference.zip) for the figures and the following tables in comparison/. The same tables are rebuilt in outputs/comparison/.
+
+| File | Question |
+|---|---|
+| rank_audit.csv, rankings.csv, certificates.csv | How much does changing a ranking method or a threshold matter? |
+| ageing.csv | How fast can annual generation decline before fixed-price NPV reaches zero? |
+| decisions.csv, planning_country.csv | Do national associations between project size and permission persist by country? |
+| mesh.csv, repair.csv | Do placement order and survey grid origin affect the layout? |
+| peak.csv, technology.csv | What would the alternative solar profile supply in the same high-demand periods? |
+| joint.csv | What happens when export constraints and market prices coincide? In extra_mw, −1 is the control without the boundary constraint. |
+
+## Run locally
+
+Extract the project to a new directory. From that directory run the following in a fresh 64-bit Python 3.12 environment. Tests used Windows and the pinned dependencies.
+
+~~~text
 python -m pip install -r requirements.txt
 python run.py
-```
+python run.py --check
+~~~
 
-The first run checks the SHA-256 digest of [inputs.zip](inputs.zip) and extracts missing files. Each stage writes a log in outputs/. The runner stops at the first error. A complete run on the reference machine takes a few minutes. On another machine, font substitution and small numerical differences around tied scores may occur. To recheck the completed run, use `python run.py --check`.
+The calculation runs offline after installation and takes several minutes. It creates outputs/logs and stops on a failed check. Disconnected spatial weights can occur around islands. Use the check command alone for an existing complete run. To repeat the allocation and subsequent analysis after a completed upstream run, use `python run.py --from-step 15`. Run a fresh copy after changing an input archive.
 
-[Download the reference results](results.zip) for the maps, tables, selection masks and summary logs. Unzip these in a separate folder to compare with a new run. The main tables are 04_sites.csv, 05_finance_portfolio.csv, 05_extra_cases.csv, 06_footprints.csv and 07_connected.csv in outputs/tables.
+## Read the outputs
 
-| Stage | Calculation | Expected result |
-|---|---|---|
-| [01](01_explore_existing.py) | Existing wind and spatial autocorrelation | 785 operating onshore entries, global Moran's I 0.247 |
-| [02b](02b_validate_yield.py) | Compare the seasonal modern-turbine model with twelve farms | Mean absolute error 5.2 percentage points |
-| [03](03_ahp_suitability.py) | Column-normalised AHP and suitability | 35,598 eligible cells, 4,697 scoring at least 3.5 |
-| [04](04_select_sites.py) | Greedy 10 km neighbourhood selection and alternatives | 11 English, 8 Scottish and 1 Welsh centre |
-| [04b](04b_robustness.py) | 300 perturbed matrices and TOPSIS | 18.8 nearby matches on average at 20 km |
-| [05](05_finance.py) | Portfolio valuation and 10,000 simulations | NPV £2.37bn, LCOE £65.12/MWh before curtailment |
-| [06](06_audit.py) | Independent cash flow and footprint checks | 2,000 distinct cells. Median largest connected block 57 km² |
-| [07](07_connected.py) | Edge-connected alternative | 20 connected sites. NPV £1.78bn |
+* **outputs/context** contains Figures 1, 2 and F2, onshore.csv, the four UK nations by development stage, missing-data audit and grid tests. For each grid, half_cells is the smallest number of cells needed to reach 50% of MW. The east and north shifts are fractions of cell width. The grid tables identify cells by their south-west corner.
+* **outputs/robustness** contains Figure A3, draws.csv, preferences.csv and six fixed-catalogue allocation tests. Compare variants by catalogue ID. The two substitute footprints are identified in substitutions.csv. Pass thresholds are evaluated before rounding. The pass_285 case requires eligibility under at least 285 of 300 draws. The mean_score column of the pass and union solutions stores the corresponding order statistic.
 
-## What the data support
 
-The default run starts with a frozen, processed screen. It regenerates the REPD maps, farm comparison, indices, locations, finance, sensitivity tests and connected layout. The original national screening and wind preparation in [02](02_build_criteria.py) is included for inspection. Its reference tables and Figures 3, 4 and A1 are supplied with the results. The raw course wind file, original protected area polygons and individual exclusion rasters are excluded. Rebuilding the raw layers requires independently obtained inputs, including the course wind dataset and an authorised protected-area extract. Do not run 00 or 02 for normal reproduction.
+Start with [the 20-row register](sites.csv). It contains the original financial benchmark and separate tests of site sampling and market exposure. All project NPVs in this register are in £m. **outputs/evidence/layout.csv** is the refined layout. The earlier layout under outputs/recommended is an intermediate check on the original lattice. Both are illustrative.
 
-* Coordinates use British National Grid (EPSG:27700). Each cell is 1 km square. The grid origin is 0 m east, 1,230,000 m north, with row numbers increasing southwards.
-* The compact model archive holds the combined eligibility masks, scores, required environmental summaries, wind variants and existing farm samples. Continuous fields outside the relevant eligible cells or farm samples may be zero-filled for file size. Use the appropriate eligibility mask. The reduced archive cannot be used to relax the original exclusions.
-* Table 04_sensitivity reports grid distance from the search centre to a rasterised line. Financial estimates use footprint centroid to vector line. Site IDs are local to each portfolio. Compare row and column when matching across portfolios.
-* Selection is greedy. The regional limits are a diversification choice. A nearby match need not have the original footprint. The 300 draws use seed 42 and the financial draws use seed 7. The accelerated order statistic is checked against full threshold convolution for the first three draws.
-* Base valuation assumes all potential net energy is paid at a fixed benchmark. Alternatives include a 20-year price with a five-year lower-price tail, payment on delivered energy only and a full illustrative cost case. These are scenarios, independent of any particular connection offer.
+| File under outputs/evidence | Interpretation |
+|---|---|
+| layout.csv and packing.csv | Final positions and spacing within each footprint |
+| context.csv | Occupied postcode exposure, nearest bird designation and road network measures |
+| wake.csv | Directional array losses, power-curve estimates and the turbine-level sampling sensitivity |
+| validation_panel.csv and errors.csv | 79 complete English farm-years and 58 tests using earlier years for calibration |
+| prices.csv, capture_interval.csv and price_sites.csv | Observed and simulated capture ratios, seven-day block resampling and fixed or indexed returns |
+| boundary.csv | SCOTEX exposure with and without two Northumberland sites assigned to Eccles |
+| figures/ | Figures 7, 10, B2, D1 and E3 for the updated analysis |
 
-## Input provenance
+## Find the results
 
-* [DESNZ Renewable Energy Planning Database](https://www.gov.uk/government/publications/renewable-energy-planning-database-quarterly-extract), Q3 2026. Selected fields only. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
-* [ONS Open Geography](https://geoportal.statistics.gov.uk/), UK countries and ITL1, 2025. Contains OS data © Crown copyright and database right 2025. [Natural Earth](https://www.naturalearthdata.com/), 1:10m roads and admin-1, public domain.
-* Transmission geometries and voltage tags derived from the supplied extract, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Aerodromes also use OpenStreetMap. [Turbine curves](https://openenergyplatform.org/database/tables/windturbinelibrary) from the Open Energy Platform turbine library via windpowerlib, ODbL 1.0.
-* Seasonal 5 km course wind inputs and [Global Wind Atlas](https://doi.org/10.1175/BAMS-D-21-0075.1), DTU and World Bank, CC BY 4.0. Derived hub-height wind and capacity factors. [DUKES](https://www.gov.uk/government/statistics/renewable-sources-of-energy-chapter-6-digest-of-united-kingdom-energy-statistics-dukes) Table 6.3 and [NESO annual load factors](https://www.neso.energy/industry-information/charging/tnuos-charges) provide calibration and checks.
-* Copernicus DEM GLO-90, [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221) and [WorldPop](https://www.worldpop.org/) R2025A, 2025, UK. Derived slope, land cover and settlement indicators. GB peat sources are NatureScot, Natural England and DataMapWales. Green Belt uses [Planning Data](https://www.planning.data.gov.uk/dataset/green-belt).
-* UNEP-WCMC and IUCN (2026), [Protected Planet](https://www.protectedplanet.net/), World Database on Protected Areas, UK polygon service consulted December 2026, Cambridge, UK. Only combined analytical results and suitability indicators are provided. Original data remain subject to the [provider's terms](https://www.protectedplanet.net/en/legal).
-* [DESNZ Electricity Generation Costs 2025](https://www.gov.uk/government/publications/electricity-generation-costs-2025), [AR7a results](https://assets.publishing.service.gov.uk/media/698a0dc06da2dee8230a9c3a/contracts-for-difference-AR7a.pdf) and [NESO balancing outturn](https://www.neso.energy/news/balancing-act-part-2-outturn) inform financial scenarios.
+Use **outputs/recommended** for the land allocation and the fixed-price benchmark. The public reference archive contains the same result tables and report figures apart from the individual exclusion masks. It omits large intermediate arrays, draw-level values and some alternative allocations. Extract it separately from any live run.
 
-The analysis is for non-commercial academic use. Source datasets retain their own terms. AI assistance was used in code review, implementation, verification and documentation.
+| File under outputs/recommended | Contents |
+|---|---|
+| portfolio.csv | N01–N20 with WGS84 coordinates, resource, network proxy, exposure and finances |
+| portfolios.csv | Common pricing scenarios for the initial (C), four-change (P), proposed (N) and four-per-zone (Z4) sets |
+| certificates.csv | Feasible project counts, solver bounds, filtering choices and separation |
+| final_cells.npz and layout.csv | Twenty disjoint 100-cell footprints and the preliminary lattice positions |
+| stations.csv | TEC name checks, operator information and deferral scenarios |
+| simulation.csv and paired_draws.csv | Joint spatial errors, 10,000 paired cash flows and results by correlation scale |
+| delivery.csv and loss_thresholds.csv | Three regional and financial comparisons under curtailment |
+| english.csv, transfer.csv and bootstrap.csv | English transfer observations, errors and block-resampled performance |
+| stress.csv and stress_sites.csv | Alternate wind fields and an English common-error scenario |
+| figures/ | Selection charts and earlier comparisons. Use the evidence figures above for the final layout and price test |
+
+**outputs/final** contains the earlier four-change comparison and its upstream candidate catalogue. The C and R labels there identify the initial and replacement projects. **outputs/baseline** documents the original land selection. The new N labels are ordered by decreasing footprint northing.
+
+### Reproduction sequence
+
+1. Stage 01 describes the planning register. Stages 03–04 score suitable land. Stages 07–09 enforce connectivity and test sensitivity. The default run starts with processed national layers.
+2. Stage 10 grows three alternatives at each viable centre. Stage 11 performs buffered spatial validation. Stages 12–14 compare a four-site exchange and analyse Welsh route avoidance.
+3. Stage 15 solves the full binary allocation and counterfactuals with HiGHS via SciPy. For cases labelled count, read the count and bound columns. Financial values of an arbitrary partial selection are not maximised. For profit cases, the objective is in £m and the certificate covers the enumerated alternatives only.
+4. Stage 16 prices each project, checks point spacing across sites and tests transfer to England. Stage 17 draws the initial portfolio charts.
+5. Stage 18 places turbines on the filtered 100 m grid. Stage 19 tests matched annual generation, calculates Jensen wakes and forms capped half-hourly profiles from hourly winds. Stage 20 estimates price and transfer exposure. Stage 21 draws the updated figures. The final check includes site membership, cash flows, spacing, transfer errors, capture values and export stress.
+6. Stage 22 reconciles the wind records and national statistics. Stage 23 uses the stage 15 solver with alternative weights and the original eligible land, project positions test and cash flows.
+
+7. Stage 24 compares selection rules and asset ageing. Stage 25 aligns power, demand, prices and export limits. Stage 26 analyses British planning decisions. Stage 27 samples the siting mesh and retries spacing conflicts. Stage 28 produces Figures A4, B3 and D2.
+
+The optimisation certificate covers the finite initial catalogue. Post-allocation checks refine only the selected sites. The fixed price, adjusted wind yield, market exposure and export stresses are separate counterfactuals. Stage 25 combines price and export losses on a common sample. Adding the losses independently would overstate damage in the Scottish half-export case by £486m.
+
+### Units and assumptions
+
+* **node_npv** is the GSP benchmark in £m. The field **npv** in the full portfolio table is the line-only diagnostic. In portfolios.csv the aggregate NPV is in £bn. **km2** is distance in km to the nearest GSP within 2 km of a qualifying line. **route_km** includes the route allowance.
+* Capacity factors are fractions. Annual output is in GWh. LCOE is £/MWh. The financial model uses 500 MW per project. Each layout represents 119 machines at 4.2 MW, or 499.8 MW.
+* For flat cell ID i, row = i // 660 and column = i % 660. British National Grid cell centres in metres are 1,000 × (column + 0.5) east and 1,230,000 − 1,000 × (row + 0.5) north. Site east/north fields are in km. Layout x/y fields are in metres.
+* The December 2026 input snapshot contains aggregated land indicators. Inputs, assistance and reproduction limits are documented in [SOURCES.md](SOURCES.md). Supported by National Energy SO Open Data.
+
 

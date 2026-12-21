@@ -1,0 +1,126 @@
+site,code,spa_name,km,within2,within5,within10,within20,qualifying
+N01,UK9001171,Caithness Lochs,1.0091,22,99,119,119,Greenland white-fronted goose|Greylag goose|Whooper swan
+N01,UK9001151,Caithness and Sutherland Peatlands,1.0325,9,33,84,119,Black (common) scoter|Black-throated diver|Common greenshank|Dunlin|Eurasian wigeon|European golden plover|Golden eagle|Hen harrier|Merlin|Red-throated diver|Short-eared owl|Wood sandpiper
+N01,UK9001181,North Caithness Cliffs,1.9171,1,19,79,119,Atlantic puffin|Black-legged kittiwake|Common guillemot|Northern fulmar|Peregrine falcon|Razorbill
+N01,UK9001182,East Caithness Cliffs,14.9292,0,0,0,42,Black-legged kittiwake|Common guillemot|European shag|Great black-backed gull|Great cormorant|Herring gull|Northern fulmar|Peregrine falcon|Razorbill
+N01,UK9002141,Hoy,18.3928,0,0,0,9,Arctic skua|Atlantic puffin|Black-legged kittiwake|Common guillemot|Great black-backed gull|Northern fulmar|Peregrine falcon|Red-throated diver
+N01,UK9001131,Pentland Firth Islands,20.7481,0,0,0,0,Arctic tern
+N01,UK9020321,Scapa Flow,21.0314,0,0,0,0,Black-throated diver|Common eider|European shag|Great northern diver|Long-tailed duck|Red-breasted merganser|Red-throated diver|Slavonian grebe
+N01,UK9002891,Switha,25.7222,0,0,0,0,Barnacle goose
+N02,UK9020292,Darnaway and Lethen Forest,4.5354,0,2,53,119,Western capercaillie
+N02,UK9001691,Loch Flemington,5.9787,0,0,20,69,Slavonian grebe
+N02,UK9020297,Anagach Woods,6.3775,0,0,24,82,Western capercaillie
+N02,UK9001801,Craigmore Wood,8.0841,0,0,9,71,Western capercaillie
+N02,UK9020313,Moray Firth,9.5911,0,0,3,67,Black (common) scoter|Common eider|Common goldeneye|European shag|Great northern diver|Greater scaup|Long-tailed duck|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N02,UK9001624,Inner Moray Firth,9.5922,0,0,2,60,Common goldeneye|Common redshank|Common tern|Eurasian curlew|Eurasian oystercatcher|Eurasian teal|Eurasian wigeon|Goosander|Great cormorant|Greater scaup|Greylag goose|Osprey|Red-breasted merganser
+N02,UK9002561,Abernethy Forest,9.8442,0,0,1,60,Osprey|Scottish crossbill|Western capercaillie
+N02,UK9002581,Kinveachy Forest,10.5808,0,0,0,67,Scottish crossbill|Western capercaillie
+N02,UK9001625,Moray and Nairn Coast,10.6991,0,0,0,68,Bar-tailed godwit|Common redshank|Dunlin|Eurasian oystercatcher|Eurasian wigeon|Greylag goose|Osprey|Pink-footed goose|Red-breasted merganser
+N02,UK9002751,Loch Vaa,12.798,0,0,0,37,Slavonian grebe
+N02,UK9020308,Cairngorms Massif,14.9991,0,0,0,30,Golden eagle
+N02,UK9002241,Cairngorms,16.9826,0,0,0,13,Eurasian dotterel|Golden eagle|Merlin|Osprey|Peregrine falcon|Scottish crossbill|Western capercaillie
+N02,UK9001554,Loch Ashie,20.6471,0,0,0,0,Slavonian grebe
+N02,UK9001623,Cromarty Firth,20.8277,0,0,0,0,Bar-tailed godwit|Common redshank|Common tern|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|Greater scaup|Greylag goose|Northern pintail|Osprey|Red-breasted merganser|Whooper swan|red knot
+N02,UK9001551,Loch Ruthven,24.3049,0,0,0,0,Slavonian grebe
+N02,UK9002231,River Spey - Insh Marshes,25.7244,0,0,0,0,Eurasian wigeon|Hen harrier|Osprey|Spotted crake|Whooper swan|Wood sandpiper
+N03,UK9002811,Tips of Corsemaul and Tom Mor,1.0045,18,67,117,119,Mew gull
+N03,UK9001625,Moray and Nairn Coast,15.1985,0,0,0,23,Bar-tailed godwit|Common redshank|Dunlin|Eurasian oystercatcher|Eurasian wigeon|Greylag goose|Osprey|Pink-footed goose|Red-breasted merganser
+N03,UK9020313,Moray Firth,18.4424,0,0,0,3,Black (common) scoter|Common eider|Common goldeneye|European shag|Great northern diver|Greater scaup|Long-tailed duck|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N03,UK9020308,Cairngorms Massif,23.5433,0,0,0,0,Golden eagle
+N03,UK9002201,Loch Spynie,26.0032,0,0,0,0,Greylag goose
+N03,UK9020297,Anagach Woods,26.8312,0,0,0,0,Western capercaillie
+N03,UK9002241,Cairngorms,28.0568,0,0,0,0,Eurasian dotterel|Golden eagle|Merlin|Osprey|Peregrine falcon|Scottish crossbill|Western capercaillie
+N03,UK9002791,Muir of Dinnet,28.8942,0,0,0,0,Greylag goose
+N04,UK9020316,Outer Firth of Forth and St Andrews Bay Complex,2.2188,0,13,38,119,Arctic tern|Atlantic puffin|Black (common) scoter|Black-headed gull|Black-legged kittiwake|Common eider|Common goldeneye|Common guillemot|Common tern|European shag|Herring gull|Little gull|Long-tailed duck|Manx shearwater|Mew gull|Northern gannet|Razorbill|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N04,UK9004411,Firth of Forth,2.6649,0,13,52,119,Bar-tailed godwit|Black (common) scoter|Common eider|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|European golden plover|Great cormorant|Great crested grebe|Greater scaup|Grey plover|Long-tailed duck|Mallard|Northern lapwing|Pink-footed goose|Red knot|Red-breasted merganser|Red-throated diver|Ringed plover|Ruddy turnstone|Sandwich tern|Slavonian grebe|Velvet scoter
+N04,UK9004171,Forth Islands,9.3341,0,0,2,86,Arctic tern|Atlantic puffin|Black-legged kittiwake|Common guillemot|Common tern|European shag|Great cormorant|Herring gull|Lesser black-backed gull|Northern gannet|Razorbill|Roseate tern|Sandwich tern
+N04,UK9004241,Fala Flow,9.5795,0,0,1,79,Pink-footed goose
+N04,UK9004271,St Abb's Head to Fast Castle,11.6716,0,0,0,32,Black-legged kittiwake|Common guillemot|European shag|Herring gull|Razorbill
+N04,UK9004281,Greenlaw Moor,13.5093,0,0,0,32,Pink-footed goose
+N04,UK9004231,Gladhouse Reservoir,23.6337,0,0,0,0,Pink-footed goose
+N04,UK9004451,"Imperial Dock Lock, Leith",27.0749,0,0,0,0,Common tern
+N05,UK9004231,Gladhouse Reservoir,1.0035,18,65,94,119,Pink-footed goose
+N05,UK9004241,Fala Flow,1.0203,9,37,62,119,Pink-footed goose
+N05,UK9004411,Firth of Forth,12.0806,0,0,0,89,Bar-tailed godwit|Black (common) scoter|Common eider|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|European golden plover|Great cormorant|Great crested grebe|Greater scaup|Grey plover|Long-tailed duck|Mallard|Northern lapwing|Pink-footed goose|Red knot|Red-breasted merganser|Red-throated diver|Ringed plover|Ruddy turnstone|Sandwich tern|Slavonian grebe|Velvet scoter
+N05,UK9020316,Outer Firth of Forth and St Andrews Bay Complex,12.2026,0,0,0,86,Arctic tern|Atlantic puffin|Black (common) scoter|Black-headed gull|Black-legged kittiwake|Common eider|Common goldeneye|Common guillemot|Common tern|European shag|Herring gull|Little gull|Long-tailed duck|Manx shearwater|Mew gull|Northern gannet|Razorbill|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N05,UK9004251,Westwater,12.9346,0,0,0,52,Pink-footed goose
+N05,UK9004451,"Imperial Dock Lock, Leith",17.3749,0,0,0,14,Common tern
+N05,UK9004171,Forth Islands,18.6155,0,0,0,6,Arctic tern|Atlantic puffin|Black-legged kittiwake|Common guillemot|Common tern|European shag|Great cormorant|Herring gull|Lesser black-backed gull|Northern gannet|Razorbill|Roseate tern|Sandwich tern
+N05,UK9004281,Greenlaw Moor,27.153,0,0,0,0,Pink-footed goose
+N06,UK9004251,Westwater,1.0295,13,50,106,119,Pink-footed goose
+N06,UK9004231,Gladhouse Reservoir,7.1379,0,0,8,85,Pink-footed goose
+N06,UK9004411,Firth of Forth,13.1053,0,0,0,38,Bar-tailed godwit|Black (common) scoter|Common eider|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|European golden plover|Great cormorant|Great crested grebe|Greater scaup|Grey plover|Long-tailed duck|Mallard|Northern lapwing|Pink-footed goose|Red knot|Red-breasted merganser|Red-throated diver|Ringed plover|Ruddy turnstone|Sandwich tern|Slavonian grebe|Velvet scoter
+N06,UK9020316,Outer Firth of Forth and St Andrews Bay Complex,13.5801,0,0,0,30,Arctic tern|Atlantic puffin|Black (common) scoter|Black-headed gull|Black-legged kittiwake|Common eider|Common goldeneye|Common guillemot|Common tern|European shag|Herring gull|Little gull|Long-tailed duck|Manx shearwater|Mew gull|Northern gannet|Razorbill|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N06,UK9004171,Forth Islands,14.4429,0,0,0,24,Arctic tern|Atlantic puffin|Black-legged kittiwake|Common guillemot|Common tern|European shag|Great cormorant|Herring gull|Lesser black-backed gull|Northern gannet|Razorbill|Roseate tern|Sandwich tern
+N06,UK9004451,"Imperial Dock Lock, Leith",16.1337,0,0,0,10,Common tern
+N06,UK9004241,Fala Flow,19.3697,0,0,0,1,Pink-footed goose
+N06,UK9004441,Slamannan Plateau,27.6928,0,0,0,0,Taiga bean goose
+N07,UK9006011,Lindisfarne,1.0062,14,59,118,119,Bar-tailed godwit|Black (common) scoter|Common eider|Common redshank|Common shelduck|Dunlin|Eurasian wigeon|European golden plover|Grey plover|Greylag goose|Light-bellied brent goose|Little tern|Long-tailed duck|Red-breasted merganser|Ringed plover|Roseate tern|Sanderling|Whooper swan
+N07,UK9020325,Northumberland Marine,1.0374,11,59,116,119,Arctic tern|Atlantic puffin|Common guillemot|Common tern|Little tern|Roseate tern|Sandwich tern
+N07,UK9006131,Northumbria Coast,1.0566,3,28,99,119,Arctic tern|Little tern|Purple sandpiper|Ruddy turnstone
+N07,UK9006041,Holburn Lake & Moss,1.0683,8,35,79,119,Greylag goose
+N07,UK9006021,Farne Islands,11.5164,0,0,0,50,Arctic tern|Common guillemot|Common tern|Roseate tern|Sandwich tern
+N07,UK9004271,St Abb's Head to Fast Castle,16.3432,0,0,0,13,Black-legged kittiwake|Common guillemot|European shag|Herring gull|Razorbill
+N07,UK9004291,Din Moss - Hoselaw Loch,16.9853,0,0,0,19,Greylag goose|Pink-footed goose
+N07,UK9020316,Outer Firth of Forth and St Andrews Bay Complex,18.3405,0,0,0,4,Arctic tern|Atlantic puffin|Black (common) scoter|Black-headed gull|Black-legged kittiwake|Common eider|Common goldeneye|Common guillemot|Common tern|European shag|Herring gull|Little gull|Long-tailed duck|Manx shearwater|Mew gull|Northern gannet|Razorbill|Red-breasted merganser|Red-throated diver|Slavonian grebe|Velvet scoter
+N07,UK9004281,Greenlaw Moor,22.3313,0,0,0,0,Pink-footed goose
+N08,UK9006041,Holburn Lake & Moss,1.686,1,16,52,119,Greylag goose
+N08,UK9004291,Din Moss - Hoselaw Loch,6.2992,0,0,14,70,Greylag goose|Pink-footed goose
+N08,UK9020325,Northumberland Marine,7.2625,0,0,14,113,Arctic tern|Atlantic puffin|Common guillemot|Common tern|Little tern|Roseate tern|Sandwich tern
+N08,UK9006011,Lindisfarne,7.2869,0,0,14,114,Bar-tailed godwit|Black (common) scoter|Common eider|Common redshank|Common shelduck|Dunlin|Eurasian wigeon|European golden plover|Grey plover|Greylag goose|Light-bellied brent goose|Little tern|Long-tailed duck|Red-breasted merganser|Ringed plover|Roseate tern|Sanderling|Whooper swan
+N08,UK9006131,Northumbria Coast,12.5458,0,0,0,100,Arctic tern|Little tern|Purple sandpiper|Ruddy turnstone
+N08,UK9006021,Farne Islands,16.698,0,0,0,21,Arctic tern|Common guillemot|Common tern|Roseate tern|Sandwich tern
+N08,UK9004281,Greenlaw Moor,20.259,0,0,0,0,Pink-footed goose
+N08,UK9004271,St Abb's Head to Fast Castle,28.9512,0,0,0,0,Black-legged kittiwake|Common guillemot|European shag|Herring gull|Razorbill
+N09,UK9006011,Lindisfarne,1.446,1,17,53,112,Bar-tailed godwit|Black (common) scoter|Common eider|Common redshank|Common shelduck|Dunlin|Eurasian wigeon|European golden plover|Grey plover|Greylag goose|Light-bellied brent goose|Little tern|Long-tailed duck|Red-breasted merganser|Ringed plover|Roseate tern|Sanderling|Whooper swan
+N09,UK9020325,Northumberland Marine,1.4505,4,66,117,119,Arctic tern|Atlantic puffin|Common guillemot|Common tern|Little tern|Roseate tern|Sandwich tern
+N09,UK9006131,Northumbria Coast,1.7344,3,58,117,119,Arctic tern|Little tern|Purple sandpiper|Ruddy turnstone
+N09,UK9006021,Farne Islands,4.4328,0,2,37,111,Arctic tern|Common guillemot|Common tern|Roseate tern|Sandwich tern
+N09,UK9006041,Holburn Lake & Moss,7.6528,0,0,9,73,Greylag goose
+N09,UK9006031,Coquet Island,10.8913,0,0,0,51,Arctic tern|Common tern|Roseate tern|Sandwich tern
+N09,UK9004291,Din Moss - Hoselaw Loch,29.9631,0,0,0,0,Greylag goose|Pink-footed goose
+N10,UK9003351,Glen App and Galloway Moors,1.0072,13,44,74,119,Hen harrier
+N10,UK9003091,Ailsa Craig,11.939,0,0,0,83,Black-legged kittiwake|Common guillemot|Herring gull|Lesser black-backed gull|Northern gannet
+N10,UK9003121,Loch of Inch and Torrs Warren,16.8628,0,0,0,8,Greenland white-fronted goose|Hen harrier
+N11,UK9006272,North Pennine Moors,18.6315,0,0,0,6,European golden plover|Hen harrier|Merlin|Peregrine falcon
+N11,UK9020325,Northumberland Marine,19.8236,0,0,0,1,Arctic tern|Atlantic puffin|Common guillemot|Common tern|Little tern|Roseate tern|Sandwich tern
+N11,UK9006131,Northumbria Coast,23.4276,0,0,0,0,Arctic tern|Little tern|Purple sandpiper|Ruddy turnstone
+N12,UK9003351,Glen App and Galloway Moors,1.0126,5,29,54,118,Hen harrier
+N12,UK9003121,Loch of Inch and Torrs Warren,1.0144,17,73,118,119,Greenland white-fronted goose|Hen harrier
+N12,UK9005012,Solway Firth,27.7411,0,0,0,0,Bar-tailed godwit|Barnacle goose|Black (common) scoter|Black-headed gull|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian teal|European golden plover|Goosander|Great cormorant|Greater scaup|Grey plover|Herring gull|Mew gull|Northern lapwing|Northern pintail|Northern shoveler|Pink-footed goose|Red knot|Red-throated diver|Ringed plover|Ruddy turnstone|Sanderling|Whooper swan
+N13,UK9005012,Solway Firth,1.0155,8,22,71,119,Bar-tailed godwit|Barnacle goose|Black (common) scoter|Black-headed gull|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian teal|European golden plover|Goosander|Great cormorant|Greater scaup|Grey plover|Herring gull|Mew gull|Northern lapwing|Northern pintail|Northern shoveler|Pink-footed goose|Red knot|Red-throated diver|Ringed plover|Ruddy turnstone|Sanderling|Whooper swan
+N13,UK9003121,Loch of Inch and Torrs Warren,12.5983,0,0,0,39,Greenland white-fronted goose|Hen harrier
+N13,UK9003351,Glen App and Galloway Moors,21.7698,0,0,0,0,Hen harrier
+N14,UK9005012,Solway Firth,10.7646,0,0,0,83,Bar-tailed godwit|Barnacle goose|Black (common) scoter|Black-headed gull|Common goldeneye|Common redshank|Common shelduck|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian teal|European golden plover|Goosander|Great cormorant|Greater scaup|Grey plover|Herring gull|Mew gull|Northern lapwing|Northern pintail|Northern shoveler|Pink-footed goose|Red knot|Red-throated diver|Ringed plover|Ruddy turnstone|Sanderling|Whooper swan
+N14,UK9006272,North Pennine Moors,17.6388,0,0,0,11,European golden plover|Hen harrier|Merlin|Peregrine falcon
+N15,UK9006101,Flamborough and Filey Coast,1.0048,2,36,85,119,Black-legged kittiwake|Common guillemot|Northern gannet|Razorbill
+N15,UK9020329,Greater Wash,9.8231,0,0,1,97,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N15,UK9006161,North York Moors,18.5599,0,0,0,3,European golden plover|Merlin
+N15,UK9006171,Hornsea Mere,21.444,0,0,0,0,Gadwall|Mute swan
+N16,UK9006101,Flamborough and Filey Coast,9.9797,0,0,1,44,Black-legged kittiwake|Common guillemot|Northern gannet|Razorbill
+N16,UK9006161,North York Moors,17.0465,0,0,0,15,European golden plover|Merlin
+N16,UK9020329,Greater Wash,20.0601,0,0,0,0,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N16,UK9006092,Lower Derwent Valley,21.4559,0,0,0,0,Eurasian teal|Eurasian wigeon|European golden plover|Northern shoveler|Ruff|Tundra swan
+N16,UK9006171,Hornsea Mere,27.3816,0,0,0,0,Gadwall|Mute swan
+N17,UK9006092,Lower Derwent Valley,9.2833,0,0,1,98,Eurasian teal|Eurasian wigeon|European golden plover|Northern shoveler|Ruff|Tundra swan
+N17,UK9006111,Humber Estuary,22.6088,0,0,0,0,Bar-tailed godwit|Black-tailed godwit|Common goldeneye|Common greenshank|Common pochard|Common redshank|Common shelduck|Dark-bellied brent goose|Dunlin|Eurasian curlew|Eurasian marsh harrier|Eurasian oystercatcher|Eurasian teal|Eurasian wigeon|European golden plover|Great bittern|Greater scaup|Grey plover|Hen harrier|Little tern|Mallard|Northern lapwing|Pied avocet|Red knot|Ringed plover|Ruddy turnstone|Ruff|Sanderling|Whimbrel
+N17,UK9006161,North York Moors,24.0617,0,0,0,0,European golden plover|Merlin
+N17,UK9020329,Greater Wash,26.1528,0,0,0,0,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N17,UK9006101,Flamborough and Filey Coast,28.084,0,0,0,0,Black-legged kittiwake|Common guillemot|Northern gannet|Razorbill
+N17,UK9006171,Hornsea Mere,28.328,0,0,0,0,Gadwall|Mute swan
+N18,UK9020329,Greater Wash,13.3754,0,0,0,37,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N18,UK9006101,Flamborough and Filey Coast,14.4624,0,0,0,21,Black-legged kittiwake|Common guillemot|Northern gannet|Razorbill
+N18,UK9006092,Lower Derwent Valley,16.7421,0,0,0,22,Eurasian teal|Eurasian wigeon|European golden plover|Northern shoveler|Ruff|Tundra swan
+N18,UK9006171,Hornsea Mere,19.7843,0,0,0,1,Gadwall|Mute swan
+N18,UK9006111,Humber Estuary,21.6126,0,0,0,0,Bar-tailed godwit|Black-tailed godwit|Common goldeneye|Common greenshank|Common pochard|Common redshank|Common shelduck|Dark-bellied brent goose|Dunlin|Eurasian curlew|Eurasian marsh harrier|Eurasian oystercatcher|Eurasian teal|Eurasian wigeon|European golden plover|Great bittern|Greater scaup|Grey plover|Hen harrier|Little tern|Mallard|Northern lapwing|Pied avocet|Red knot|Ringed plover|Ruddy turnstone|Ruff|Sanderling|Whimbrel
+N18,UK9006161,North York Moors,28.9691,0,0,0,0,European golden plover|Merlin
+N19,UK9009031,N Norfolk Coast,3.129,0,19,71,119,Common tern|Dark-bellied brent goose|Eurasian marsh harrier|Eurasian wigeon|Great bittern|Little tern|Pied avocet|Pink-footed goose|Red knot|Sandwich tern
+N19,UK9008021,The Wash,3.3541,0,4,54,119,Bar-tailed godwit|Black (common) scoter|Black-tailed godwit|Common goldeneye|Common redshank|Common shelduck|Common tern|Dark-bellied brent goose|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|Gadwall|Grey plover|Little tern|Northern pintail|Pink-footed goose|Red knot|Ruddy turnstone|Sanderling|Tundra swan
+N19,UK9020329,Greater Wash,3.4561,0,19,85,119,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N19,UK9009201,Breckland,18.274,0,0,0,4,European nightjar|Stone-curlew|Wood lark
+N19,UK9008022,Gibraltar Point,23.8408,0,0,0,0,Bar-tailed godwit|Grey plover|Little tern|Sanderling
+N20,UK9008021,The Wash,1.0049,33,93,119,119,Bar-tailed godwit|Black (common) scoter|Black-tailed godwit|Common goldeneye|Common redshank|Common shelduck|Common tern|Dark-bellied brent goose|Dunlin|Eurasian curlew|Eurasian oystercatcher|Eurasian wigeon|Gadwall|Grey plover|Little tern|Northern pintail|Pink-footed goose|Red knot|Ruddy turnstone|Sanderling|Tundra swan
+N20,UK9020329,Greater Wash,20.4684,0,0,0,0,Black (common) scoter|Common tern|Little gull|Little tern|Red-throated diver|Sandwich tern
+N20,UK9008031,Nene Washes,24.6426,0,0,0,0,Black-tailed godwit|Eurasian teal|Eurasian wigeon|Gadwall|Garganey|Northern pintail|Northern shoveler|Tundra swan
+N20,UK9009031,N Norfolk Coast,27.4621,0,0,0,0,Common tern|Dark-bellied brent goose|Eurasian marsh harrier|Eurasian wigeon|Great bittern|Little tern|Pied avocet|Pink-footed goose|Red knot|Sandwich tern
+N20,UK9008022,Gibraltar Point,27.5491,0,0,0,0,Bar-tailed godwit|Grey plover|Little tern|Sanderling

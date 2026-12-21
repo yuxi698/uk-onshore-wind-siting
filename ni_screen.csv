@@ -1,0 +1,4 @@
+rule,ni_km2,circles,connected
+Reference,1902,1056,274
+Neighbour built >2%,1291,534,136
+Neighbour occupied >25,423,17,0
