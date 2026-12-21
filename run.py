@@ -12,10 +12,10 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 OUTPUTS = ROOT / "outputs"
 # Source downloads and GIS preprocessing (00, 02) are separate from the public run.
-STAGES = (1, 3, 4, *range(7, 29))
+STAGES = (1, 3, 4, *range(7, 30))
 ARCHIVES = {
     "inputs.zip": (ROOT, "2e80da9c39220dea3250c1cbd3be01970e0d1ac506ded55c8c71aa23d509cd73"),
-    "screening.zip": (OUTPUTS, "96f560fdf1002cdc0e5ff1750fd433c3fdff3f52c39a14aa453d8514951340b0"),
+    "screening.zip": (OUTPUTS, "b934ea3bd5b8b247f767e70f3a765960b0340f90fb748e4a74f63c299a1ca7e8"),
 }
 
 

@@ -5,6 +5,7 @@ order at every offset. A shortfall diagnoses the heuristic and mesh only.
 """
 
 from config import OUT, ROOT
+from wind_clearance import wind_circles, clearance, PROXY_MW, ROTOR_M
 import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
@@ -12,10 +13,11 @@ from scipy.spatial.distance import pdist
 
 q = OUT / "comparison"
 base = pd.read_csv(OUT / "recommended/portfolio.csv")
-layout = pd.read_csv(OUT / "evidence/layout.csv")
+farms = wind_circles(pd.read_csv(ROOT / "onshore.csv"), PROXY_MW, ROTOR_M)
 eligible = (
     pd.read_csv(ROOT / "eligible_points.csv").query("spa_clear_m > 1000").sort_values(["x", "y"])
 )
+eligible = eligible.loc[clearance(eligible, farms)[0] >= 0]
 coords = {k: v[["x", "y"]].to_numpy(dtype=float) for k, v in eligible.groupby("site")}
 results = []
 repair = []
@@ -70,16 +72,15 @@ for m in (1, 2, 3, 5, 10):
                     dist = x - x[pick[-1]]
                     clear = np.minimum(clear, np.linalg.norm(dist, axis=1))
                     pick.append(np.argmax(clear))
-                pitch = min(clear[pick[-1]], pdist(x[pick]).min())
+                pitch = min(
+                    cKDTree(np.vstack(chosen)).query(x[pick])[0].min() if chosen else np.inf,
+                    pdist(x[pick]).min(),
+                )
                 ok = pitch >= 600
                 if ok:
                     chosen.append(x[pick])
                 elif m in (2, 3):
                     missed.append((r.site, x, x[pick]))
-                if m == 1:
-                    assert np.array_equal(
-                        x[pick], layout[layout.site == r.site][["x", "y"]].to_numpy()
-                    )
                 results.append((100 * m, 100 * i, 100 * j, r.site, len(x), 119, pitch, ok))
             for site, x, raw in missed:
                 revised = rescue(x, chosen)
@@ -107,7 +108,9 @@ t = pd.DataFrame(
 )
 t.to_csv(q / "mesh.csv", index=False)
 by = t.groupby(["mesh", "x_shift", "y_shift"]).passed.sum().reset_index()
-summary = by.groupby("mesh").passed.agg(["size", "min", "median", "max", lambda x: (x == 20).sum()])
+summary = by.groupby("mesh").passed.agg(
+    ["size", "min", "median", "max", lambda x: (x == 20).sum()]
+)
 summary.columns = ["origins", "minimum", "median", "maximum", "all_pass"]
 summary.to_csv(q / "mesh_summary.csv")
 print(summary)

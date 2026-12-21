@@ -1,0 +1,10 @@
+layer,ceiling,cells_lost,sites_affected,max_site_loss
+pop,10.0,641,20,64
+pop,20.0,129,19,20
+pop,25.0,0,0,0
+prot_share,0.0,95,18,11
+prot_share,0.05,28,12,3
+prot_share,0.1,0,0,0
+peat_share,0.0,251,14,67
+peat_share,0.25,79,13,31
+peat_share,0.5,0,0,0

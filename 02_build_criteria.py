@@ -89,7 +89,10 @@ LANDSCAPE = (
 # ---- factor value functions: raw value that scores 1 (worst) and 5 (best); linear in between ----
 FACTORS = {
     "wind": dict(
-        label="Wind resource", unit="net capacity factor of a modern turbine (%)", worst=25, best=45
+        label="Wind resource",
+        unit="net capacity factor of a modern turbine (%)",
+        worst=25,
+        best=45,
     ),
     "grid": dict(
         label="Grid proximity", unit=f"distance to a ≥{GRID_MIN_KV} kV line (km)", worst=50, best=0
@@ -101,7 +104,9 @@ FACTORS = {
     "landscape": dict(
         label="Landscape setting", unit="km to National Park, AONB or NSA", worst=0, best=15
     ),
-    "landcover": dict(label="Land cover", unit="share-weighted class score (1–5)", worst=1, best=5),
+    "landcover": dict(
+        label="Land cover", unit="share-weighted class score (1–5)", worst=1, best=5
+    ),
     "road": dict(label="Road access", unit="distance to a major road (km)", worst=15, best=0),
 }
 LC_SCORE = {
@@ -543,8 +548,20 @@ ax.imshow(
 countries.boundary.plot(ax=ax, color="#8f8f8f", linewidth=0.3, zorder=3)
 base_map(ax, countries, face="none", edge="none")
 scale_bar(ax)
-names = ["Eligible"] + list(C)
-ax2 = fig.add_axes([0.52, 0.47, 0.46, 0.48])
+ax.text(0.075, 0.94, "N ↑", transform=ax.transAxes, weight="bold", fontsize=11, color="#10324e")
+names = [
+    "Eligible land",
+    "Low wind yield",
+    "Steep terrain",
+    "Designated land",
+    "Peat (GB)",
+    "Green Belt (England)",
+    "Settlement",
+    "Water or wetland",
+    "Aerodrome",
+    "Existing or consented wind",
+]
+ax2 = fig.add_axes([0.48, 0.43, 0.50, 0.55])
 ax2.axis("off")
 ax2.legend(
     handles=[
@@ -553,10 +570,12 @@ ax2.legend(
     ],
     loc="upper left",
     frameon=False,
-    title="First constraint that removes the cell",
+    title="First exclusion in screening order",
     alignment="left",
-    fontsize=8.5,
-    title_fontsize=9,
+    fontsize=10.6,
+    labelspacing=0.34,
+    borderpad=0.2,
+    title_fontsize=11.2,
 )
 ax3 = fig.add_axes([0.66, 0.08, 0.31, 0.28])
 dv = [100 * (avail & (nation == i)).sum() / (nation == i).sum() for i in range(1, 5)]
@@ -568,20 +587,20 @@ for j, i in enumerate(order):
         j,
         f"{dv[i]:.0f}%  ({(avail & (nation == i + 1)).sum():,} km²)",
         va="center",
-        fontsize=8.5,
+        fontsize=9.8,
         color=INK,
     )
 for sp in ("top", "right", "left", "bottom"):
     ax3.spines[sp].set_visible(False)
 ax3.set_xticks([])
-ax3.tick_params(length=0)
+ax3.tick_params(length=0, labelsize=9.8)
 ax3.set_xlim(0, max(dv) * 2.1)
 ax3.set_title("Eligible share of land", loc="left", fontweight="bold")
 fig.savefig(FIG / "fig3_constraints.png")
 plt.close(fig)
 
 # ------------------------------------------------------------------ Figure 4: the seven factor scores
-fig, axes = plt.subplots(2, 4, figsize=(7.2, 7.2), gridspec_kw=dict(wspace=0.03, hspace=0.24))
+fig, axes = plt.subplots(2, 4, figsize=(7.6, 7.45), gridspec_kw=dict(wspace=0.045, hspace=0.30))
 for ax, (k, f) in zip(axes.ravel(), FACTORS.items()):
     ax.set_facecolor(SEA)
     im = ax.imshow(
@@ -594,24 +613,41 @@ for ax, (k, f) in zip(axes.ravel(), FACTORS.items()):
         zorder=2,
     )
     base_map(ax, countries, face="none", edge="#8f8f8f", lw=0.2)
-    ax.set_title(f["label"], loc="left", fontweight="bold", fontsize=9)
+    ax.set_title(f["label"], loc="left", fontweight="bold", fontsize=10.4, color="#10324e")
     unit = dict(
-        wind="Net capacity factor (%)",
+        wind="Net CF (%)",
         grid="Line ≥275 kV (km)",
-        slope="Mean slope (degrees)",
-        people="Residents in 5 km (log)",
+        slope="Mean slope (°)",
+        people="Within 5 km (log)",
         landscape="Scenic area (km)",
-        landcover="Area-weighted score",
+        landcover="Area-weighted",
         road="Major road (km)",
     )[k]
     ax.set_xlabel(
-        f"{unit}\n{f['worst']:,g} to {f['best']:,g}", fontsize=6.8, color=INK2, labelpad=3
+        f"{unit}\n{f['worst']:,g} to {f['best']:,g}", fontsize=9.1, color="#26435a", labelpad=3
     )
 axl = axes.ravel()[-1]
 axl.axis("off")
 cax = axl.inset_axes([0.08, 0.55, 0.84, 0.06])
 cb = fig.colorbar(im, cax=cax, orientation="horizontal")
-cb.set_label("Factor score\n1 low to 5 high", fontsize=8)
+cb.set_label("Suitability score\n1 low to 5 high", fontsize=10.5, weight="bold")
+axl.text(0.5, 0.91, "N ↑", ha="center", fontsize=12, weight="bold", transform=axl.transAxes)
+axl.plot(
+    [0.5 - 100 / 680, 0.5 + 100 / 680],
+    [0.79, 0.79],
+    transform=axl.transAxes,
+    color="#10324e",
+    lw=2.2,
+)
+axl.text(0.5, 0.735, "200 km", ha="center", fontsize=10, transform=axl.transAxes)
+axl.text(
+    0.5,
+    0.16,
+    "British National Grid\n1 km cells",
+    ha="center",
+    fontsize=9.4,
+    transform=axl.transAxes,
+)
 cb.set_ticks([1, 2, 3, 4, 5])
 cb.outline.set_visible(False)
 fig.savefig(FIG / "fig4_factor_scores.png")
