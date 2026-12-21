@@ -23,7 +23,9 @@ for r in f.itertuples():
     )
     eligible = clear >= 600
     first = np.argmin(
-        np.where(eligible, np.hypot(coords[:, 0] - 1000 * r.east, coords[:, 1] - 1000 * r.north), np.inf)
+        np.where(
+            eligible, np.hypot(coords[:, 0] - 1000 * r.east, coords[:, 1] - 1000 * r.north), np.inf
+        )
     )
     pick = [first]
     for _ in range(118):
@@ -33,7 +35,9 @@ for r in f.itertuples():
     print(r.site, len(t), d, flush=True)
     assert d >= 600
     placed.append(t.iloc[pick].copy())
-    audit.append(dict(site=r.site, eligible=len(t), first_min_m=d, final_min_m=pdist(coords[pick]).min()))
+    audit.append(
+        dict(site=r.site, eligible=len(t), first_min_m=d, final_min_m=pdist(coords[pick]).min())
+    )
 layout = pd.concat(placed, ignore_index=True)
 pd.DataFrame(audit).to_csv(q / "packing.csv", index=False)
 layout.to_csv(q / "layout.csv", index=False)

@@ -129,7 +129,10 @@ def calibrate(speed_at_ref, ref_height, cls, mw):
     """Wind-speed multiplier that makes the capacity-weighted fleet capacity factor equal the measured one."""
 
     def gap(scale):
-        return np.average(fleet_cf(speed_at_ref, ref_height, cls, scale), weights=mw) - OBSERVED_FLEET_CF
+        return (
+            np.average(fleet_cf(speed_at_ref, ref_height, cls, scale), weights=mw)
+            - OBSERVED_FLEET_CF
+        )
 
     return brentq(gap, 0.3, 3.0)
 

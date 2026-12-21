@@ -1,6 +1,7 @@
 """Test price covariance and Scottish export stress on common settlement periods."""
 
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from config import OUT, ROOT
 
 q = OUT / "evidence"

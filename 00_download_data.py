@@ -142,14 +142,21 @@ def step_vectors():
             "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
             DL / "ne_10m_admin_1.zip",
         )
-        ne = gpd.read_file(f"zip://{DL / 'ne_10m_admin_1.zip'}", columns=["admin", "name", "geometry"])
+        ne = gpd.read_file(
+            f"zip://{DL / 'ne_10m_admin_1.zip'}", columns=["admin", "name", "geometry"]
+        )
         ne[ne.admin == "United Kingdom"][["name", "geometry"]].to_file(
             DL / "ne_admin1_uk.gpkg", driver="GPKG"
         )
         (DL / "ne_10m_admin_1.zip").unlink()
         print("saved ne_admin1_uk.gpkg")
-    if not (DL / "ne_roads_uk.gpkg").exists():  # major roads (motorways, primary and secondary highways)
-        fetch("https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip", DL / "ne_10m_roads.zip")
+    if not (
+        DL / "ne_roads_uk.gpkg"
+    ).exists():  # major roads (motorways, primary and secondary highways)
+        fetch(
+            "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip",
+            DL / "ne_10m_roads.zip",
+        )
         rd = gpd.read_file(f"zip://{DL / 'ne_10m_roads.zip'}", bbox=tuple(LL))
         rd = rd[~rd["type"].str.contains("Ferry", na=False)][["type", "name", "geometry"]]
         rd.to_file(DL / "ne_roads_uk.gpkg", driver="GPKG")
@@ -354,7 +361,8 @@ def step_extra():
     """Layers added for the second version of the analysis: a second wind dataset, peat maps, Green Belt, turbine curves."""
     # Global Wind Atlas v3: mean wind speed at 100 m, 250 m grid (DTU / World Bank, CC BY 4.0)
     fetch(
-        "https://globalwindatlas.info/api/gis/country/GBR/wind-speed/100", DL / "gwa_wind_speed_100m.tif"
+        "https://globalwindatlas.info/api/gis/country/GBR/wind-speed/100",
+        DL / "gwa_wind_speed_100m.tif",
     )
     # peat: Scotland (NatureScot, classes 1-2), England (Natural England, England Peat Map), Wales (Welsh Government, deep peat)
     wfs_layer(
@@ -377,7 +385,10 @@ def step_extra():
     )
     # Green Belt in England (MHCLG, planning.data.gov.uk, Open Government Licence)
     if not (DL / "green_belt_england.gpkg").exists():
-        fetch("https://files.planning.data.gov.uk/dataset/green-belt.geojson", DL / "green_belt.geojson")
+        fetch(
+            "https://files.planning.data.gov.uk/dataset/green-belt.geojson",
+            DL / "green_belt.geojson",
+        )
         gb = gpd.read_file(DL / "green_belt.geojson").to_crs(BNG)
         gb["geometry"] = gb.geometry.make_valid().simplify(50)
         gb[["geometry"]].to_file(DL / "green_belt_england.gpkg", driver="GPKG")
@@ -391,7 +402,9 @@ def step_extra():
         rows = []
         for t in ("E48/800", "V80/2000", "V112/3300", "V117/3600", "E-141/4200"):
             pc = WindTurbine(turbine_type=t, hub_height=100).power_curve
-            rows.append(pd.DataFrame(dict(turbine=t, wind_speed=pc.wind_speed, power_kw=pc.value / 1000)))
+            rows.append(
+                pd.DataFrame(dict(turbine=t, wind_speed=pc.wind_speed, power_kw=pc.value / 1000))
+            )
         pd.concat(rows).to_csv(DL / "turbine_power_curves.csv", index=False)
         print("saved turbine_power_curves.csv")
 

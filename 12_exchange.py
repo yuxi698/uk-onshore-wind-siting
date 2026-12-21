@@ -8,6 +8,7 @@ import pandas as pd
 from scipy.spatial.distance import pdist
 from scipy import ndimage
 from config import OUT
+from scipy.spatial.distance import cdist
 
 p = OUT / "final"
 d = pd.read_csv(p / "catalogue.csv", low_memory=False)
@@ -112,7 +113,6 @@ fifth = d[
     & (d.same_zone == 100)
     & (d.same_nation == 100)
 ]
-from scipy.spatial.distance import cdist
 
 unused = fifth[cdist(fifth[["row", "col"]], r[["row", "col"]]).min(axis=1) >= 20]
 print("slot 5 unrestricted", len(unused), len(unused[unused.mean_score >= 3]))
@@ -178,10 +178,10 @@ def evaluate(t):
     t["capex_m"] = 848 + t.route_km * 2.08
     t["gen_gwh"] = 4380 * t.cf
     t["rev_m"] = t.gen_gwh * 0.07224
-    _, n, l = value(t)
+    _, n, lcoe = value(t)
     assert abs(n - t.node_npv).max() < 1e-5
-    t["lcoe"] = l
-    t["break_cf"] = t.cf * l / 72.24
+    t["lcoe"] = lcoe
+    t["break_cf"] = t.cf * lcoe / 72.24
     t["route_limit"] = t.route_km + t.node_npv / 2.08
     t["long_npv"] = value(t, route=1.5)[1]
     t["tail_npv"] = value(t, yr=20)[1]
@@ -245,7 +245,13 @@ b.to_csv(p / "portfolios.csv", index=False)
 # Output depends on geography and yields only. No line-cost proxy enters the crossing.
 y = pd.read_csv(OUT / "baseline" / "policies.csv").iloc[:3]
 g = pd.DataFrame(
-    [dict(label="P", T=t.gen_gwh.sum() / 1000, S=t.loc[t.nation == "Scotland", "gen_gwh"].sum() / 1000)]
+    [
+        dict(
+            label="P",
+            T=t.gen_gwh.sum() / 1000,
+            S=t.loc[t.nation == "Scotland", "gen_gwh"].sum() / 1000,
+        )
+    ]
     + [dict(label=z.case, T=z.energy_twh, S=z.output_scot) for z in y.itertuples()]
 )
 g["delivery28"] = 0.995 * g["T"] - 0.275 * g.S
@@ -347,7 +353,9 @@ print(
     .to_string(index=False)
 )
 print(
-    b.query("portfolio=='P'")[["case", "energy", "capex", "revenue", "npv", "lcoe", "positive", "gap"]]
+    b.query("portfolio=='P'")[
+        ["case", "energy", "capex", "revenue", "npv", "lcoe", "positive", "gap"]
+    ]
     .round(3)
     .to_string(index=False)
 )

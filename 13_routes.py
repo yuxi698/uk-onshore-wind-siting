@@ -1,6 +1,7 @@
 """Welsh landscape avoidance test on a common 1 km grid. A route sensitivity, not a planning rule."""
 
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from config import ROOT, OUT
@@ -21,7 +22,9 @@ pairs = []
 for di, dj in [(1, 0), (0, 1), (1, 1), (1, -1)]:
     y, x = np.where(v)
     ok = v[y + di, x + dj] & v[y + di, x] & v[y, x + dj]
-    pairs.append((grid[y[ok], x[ok]], grid[y[ok] + di, x[ok] + dj], np.full(ok.sum(), np.hypot(di, dj))))
+    pairs.append(
+        (grid[y[ok], x[ok]], grid[y[ok] + di, x[ok] + dj], np.full(ok.sum(), np.hypot(di, dj)))
+    )
 s, e, d = [np.concatenate(b) for b in zip(*pairs)]
 G = coo_matrix((d, (s, e)), shape=(v.size, v.size)).tocsr()
 gsp = pd.read_csv(p / "gsp_check.csv")

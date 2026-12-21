@@ -9,6 +9,11 @@ from config import ROOT, OUT, TAB
 from style import load_countries
 import numpy as np
 import pandas as pd
+from matplotlib import pyplot as plt
+from matplotlib.patches import Rectangle
+import matplotlib.patheffects as pe
+from matplotlib.lines import Line2D
+from scipy.spatial.distance import cdist
 
 folder = OUT / "context"
 folder.mkdir(exist_ok=True)
@@ -103,11 +108,6 @@ for name, t in cells.items():
     print(name, t.nlargest(5, "MW").to_string(index=False))
 
 
-from matplotlib import pyplot as plt
-from matplotlib.patches import Rectangle
-import matplotlib.patheffects as pe
-from matplotlib.lines import Line2D
-
 ink, blue, teal, rust, grey, grid = "#10324e", "#1065a7", "#007d73", "#b84518", "#4d6275", "#d7e2e9"
 plum = "#7c468a"
 plt.rcParams.update(
@@ -185,7 +185,6 @@ assert audit["_merge"].eq("both").all() and len(audit) == 5
 xy = audit[["easting_m", "northing_m"]].to_numpy() / 1000
 chosen = np.load(OUT / "recommended/final_cells.npz")["cells"].ravel()
 points = np.column_stack((chosen % 660 + 0.5, 1229.5 - chosen // 660))
-from scipy.spatial.distance import cdist
 
 audit["km_to_selected_cell"] = cdist(xy, points).min(axis=1)
 audit["nominal_buffer_km"] = 1 + np.sqrt(audit.mw / 5 / np.pi)

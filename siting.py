@@ -17,12 +17,12 @@ RADIUS = 10  # km: the farm must fit inside this radius
 MIN_SPACING = 2 * RADIUS  # km between site centres, verify shared boundary cells separately
 MAX_PER_REGION = 4  # sites per region (2 GW)
 MAX_NI = 1  # Northern Ireland is a separate, small transmission system
-SCOT_SPLIT_Y = (
-    700_000  # northing that roughly separates SSEN Transmission (north) from SP Transmission (south)
-)
+SCOT_SPLIT_Y = 700_000  # northing that roughly separates SSEN Transmission (north) from SP Transmission (south)
 
 L = dict(np.load(OUT / "layers.npz"))  # cache layers once instead of inflating on every access
-_names = dict(line.split("=") for line in (TAB / "02_names.txt").read_text(encoding="utf-8").splitlines())
+_names = dict(
+    line.split("=") for line in (TAB / "02_names.txt").read_text(encoding="utf-8").splitlines()
+)
 NATIONS, REGIONS = _names["nations"].split("|"), _names["regions"].split("|")
 NI_REGION, SCOT_REGION = REGIONS.index("Northern Ireland") + 1, REGIONS.index("Scotland") + 1
 ZONE = L["region"].astype("int16")  # selection zones: ITL1 regions, Scotland split in two

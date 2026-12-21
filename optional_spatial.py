@@ -1,12 +1,17 @@
 """Optional local checks. File names and versions are in SOURCES.md."""
 
 from pathlib import Path
-import numpy as np, pandas as pd, zipfile, sys
+import numpy as np
+import pandas as pd
+import zipfile
+import sys
 from scipy.spatial import cKDTree
 from scipy.ndimage import maximum_filter
-import pyogrio, shapely
+import pyogrio
+import shapely
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
+import geopandas as gp
 
 if len(sys.argv) != 5:
     raise SystemExit(
@@ -28,14 +33,22 @@ with z.open(next(p for p in z.namelist() if p.endswith(".csv"))) as f:
         n += len(t)
         xy = t.to_numpy()
         rr, cc = 1229 - np.floor(xy[:, 1] / 1000).astype(int), np.floor(xy[:, 0] / 1000).astype(int)
-        ok = (rr >= 0) & (rr < 1230) & (cc >= 0) & (cc < 660) & halo[rr.clip(0, 1229), cc.clip(0, 659)]
+        ok = (
+            (rr >= 0)
+            & (rr < 1230)
+            & (cc >= 0)
+            & (cc < 660)
+            & halo[rr.clip(0, 1229), cc.clip(0, 659)]
+        )
         points.append(xy[ok])
 pts = np.concatenate(points)
 print("OS points", n, "neighbourhood", len(pts), flush=True)
 cKD = cKDTree(pts)
 counts = np.zeros((1230, 660), "int32")
 np.add.at(
-    counts, (1229 - np.floor(pts[:, 1] / 1000).astype(int), np.floor(pts[:, 0] / 1000).astype(int)), 1
+    counts,
+    (1229 - np.floor(pts[:, 1] / 1000).astype(int), np.floor(pts[:, 0] / 1000).astype(int)),
+    1,
 )
 g = np.stack([x * 1000 + 500, 1229500 - y * 1000], axis=1)
 dx, dy = np.meshgrid(np.arange(-450, 500, 100), np.arange(-450, 500, 100))
@@ -57,7 +70,9 @@ dst = dst.ravel()
 wd = pyogrio.read_dataframe(
     full / "datasets/downloaded/wdpa_gbr.gpkg", columns=["desig_eng", "realm"]
 ).to_crs(27700)
-wd = wd[(wd.realm != "Marine") & ~wd.desig_eng.isin(["UNESCO-MAB Biosphere Reserve", "Regional Park"])]
+wd = wd[
+    (wd.realm != "Marine") & ~wd.desig_eng.isin(["UNESCO-MAB Biosphere Reserve", "Regional Park"])
+]
 rx = (micro[:, 0] // 100).astype(int)
 ry = (micro[:, 1] // 100).astype(int)
 geometries = wd.geometry.buffer(0)
@@ -71,12 +86,11 @@ eco = rasterize(
 clear = eco[12299 - ry, rx] == 0
 print("clear", np.mean(clear), flush=True)
 
-import geopandas as gp
 
 outdir = Path("outputs/spatial_check")
 outdir.mkdir(exist_ok=True)
 x = Path(sys.argv[3])
-l = pd.read_csv("outputs/evidence/layout.csv")
+layout = pd.read_csv("outputs/evidence/layout.csv")
 en = (
     pyogrio.read_dataframe(x / "engspa.geojson")
     .to_crs(27700)
@@ -87,14 +101,16 @@ sc = (
     .to_crs(27700)
     .rename(columns={"EUROPEAN_C": "code", "NAME": "name"})
 )
-sp = gp.GeoDataFrame(pd.concat([a[["code", "name", "geometry"]] for a in [en, sc]], ignore_index=True))
+sp = gp.GeoDataFrame(
+    pd.concat([a[["code", "name", "geometry"]] for a in [en, sc]], ignore_index=True)
+)
 sp.geometry = sp.geometry.make_valid()
 geos = sp.geometry.to_numpy()
 sp = sp.dissolve(by="code").reset_index()
 birds = pd.read_csv(x / "interests.csv").dropna(subset=["Common_name"])
 print("SPA codes", sp.shape, sp.code.isin(birds.SITE_CODE).sum(), flush=True)
 rows = []
-for site, t in l.groupby("site"):
+for site, t in layout.groupby("site"):
     pts = shapely.points(t.x, t.y)
     s = sp.copy()
     s["km"] = s.geometry.distance(shapely.multipoints(pts)) / 1000
@@ -160,7 +176,7 @@ w = (
 points = w[["x", "y"]].to_numpy()
 ds = cKDTree(points)
 p = []
-for site, t in l.groupby("site"):
+for site, t in layout.groupby("site"):
     xy = t[["x", "y"]].to_numpy()
     distance = ds.query(xy)[0]
     ix = np.unique(np.concatenate(ds.query_ball_point(xy, 1000)).astype(int))
@@ -219,7 +235,9 @@ def distances(geometries, cap):
 
 a["spa_clear_m"] = np.floor(distances(geos, 1001)).astype(int)
 a["protected"] = distances(wd.geometry.buffer(0).to_numpy(), 80) <= 70.5
-print(a.groupby("site").agg(size=("x", "size"), pa=("protected", "sum"), spa=("spa_clear_m", "min")))
+print(
+    a.groupby("site").agg(size=("x", "size"), pa=("protected", "sum"), spa=("spa_clear_m", "min"))
+)
 a = a[~a.protected & (a.spa_clear_m > 75)]
 a[["site", "x", "y", "spa_clear_m"]].to_csv(outdir / "eligible_points.csv", index=False)
 

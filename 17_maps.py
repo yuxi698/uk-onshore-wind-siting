@@ -23,9 +23,9 @@ for u, z in enumerate(np.load(p / "final_cells.npz")["cells"]):
     masks[u].flat[z] = True
 uk = load_countries()
 uk.geometry = uk.geometry.scale(xfact=0.001, yfact=0.001, origin=(0, 0))
-lines = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
-    BNG
-)
+lines = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 kv = (
     lines.voltage.fillna("0")
     .str.split(";")
@@ -251,7 +251,9 @@ for x, col, lab in [
     (0.86, "#8297a8", "≥275 kV"),
 ]:
     fig.add_artist(
-        Rectangle((x, 0.022), 0.014, 0.018 if x < 0.85 else 0.006, transform=fig.transFigure, fc=col)
+        Rectangle(
+            (x, 0.022), 0.014, 0.018 if x < 0.85 else 0.006, transform=fig.transFigure, fc=col
+        )
     )
     fig.text(x + 0.02, 0.022, lab, fontsize=8.4)
 save(fig, "fig6_final")
@@ -359,14 +361,23 @@ for j, i in enumerate([3, 15]):
     a.set_title(r.site + "   " + r.area, loc="left", fontsize=9.5, pad=6)
     a.text(0.05, 0.92, "N ↑", transform=a.transAxes, weight="bold", fontsize=8.2)
     bar(a, x - 9.8, y - 9.5, 5)
-    a.text(0.5, -0.10, f"{r.n6_250} positions at 250 m", transform=a.transAxes, ha="center", fontsize=9)
+    a.text(
+        0.5, -0.10, f"{r.n6_250} positions at 250 m", transform=a.transAxes, ha="center", fontsize=9
+    )
 a = fig.add_axes([0.752, 0.155, 0.229, 0.74])
 labs = ["Zone cap 6", "Zone cap 5", "Zone cap 4", "700 m grid", "Index ≥3.25", "One per GSP"]
 n = (
     pd.read_csv(p / "certificates.csv")
     .set_index("case")
     .loc[
-        ["recommended", "five_positive", "four_positive", "wider_positive", "higher_score", "single"],
+        [
+            "recommended",
+            "five_positive",
+            "four_positive",
+            "wider_positive",
+            "higher_score",
+            "single",
+        ],
         "count",
     ]
     .tolist()
@@ -411,7 +422,9 @@ save(fig, "fig8_transfer")
 fig, (a, b) = plt.subplots(1, 2, figsize=(8.4, 3.32), gridspec_kw={"wspace": 0.31})
 net = pd.read_csv(p / "paired_draws.csv").difference
 bins = np.arange(-3, 3.61, 0.10)
-h, ed, pat = a.hist(net, bins=bins, weights=np.full(len(net), 100 / len(net)), edgecolor="white", lw=0.35)
+h, ed, pat = a.hist(
+    net, bins=bins, weights=np.full(len(net), 100 / len(net)), edgecolor="white", lw=0.35
+)
 for r, x in zip(pat, ed):
     r.set_facecolor(red if x < -0.001 else blue)
 a.set(xlim=(-2.25, 2.8), xlabel="Change in NPV (£bn)", ylabel="Share of draws (%)")
@@ -437,7 +450,10 @@ b.axvline(28, c=grey, ls=":", lw=1)
 b.text(19.4, 30.85, "18.9%", color=teal, fontsize=8.6)
 b.text(28.5, 30.85, "28%", color=grey, fontsize=8.6)
 b.set(
-    xlim=(0, 35), ylim=(25, 31.6), xlabel="Scottish output lost (%)", ylabel="Delivered energy (TWh/year)"
+    xlim=(0, 35),
+    ylim=(25, 31.6),
+    xlabel="Scottish output lost (%)",
+    ylabel="Delivered energy (TWh/year)",
 )
 b.set_title("Curtailment and delivery", loc="left")
 b.grid(axis="y", color=grid, lw=0.6)

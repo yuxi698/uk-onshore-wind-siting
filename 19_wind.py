@@ -1,10 +1,12 @@
 """Hourly resource and array tests. The power curve is fixed, wind and wake losses are scenarios."""
 
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from scipy.spatial.distance import cdist
 from pyproj import Proj
 from config import ROOT, OUT
 from wind_model import CURVES, NEW_TURBINE, FLEET_CLASSES, fleet_class, to_height
+from scipy.optimize import brentq
 
 q = OUT / "evidence"
 weather = np.load(ROOT / "hourly.npz")
@@ -174,11 +176,12 @@ for k in ["base_cf", "slow_cf", "fast_cf", "low_ct_cf", "point_cf", "era_net"]:
     a["npv_" + k] = p.node_npv + (a[k] - p.cf) * 4380 * 0.07224 * A
     print(k, round(a["npv_" + k].sum(), 3), (a["npv_" + k] > 0).sum(), round(a[k].sum() * 4.38, 4))
 print(
-    a[["site", "mode", "base_cf", "point_cf", "wake_base", "npv_base_cf"]].round(4).to_string(index=False)
+    a[["site", "mode", "base_cf", "point_cf", "wake_base", "npv_base_cf"]]
+    .round(4)
+    .to_string(index=False)
 )
 a.to_csv(q / "wake.csv", index=False)
 # Hold annual resource constant for timing tests. Cap instantaneous exports at 500 MW.
-from scipy.optimize import brentq
 
 h = np.zeros_like(z)
 for i in range(20):

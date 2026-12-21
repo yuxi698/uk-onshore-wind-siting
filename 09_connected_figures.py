@@ -14,6 +14,10 @@ from matplotlib.colors import ListedColormap
 from matplotlib.ticker import PercentFormatter
 from config import OUT, PROVIDED, BNG
 from style import load_countries
+import geopandas as gpd
+from config import DL
+from libpysal.weights import lat2W, w_subset
+from esda.moran import Moran
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--raw-root", type=Path)
@@ -30,9 +34,9 @@ score = np.load(OUT / "suitability.npz")["s0"]
 masks = np.load(OUT / "connected_footprints.npz")["masks"]
 uk = load_countries()
 uk.geometry = uk.geometry.scale(xfact=0.001, yfact=0.001, origin=(0, 0))
-lines = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
-    BNG
-)
+lines = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 kv = (
     lines.voltage.fillna("0")
     .str.split(";")
@@ -235,8 +239,8 @@ for y, (_, r) in enumerate(rows.iterrows()):
         weight="bold",
     )
     ax.text(68, y, str(int(r.kept_5)), ha="center", va="center")
-for x, l in [(17, "Eligible land (km²)"), (47, "Centres"), (58, "Sites"), (68, "≤5 km")]:
-    ax.text(x, -0.87, l, weight="bold", ha="center")
+for x, heading in [(17, "Eligible land (km²)"), (47, "Centres"), (58, "Sites"), (68, "≤5 km")]:
+    ax.text(x, -0.87, heading, weight="bold", ha="center")
 ax.set(xticks=[], yticks=np.arange(4), yticklabels=labels, xlim=(0, 72), ylim=(3.5, -0.72))
 ax.spines["bottom"].set_visible(False)
 save(fig, "fig8_screen")
@@ -270,7 +274,9 @@ if raw:
     ]
     reg = pd.read_csv(raw / "outputs" / "tables" / "02_constraint_summary.csv")
     width = 3
-    fig, axes = plt.subplots(3, width, figsize=(7.35, 9.65), gridspec_kw={"wspace": 0.02, "hspace": 0.23})
+    fig, axes = plt.subplots(
+        3, width, figsize=(7.35, 9.65), gridspec_kw={"wspace": 0.02, "hspace": 0.23}
+    )
     for j, (ax, rule, lab) in enumerate(zip(axes.flat, reject, labs)):
         mask = rule & land
         assert mask.sum() == reg.km2[j], lab
@@ -278,21 +284,27 @@ if raw:
         show(ax, np.where(mask, 1.0, np.nan), ["white", blue])
         ax.set_title(lab, fontsize=10, pad=3)
         ax.text(
-            0.5, -0.06, f"{mask.sum():,} km²", transform=ax.transAxes, ha="center", color=grey, fontsize=9
+            0.5,
+            -0.06,
+            f"{mask.sum():,} km²",
+            transform=ax.transAxes,
+            ha="center",
+            color=grey,
+            fontsize=9,
         )
     assert np.array_equal(land & ~np.logical_or.reduce(reject), a["avail"])
     save(fig, "figF1_individual")
 
 
 # Figure 1 and scale sensitivity of existing capacity.
-import geopandas as gpd
-from config import DL
-from libpysal.weights import lat2W, w_subset
-from esda.moran import Moran
 
 rep = pd.read_csv(DL / "repd_q3_2026.csv", encoding="cp1252", low_memory=False)
 rep.columns = rep.columns.str.strip()
-for key, field in [("mw", "Installed Capacity (MWelec)"), ("x", "X-coordinate"), ("y", "Y-coordinate")]:
+for key, field in [
+    ("mw", "Installed Capacity (MWelec)"),
+    ("x", "X-coordinate"),
+    ("y", "Y-coordinate"),
+]:
     rep[key] = pd.to_numeric(rep[field].astype(str).str.replace(",", ""), errors="coerce")
 sta = ["Operational", "Under construction", "Planned"]
 rep["status"] = rep["Development Status (short)"].map(
@@ -316,7 +328,9 @@ for i, (lab, color) in enumerate(zip(sta, [blue, red, teal])):
     a = fig.add_axes([0.008 + i * 0.335, 0.253, 0.307, 0.661])
     frame(a)
     a.scatter(vis.x / 1e3, vis.y / 1e3, s=vis.mw * 0.34, fc=color, alpha=0.76, lw=0.45, ec="white")
-    a.text(0.5, 1.102, lab, weight="bold", color=color, fontsize=11, ha="center", transform=a.transAxes)
+    a.text(
+        0.5, 1.102, lab, weight="bold", color=color, fontsize=11, ha="center", transform=a.transAxes
+    )
     a.text(
         0.5,
         1.032,
@@ -343,7 +357,7 @@ for i, (label, n) in enumerate(
 ):
     ax = fig.add_axes([0.004 + i * 0.253, 0.038, 0.221, 0.145])
     d = on[on.Country.str.strip() == n]
-    vals = [d.loc[d.status == l, "mw"].sum() / 1000 for l in sta]
+    vals = [d.loc[d.status == status, "mw"].sum() / 1000 for status in sta]
     ax.set_title(label, loc="left", fontsize=9.5, pad=3)
     for j, (value, color) in enumerate(zip(vals, [blue, red, teal])):
         ax.barh(j, value, color=color, height=0.63)
