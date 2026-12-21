@@ -129,6 +129,7 @@ def show(ax, z, cmap):
 
 
 # Figure 6. Centres are located by the actual connected footprint centroid.
+plt.rcParams["font.size"] = 11.2
 fig = plt.figure(figsize=(8.4, 6.7))
 ax = fig.add_axes([0.0, 0.025, 0.432, 0.97])
 frame(ax, lines=True)
@@ -204,7 +205,7 @@ for box, nums, title, labs, bottom in zoom:
     )
     a = fig.add_axes([0.457, bottom, 0.533, 0.372])
     frame(a, box, True)
-    a.set_title(title, fontsize=9.5, loc="left")
+    a.set_title(title, fontsize=10.6, loc="left")
     z = np.full(mask.shape, np.nan)
     for num in nums:
         msk = masks[num - 1]
@@ -255,8 +256,9 @@ for x, col, lab in [
             (x, 0.022), 0.014, 0.018 if x < 0.85 else 0.006, transform=fig.transFigure, fc=col
         )
     )
-    fig.text(x + 0.02, 0.022, lab, fontsize=8.4)
+    fig.text(x + 0.02, 0.022, lab, fontsize=9.6)
 save(fig, "fig6_final")
+plt.rcParams["font.size"] = 9.5
 # Figure 9. Simulation percentiles of site LCOE and direct NPV changes.
 fig, (a, b) = plt.subplots(
     1, 2, figsize=(8.4, 4.68), gridspec_kw={"wspace": 0.62, "width_ratios": [1.23, 1]}

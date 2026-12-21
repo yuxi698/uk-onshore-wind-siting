@@ -14,13 +14,19 @@ This study selects twenty survey areas in Great Britain from a UK-wide land scre
 
 All three rows price routes at 1.25 times straight-line distance to a screened grid supply point (GSP) and use £72.24/MWh for 25 years. The proposed design allows six sites per zone. Limits of four or five allow at most 18 or 19 individually profitable projects under the new filters. The financial advantage includes that change in policy.
 
-The household and bird screens led to revised turbine positions within the same twenty footprints. Of 2,380 initial coordinates, 56 recur in the same project. The refined geometry has 2,380 machines with a minimum spacing of 632 m. Eight preliminary positions intersected The Wash SPA. None remain inside it. Special Protection Areas can affect birds well beyond their boundaries.
+The household and bird screens led to revised turbine positions within the same twenty footprints. Of 2,380 initial coordinates, 52 recur in the same project. The refined geometry has 2,380 machines with a minimum spacing of 632 m. Eight preliminary positions intersected The Wash SPA. None remain inside it. Special Protection Areas can affect birds well beyond their boundaries.
 
-Under the 2025 generation pattern, simulated output earns 88.06% of the average APXMIDP index price. At a time-average £72.24/MWh, the resulting real NPV is £1.42bn if only years 21–25 are indexed and −£1.27bn if all years are indexed. This test isolates timing and does not forecast future prices.
+### From grid cells to turbine centres
 
-The weakest project has a £4.46m margin at the footprint mean and £1.78m under turbine-level sampling. An extra 2.15 km of overhead line would absorb the footprint-based margin. With unpaid losses of 0.5% outside Scotland, the portfolio breaks even at 13.73% Scottish curtailment. All twenty areas require consent, on-site measurements, ecology and access surveys, and firm transmission offers.
+The post-allocation test uses 1,221 located wind projects. Of 2,380 positions passing household and bird screens, 69 entered the separation ring of a rated project. Four more failed after a capacity proxy was introduced and another seventeen after allowing a full rotor radius. The algorithm kept 2,290 points fixed and moved 90 in their own footprints. Minimum clearance beyond the adopted exclusion is 0.98 m. Surveyed boundaries are essential at that tolerance. [See the assumptions](SOURCES.md#existing-wind-and-grid-thresholds).
 
-The full-market case leaves an annual gap of £115.34m across the portfolio or £138.81m if each project must break even separately. The calculation discounts constant annual payments at 7.6% over 25 years. In **outputs/evidence/support.csv**, years_paid is the duration of the hypothetical payment, with 25 years of generation in every case. The rate per MWh uses total portfolio generation even for the separate rule. Actual support payments would depend on the contract terms and future market prices.
+The weakest project, N16, needs an average £68.95/MWh during years 21–25 at site-mean wind or £71.15/MWh using turbine locations. At a £67.60/MWh tail the latter loses £4.81m. Both cases fix the first twenty years at £72.24/MWh.
+
+Under the 2025 generation pattern, simulated output earns 88.05% of the average APXMIDP index price. At a time-average £72.24/MWh, the resulting real NPV is £1.41bn if only years 21–25 are indexed and −£1.28bn if all years are indexed. This test isolates timing and does not forecast future prices.
+
+The weakest project has a £4.46m margin at the footprint mean and £1.47m under turbine-level sampling. An extra 2.15 km of overhead line would absorb the footprint-based margin. With unpaid losses of 0.5% outside Scotland, the portfolio breaks even at 13.73% Scottish curtailment. All twenty areas require consent, on-site measurements, ecology and access surveys, and firm transmission offers.
+
+The full-market case leaves an annual gap of £115.50m across the portfolio or £138.90m if each project must break even separately. The calculation discounts constant annual payments at 7.6% over 25 years. In **outputs/evidence/support.csv**, years_paid is the duration of the hypothetical payment, with 25 years of generation in every case. The rate per MWh uses total portfolio generation even for the separate rule. Actual support payments would depend on the contract terms and future market prices.
 
 ## Existing wind capacity
 
@@ -88,6 +94,9 @@ Start with [the 20-row register](sites.csv). It contains the original financial 
 
 | File under outputs/evidence | Interpretation |
 |---|---|
+| before_buffer.csv, relocations.csv | Starting points and an audit trail for each of the 90 moves |
+| buffer_sensitivity.csv | Four independently restarted clearance scenarios in Appendix B.11 |
+| contract.csv | Financial results at two spatial scales, including N16 tail prices |
 | layout.csv and packing.csv | Final positions and spacing within each footprint |
 | context.csv | Occupied postcode exposure, nearest bird designation and road network measures |
 | wake.csv | Directional array losses, power-curve estimates and the turbine-level sampling sensitivity |
@@ -98,7 +107,7 @@ Start with [the 20-row register](sites.csv). It contains the original financial 
 
 ## Find the results
 
-Use **outputs/recommended** for the land allocation and the fixed-price benchmark. The public reference archive contains the same result tables and report figures apart from the individual exclusion masks. It omits large intermediate arrays, draw-level values and some alternative allocations. Extract it separately from any live run.
+Use **outputs/recommended** for the land allocation and the fixed-price benchmark. The public reference archive contains the same result tables and report figures including the individual exclusion map (F1), precomputed from the full GIS inputs. It omits large intermediate arrays, draw-level values and some alternative allocations. Extract it separately from any live run.
 
 | File under outputs/recommended | Contents |
 |---|---|
@@ -124,7 +133,7 @@ Use **outputs/recommended** for the land allocation and the fixed-price benchmar
 5. Stage 18 places turbines on the filtered 100 m grid. Stage 19 tests matched annual generation, calculates Jensen wakes and forms capped half-hourly profiles from hourly winds. Stage 20 estimates price and transfer exposure. Stage 21 draws the updated figures. The final check includes site membership, cash flows, spacing, transfer errors, capture values and export stress.
 6. Stage 22 reconciles the wind records and national statistics. Stage 23 uses the stage 15 solver with alternative weights and the original eligible land, project positions test and cash flows.
 
-7. Stage 24 compares selection rules and asset ageing. Stage 25 aligns power, demand, prices and export limits. Stage 26 analyses British planning decisions. Stage 27 samples the siting mesh and retries spacing conflicts. Stage 28 produces Figures A4, B3 and D2.
+7. Stage 24 compares selection rules and asset ageing. Stage 25 aligns power, demand, prices and export limits. Stage 26 analyses British planning decisions. Stage 27 samples the siting mesh and retries spacing conflicts. Stage 28 produces Figures A4, B3 and D2. Stage 29 recalculates term and route break-even conditions for both spatial yield assumptions.
 
 The optimisation certificate covers the finite initial catalogue. Post-allocation checks refine only the selected sites. The fixed price, adjusted wind yield, market exposure and export stresses are separate counterfactuals. Stage 25 combines price and export losses on a common sample. Adding the losses independently would overstate damage in the Scottish half-export case by £486m.
 

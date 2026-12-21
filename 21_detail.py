@@ -109,7 +109,12 @@ for j, i in enumerate([3, 19]):
     a.text(0.05, 0.92, "N ↑", transform=a.transAxes, weight="bold", fontsize=8.2)
     bar(a, x - 9.8, y - 9.5, 5)
     a.text(
-        0.5, -0.10, f"Min. spacing  {spacing:.0f} m", transform=a.transAxes, ha="center", fontsize=9
+        0.5,
+        -0.10,
+        f"Min. spacing  {spacing:.0f} m",
+        transform=a.transAxes,
+        ha="center",
+        fontsize=9,
     )
 a = fig.add_axes([0.752, 0.155, 0.229, 0.74])
 labs = ["Zone cap 6", "Zone cap 5", "Zone cap 4", "700 m grid", "Index ≥3.25", "One per GSP"]
@@ -287,3 +292,83 @@ b.set(
 )
 b.set_title("B   Later years only  ·  58 tests", loc="left")
 save(fig, "figE3_panel")
+
+# Figure B4. Zoom in on the largest initial intrusion and count distinct reasons for moves.
+from wind_clearance import wind_circles, PROXY_MW, ROTOR_M
+from matplotlib.patches import Rectangle
+from matplotlib.ticker import MultipleLocator
+
+moves = pd.read_csv(q / "relocations.csv")
+worst = moves.loc[moves.centre_gap_m.idxmin(), "site"]
+changes = moves.loc[moves.site == worst]
+fig, (a, b) = plt.subplots(
+    1, 2, figsize=(9.4, 5.6), gridspec_kw={"wspace": 0.23, "width_ratios": [1.17, 1]}
+)
+x0 = np.floor(changes.x.mean() / 1000) - 4
+y0 = np.floor(changes.y.mean() / 1000) - 5
+a.set(
+    xlim=(x0, x0 + 10),
+    ylim=(y0, y0 + 10),
+    aspect="equal",
+    xlabel="Easting (km)",
+    ylabel="Northing (km)",
+)
+a.set_title("A   " + worst + "   |   Local detail", loc="left", fontsize=12)
+a.set_facecolor("#f5f8fb")
+for row, col in zip(*np.where(masks[c.site.to_list().index(worst)])):
+    a.add_patch(Rectangle((col, 1229 - row), 1, 1, fc="#c6e2ee", ec="white", lw=0.55))
+farms = wind_circles(pd.read_csv(ROOT / "onshore.csv"), PROXY_MW, ROTOR_M)
+for farm in farms.itertuples():
+    x, y = farm.easting_m / 1000, farm.northing_m / 1000
+    radius = farm.radius_m / 1000
+    if x0 - radius < x < x0 + 10 + radius and y0 - radius < y < y0 + 10 + radius:
+        a.add_patch(Circle((x, y), radius, ec="#bc652e", fc="#ffe9cb", lw=1, alpha=0.78))
+        a.add_patch(Circle((x, y), radius - 1.0705, ec="#b6814d", fc="#edbf88", lw=0.8))
+        a.plot(x, y, marker="+", color="#845122", ms=9, mew=1.5)
+loc = dots[dots.site == worst]
+a.scatter(loc.x / 1000, loc.y / 1000, s=18, color=ink, lw=0.25, ec="white", zorder=4)
+for row in changes.itertuples():
+    start = np.array([row.x, row.y]) / 1000
+    end = np.array([row.new_x, row.new_y]) / 1000
+    a.plot(*start, marker="x", color="#b2390d", ms=7, mew=1.6, zorder=8)
+    a.plot(*end, marker="o", color=teal, ms=6, mec="white", mew=0.7, zorder=7)
+    if row.move_m > 400:
+        a.annotate(
+            "",
+            end,
+            start,
+            arrowprops=dict(arrowstyle="->", color=ink, lw=1.4, shrinkA=4, shrinkB=4),
+            zorder=9,
+        )
+a.text(0.93, 0.93, "N ↑", transform=a.transAxes, ha="center", weight="bold", fontsize=11)
+a.xaxis.set_major_locator(MultipleLocator(2))
+a.yaxis.set_major_locator(MultipleLocator(2))
+a.tick_params(labelsize=10)
+bar(a, x0 + 0.45, y0 + 0.38, 2)
+counts = pd.crosstab(moves.site, moves.reason).reindex(c.site, fill_value=0)
+left = np.zeros(len(c))
+for reason, colour, label in [
+    ("rated", blue, "Rated"),
+    ("missing capacity", red, "Proxy"),
+    ("rotor", teal, "Rotor"),
+]:
+    b.barh(c.site, counts[reason], left=left, color=colour, label=label, height=0.68)
+    left += counts[reason].to_numpy()
+b.invert_yaxis()
+b.set(xlim=(0, 13.2), xticks=[0, 3, 6, 9, 12], xlabel="Turbines moved")
+b.set_title("B   Moves by additional check", loc="left", fontsize=12, pad=27)
+b.legend(
+    ncols=3,
+    frameon=False,
+    loc="lower left",
+    bbox_to_anchor=(0, 1.0),
+    borderaxespad=0,
+    columnspacing=0.9,
+    handlelength=1.1,
+    fontsize=9.6,
+)
+
+b.grid(axis="x", color=grid, lw=0.5)
+for j, n in enumerate(left):
+    b.text(n + 0.18, j, str(int(n)), va="center", fontsize=9.6)
+save(fig, "figB4_buffers")

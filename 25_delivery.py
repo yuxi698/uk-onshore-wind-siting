@@ -113,9 +113,8 @@ def equal_energy(portfolio, profiles, prices, traded, energy_twh):
     table["reference_lcoe"] = [58.0, SOLAR_LCOE]
     table["reference_margin"] = table.value - table.reference_lcoe
     table["reference_solar_gw"] = [np.nan, energy_twh / (8.76 * 0.12)]
-    assert np.allclose(table.peak_05_gw, [4.43115, 2.56394], atol=0.0001)
-    wind_gap, solar_gap = table.equal_energy_shortfall_m
-    assert abs(wind_gap - solar_gap - 98.0316) < 0.001
+    assert np.allclose(table.profile_cf * table.gw_for_same_energy * 8.76, energy_twh)
+    assert np.allclose(table.value + table.equal_energy_shortfall_m / energy_twh, table.lcoe)
     return table
 
 

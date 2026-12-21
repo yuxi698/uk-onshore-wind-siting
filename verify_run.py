@@ -1,6 +1,6 @@
 """Independent regression checks for the published 2026 snapshot.
 
-The exchange, allocation and refined layout are distinct outputs (Appendices B.2–B.10).
+The exchange, allocation and refined layout are distinct outputs (Appendices B.2–B.11).
 NPVs are in millions of real pounds. Grid rows run north to south.
 """
 
@@ -135,6 +135,53 @@ def check_evidence(base, folder, footprints, shape):
     assert updated.spa_clear_m.min() > 1000
     candidates = pd.read_csv(base / "eligible_points.csv")
     assert len(updated.merge(candidates, validate="one_to_one")) == len(updated)
+    # Recalculate all distances independently of the layout helper.
+    from scipy.spatial.distance import cdist
+
+    active = pd.read_csv(base / "onshore.csv")
+    active = active.loc[
+        active.detail.isin(["Operational", "Under Construction", "Awaiting Construction"])
+    ].dropna(subset=["easting_m", "northing_m"])
+    assert len(active) == 1221 and active.mw.isna().sum() == 36
+    radii = 1070.5 + np.sqrt(active.mw.fillna(4.2).to_numpy() / (5 * np.pi)) * 1000
+    coordinates = active[["easting_m", "northing_m"]]
+    gaps = cdist(updated[["x", "y"]], coordinates) - radii
+    assert gaps.min() >= 0, "A rotor crosses an existing-project buffer"
+    before = pd.read_csv(folder / "before_buffer.csv")
+    old_gaps = cdist(before[["x", "y"]], coordinates) - radii
+    rated = old_gaps[:, active.mw.notna()] + 70.5
+    assert (rated.min(axis=1) < 0).sum() == 69
+    moved = pd.read_csv(folder / "relocations.csv")
+    assert moved.reason.value_counts().to_dict() == {
+        "rated": 69,
+        "rotor": 17,
+        "missing capacity": 4,
+    }
+    assert moved.site.nunique() == 17
+    unchanged = before.merge(updated, on=["site", "x", "y"], validate="one_to_one")
+    assert len(unchanged) == 2290
+    assert len(moved.merge(before, on=["site", "x", "y"], validate="one_to_one")) == 90
+    assert (
+        len(
+            moved.merge(
+                updated,
+                left_on=["site", "new_x", "new_y"],
+                right_on=["site", "x", "y"],
+                validate="one_to_one",
+            )
+        )
+        == 90
+    )
+    assert pdist(updated[["x", "y"]]).min() >= pdist(before[["x", "y"]]).min()
+    checks = pd.read_csv(folder / "buffer_sensitivity.csv").set_index("case")
+    assert checks.loc["rotor clearance", "moved"] == 90 and checks.positive.min() == 20
+    assert (
+        abs(
+            checks.loc["rotor clearance", "point_npv_m"]
+            - pd.read_csv(folder / "wake.csv").npv_point_cf.sum()
+        )
+        < 0.001
+    )
     exposure = pd.read_csv(folder / "context.csv")
     assert exposure.hh500.sum() == 0 and exposure.km.min() > 1
     panel = pd.read_csv(folder / "validation_panel.csv")
@@ -145,11 +192,11 @@ def check_evidence(base, folder, footprints, shape):
         .query("revenue == 'merchant'")
         .set_index(["years_paid", "rule"])
     )
-    assert abs(support.at[(25, "pooled"), "annual_m"] - 115.339) < 0.001
-    assert abs(support.at[(25, "separate"), "annual_m"] - 138.813) < 0.001
-    assert abs(support.at[(20, "pooled"), "annual_m"] - 125.969) < 0.001
-    assert abs(pd.read_csv(folder / "price_sites.csv").merchant.sum() + 1274.48) < 0.1
-    assert abs(pd.read_csv(folder / "boundary.csv").iloc[0].loss - 0.2949) < 0.001
+    assert abs(support.at[(25, "pooled"), "annual_m"] - 115.502) < 0.001
+    assert abs(support.at[(25, "separate"), "annual_m"] - 138.897) < 0.001
+    assert abs(support.at[(20, "pooled"), "annual_m"] - 126.147) < 0.001
+    assert abs(pd.read_csv(folder / "price_sites.csv").merchant.sum() + 1276.281) < 0.1
+    assert abs(pd.read_csv(folder / "boundary.csv").iloc[0].loss - 0.29496) < 0.001
     assert (pd.read_csv(folder / "wake.csv").npv_point_cf > 0).sum() == 20
     assert len(list((folder / "figures").glob("*.png"))) >= 4
 
@@ -158,7 +205,9 @@ def check_register(out):
     """Match the register, supplementary locations and spatial concentration tests."""
     context = out / "context"
     wind = pd.read_csv(context / "stages.csv").query("type == 'Onshore'")
-    assert wind.records.sum() == 1509 and wind.located.sum() == 1504 and wind.reported.sum() == 1419
+    assert (
+        wind.records.sum() == 1509 and wind.located.sum() == 1504 and wind.reported.sum() == 1419
+    )
     assert abs((wind.known_MW - wind.mapped_MW).sum() - 382.3) < 0.001
     tests = pd.read_csv(context / "sensitivity.csv")
     dates = ["stage", "km", "shift_e", "shift_n"]
@@ -232,13 +281,16 @@ def check_comparisons(out, projects):
         and abs(demand.solar - 0.0748) < 0.0001
     )
     joint = pd.read_csv(folder / "joint.csv")
-    assert (joint.n == 17409).all() and abs(joint.merchant_m.iloc[1] + 4213.112) < 0.01
+    assert (joint.n == 17409).all() and abs(joint.merchant_m.iloc[1] + 4215.108) < 0.01
+    tech = pd.read_csv(folder / "technology.csv")
+    np.testing.assert_allclose(tech.peak_05_gw, [4.43121, 2.56394], atol=1e-5)
+    assert abs(-tech.equal_energy_shortfall_m.diff().iloc[1] - 98.19483) < 0.001
     decision = pd.read_csv(folder / "decisions.csv")
     assert len(decision) == 1608 and decision.recorded.sum() == 1125 and decision.mw.max() == 443
     repair = pd.read_csv(folder / "repair.csv")
-    assert len(repair) == 12 and repair.placed.min() == 119 and repair.min_m.min() >= 600
+    assert len(repair) == 14 and repair.placed.min() == 119 and repair.min_m.min() >= 600
     mesh = pd.read_csv(folder / "mesh_summary.csv")
-    assert list(mesh.all_pass) == [1, 3, 2, 0, 0]
+    assert list(mesh.all_pass) == [1, 2, 1, 0, 0]
     test = np.load(folder / "n20_repair.npz")
     assert pdist(test["initial"]).min() < 600 and pdist(test["revised"]).min() >= 600
     assert len(list(folder.glob("*.png"))) == 3
@@ -266,6 +318,19 @@ def check_report_tables(base, projects):
         np.testing.assert_allclose(
             published[field], rebuilt[field], rtol=0, atol=0.0000051, err_msg=field
         )
+    evidence = base / "outputs/evidence"
+    for name, columns in {
+        "wake": {"point_cf": "point_cf", "npv_point_cf": "npv_point_cf", "wake_base": "wake_base"},
+        "context": {"hh1000": "hh1000", "nearest_spa_km": "km", "median_haul_km": "haul"},
+        "price_sites": {
+            "price_2025": "capture",
+            "indexed_npv_m": "merchant",
+            "indexed_tail_npv_m": "tail",
+        },
+    }.items():
+        table = pd.read_csv(evidence / (name + ".csv")).set_index("site").loc[published.index]
+        for public, field in columns.items():
+            np.testing.assert_allclose(published[public], table[field], rtol=0, atol=0.0000051)
     assert round(projects.capex_m.sum() / 1000, 2) == 18.47
     assert round(projects.rev_m.sum() / 1000, 2) == 2.23
     assert round(np.average(projects.lcoe, weights=projects.gen_gwh), 2) == 67.35
@@ -290,6 +355,14 @@ def check(base):
     check_exchange(out / "final", eligible)
     projects, footprints = check_allocation(out / "recommended", eligible)
     check_evidence(base, out / "evidence", footprints, eligible.shape)
+    contracts = pd.read_csv(out / "evidence/contract.csv")
+    assert len(contracts) == 40
+    for _, sample in contracts.groupby("sampling"):
+        assert (sample.fixed_m > 0).sum() == 20
+        assert sample.loc[sample.tail_m <= 0, "site"].tolist() == ["N16"]
+    n16 = contracts.loc[contracts.site == "N16"].set_index("sampling")
+    assert abs(n16.at["rotor_locations", "required_tail_gbp_mwh"] - 71.15168) < 0.001
+    assert abs(n16.at["area", "required_tail_gbp_mwh"] - 68.95406) < 0.001
     check_register(out)
     check_report_tables(base, projects)
     check_preferences(out, projects)
