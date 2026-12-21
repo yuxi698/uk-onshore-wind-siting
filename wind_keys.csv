@@ -1,0 +1,1612 @@
+source_row,ref_id,detail,name,duplicate
+1,12422,Application Submitted,,0
+15,14491,Awaiting Construction,,0
+21,13419,Application Submitted,,0
+24,11035,Application Submitted,,0
+29,3745,Operational,North Yell Wind Farm (Garth Community Wind Farm),0
+46,3516,Awaiting Construction,,0
+51,14999,Awaiting Construction,,0
+70,13418,Application Submitted,,0
+71,15822,Awaiting Construction,,0
+80,4075,Operational,Gremista Wind Farm,0
+145,17799,Awaiting Construction,,0
+146,6384,Awaiting Construction,,0
+159,6828,Operational,Viking Wind Farm ,0
+166,9031,Application Submitted,,0
+177,3310,Operational,Burradale Hill,0
+181,18502,Application Submitted,,0
+253,17510,Awaiting Construction,,0
+262,20622,Awaiting Construction,,0
+265,2479,Operational,Hywind Scotland Pilot Park (Hywind 2) Demonstrator,0
+297,9873,Awaiting Construction,,0
+348,7595,Under Construction,,0
+357,6136,Operational,Kincardine Offshore Windfarm,0
+360,16083,Awaiting Construction,,0
+362,3802,Operational,Land at Overside and Greenwellheads Farms,0
+365,2741,Operational,St Fergus Moss Wind Farm,0
+373,2540,Operational,Seagreen,0
+374,14144,Awaiting Construction,,0
+378,3723,Operational,Yonderton Farm,0
+384,11851,Awaiting Construction,,0
+385,2965,Operational,North Red Bog,0
+394,3681,Operational,West Knock Wind Cluster,0
+399,2923,Operational,House O'Hill,0
+408,3524,Operational,Upper Ardgrain Wind Farm,0
+415,3980,Operational,Mains of Hatton,0
+418,2505,Operational,European Offshore Wind Deployment Centre (EOWDC) (Aberdeen Bay - Demonstration site),0
+419,15662,Application Submitted,,0
+431,8138,Application Submitted,,0
+437,3968,Operational,Hill of Fiddes,0
+441,17715,Awaiting Construction,,0
+448,19749,Application Submitted,,0
+618,17379,Application Submitted,,0
+622,21192,Application Submitted,,0
+665,4170,Operational,Hill of Skilmafilly Cloffrickford (Denmore) Wind Farm,0
+678,18882,Application Submitted,,0
+718,3075,Operational,Skelmonae Wind Farm,0
+728,3698,Operational,Greenhill Croft,0
+803,2527,Under Construction,,0
+838,3190,Operational,Tullo Farm,0
+861,18828,Awaiting Construction,,0
+874,6259,Awaiting Construction,,0
+884,20912,Application Submitted,,0
+885,2758,Operational,Hill of Balquhindachy extension,0
+886,3548,Operational,Methlick Farmers Wind Energy Project,0
+1692,12960,Awaiting Construction,,0
+1776,2522,Operational,Neart na Gaoithe,0
+1978,20216,Application Submitted,,0
+1980,3429,Operational,Moorhouse Farm,0
+1981,2782,Operational,Courtstone Wind Turbine,0
+1982,4023,Operational,Drone Hill,0
+1986,2867,Operational,St John Hill,0
+1988,4031,Operational,St. Johns Hill,0
+1994,4109,Operational,Meikle Carewe ,0
+1996,17723,Awaiting Construction,,0
+2000,3722,Operational,Little Byth,0
+2001,12504,Awaiting Construction,,0
+2002,6214,Operational,Howpark Wind Farm,0
+2005,15302,Awaiting Construction,,0
+2006,2470,Under Construction,,0
+2007,2471,Awaiting Construction,,0
+2008,2472,Under Construction,,0
+2009,2473,Awaiting Construction,,0
+2013,2839,Operational,Clochnahill Wind Farm,0
+2014,2484,Awaiting Construction,,0
+2017,2487,Operational,Burbo Bank,0
+2018,2488,Operational,Gunfleet Sands - (Demo) Extension,0
+2019,2489,Operational,Gunfleet Sands II ,0
+2020,2490,Operational,Gunfleet Sands Offshore Wind Scheme,0
+2021,2491,Operational,Inner Dowsing ,0
+2022,2492,Operational,Kentish Flats ,0
+2023,2493,Operational,Lynn,0
+2024,2494,Operational,North Hoyle ,0
+2025,2495,Operational,Rhyl Flats ,0
+2027,4346,Operational,Bogenlea Farm,0
+2028,2498,Operational,Scroby Sands ,0
+2029,2499,Operational,Thanet ,0
+2030,2500,Operational,Walney 1,0
+2031,2502,Operational,Hornsea 2 - Optimus and Breesea,0
+2032,2504,Operational,Kentish Flats 2,0
+2034,2506,Operational,Walney 2,0
+2037,2509,Operational,Ormonde Offshore,0
+2038,2510,Operational,Greater Gabbard Wind Farm,0
+2039,2511,Operational,London Array Phase 1,0
+2040,2512,Operational,Sheringham Shoal ,0
+2041,2513,Operational,Centrica (Lincs),0
+2042,2514,Operational,Teeside Offshore Wind Farm,0
+2043,2515,Operational,Race Bank (Phase 1),0
+2045,2517,Under Construction,,0
+2046,2519,Operational,West of Duddon Sands,0
+2047,2520,Operational,Rampion Offshore Wind Farm (Hastings Zone),0
+2048,2672,Operational,Brockholes Wind Cluster,0
+2050,2523,Operational,Blyth Offshore Wind Test Site,0
+2051,2524,Operational,East Anglia 1 (EA 1),0
+2052,2525,Operational,Hornsea 1 - Heron & Njord,0
+2053,2526,Operational,Galloper Wind Farm,0
+2056,2532,Operational,Triton Knoll ,0
+2057,2533,Operational,Walney 3,0
+2060,2538,Operational,Dudgeon East ,0
+2061,2539,Operational,Burbo Bank Extension (Burbo Bank 2),0
+2062,3404,Operational,Haddo,0
+2063,2541,Under Construction,,0
+2064,2543,Operational,Gwynt y Mor ,0
+2065,2544,Operational,Humber Gateway A,0
+2066,2545,Operational,Westermost Rough A,0
+2067,2546,Operational,Barrow ,0
+2071,2555,Operational,South Beach Wind Turbine (Somerton),0
+2072,2556,Operational,Swaffham 1 - Ecotech Wind Park,0
+2073,2559,Operational,Mynydd Gorddu Wind Farm,0
+2076,2563,Operational,Cefn Croes Wind Farm,0
+2077,2564,Operational,Carno 'B' Wind Farm,0
+2078,2565,Operational,Carno 'A' Wind Farm,0
+2079,2566,Operational,Cemmaes 'B' Wind Farm,0
+2080,2567,Operational,Trysglwyn Wind Farm,0
+2081,2568,Operational,Hafoty Ucha '2' and '3' Wind Turbine,0
+2084,2574,Operational,Royal Seaforth Dock Wind Farm,0
+2085,2576,Operational,Cemmaes 'C' Wind Farm,0
+2090,2582,Operational,Llanbabo Wind Farm,0
+2092,2586,Operational,Tow Law Wind Farm,0
+2093,2587,Operational,Kirkheaton Wind Farm,0
+2095,2591,Operational,Great Eppleton Wind Farm,0
+2102,2613,Operational,Great Orton Wind Farm (Extension),0
+2103,2617,Operational,Harlock Hill Wind Farm,0
+2104,2618,Operational,Wharrels Hill Wind Farm,0
+2107,2624,Operational,Siddick Wind Farm,0
+2108,2625,Operational,Oldside Wind Farm,0
+2109,2626,Operational,Haverigg Extension Wind Farm,0
+2112,2630,Operational,Blaen Bowi Wind Farm,0
+2116,2636,Operational,Parc-Cynog Wind Farm,0
+2127,2653,Operational,Moel Maelogen A,0
+2130,2659,Operational,Out Newton Wind Farm,0
+2140,2674,Operational,Maesgwyn,0
+2143,2680,Operational,Spicer Hill Wind Farm,0
+2146,2683,Operational,Ford Motor Company Ltd (Extension),0
+2156,2999,Operational,St John's Well,0
+2157,2694,Operational,Blue Gates Farm,0
+2158,2695,Operational,Celcon Blocks Ltd,0
+2161,4600,Operational,Penmanshiel Wind Farm,0
+2162,3840,Operational,St Johns Wells Wind Cluster Extension,0
+2163,16792,Application Submitted,,0
+2170,3403,Operational,Denhill,0
+2175,2713,Operational,Kirkby Moor,0
+2177,2715,Operational,Bambers II,0
+2193,6577,Awaiting Construction,,0
+2195,2747,Operational,Chelker Reservoir (Retention of Turbines),0
+2213,4179,Operational,Quixwood Moor,0
+2217,2776,Operational,Taff Ely Wind Farm,0
+2224,11270,Awaiting Construction,,0
+2234,2804,Operational,G24 Innovations Turbine,0
+2238,4411,Operational,Brotherton (formerly Paul Matthew Hill wind turbines),0
+2242,4601,Operational,Kinegar Quarry ,0
+2244,2830,Operational,Wind Turbine 1,0
+2245,21341,Application Submitted,,0
+2246,4348,Operational,BROWNIELEYS - 3 WIND TURBINES,0
+2250,4511,Operational,Jacksbank Wind Farm (Glenbervie),0
+2253,3532,Operational,Hill of Easterton,0
+2254,4056,Operational,Hill of Easterton Extension,0
+2256,2866,Operational,Ballymena Wind Park Limited,0
+2258,2873,Operational,Bryn Blaen Wind Farm,0
+2260,2875,Operational,MARCH SEWAGE TREATMENT WORKS - WIND TURBINE,0
+2263,4365,Operational,Easter Tulloch Wind Farm (Tullo Extension),0
+2264,3398,Operational,Droop Hill Wind Farm x,0
+2266,2888,Operational,Brockaghboy Wind Farm - extension,0
+2270,4575,Operational,Hoprigshiels Community Wind Farm,0
+2271,4422,Operational,Tullo Wind Farm South (Ext.),0
+2273,3836,Operational,Backhill of Yonderton Wind Cluster,0
+2274,3819,Operational,Easter Melrose Wind Energy Project,0
+2277,3818,Operational,Tullo Wind Farm North Extension (Shiels Wind Farm),0
+2278,3809,Operational,Milton of Fisherie Wind Cluster,0
+2279,4987,Awaiting Construction,,0
+2281,3405,Operational,Gairnieston Farm,0
+2284,2921,Operational,Chelker Reservoir,0
+2289,2927,Operational,Owenreagh Extension,0
+2290,2928,Operational,Bagmoor,0
+2294,2932,Operational,Croda Chemicals Europe,0
+2296,2935,Operational,"Eastman Chemicals, Workington",0
+2298,6388,Operational,Ferneylea Farm,0
+2299,2938,Operational,Lindhurst Wind Farm,0
+2302,2942,Operational,Saltend Wind Turbine,0
+2303,2943,Operational,Loftsome Bridge,0
+2304,2944,Operational,Nissan Wind Farm,0
+2310,2950,Operational,Parc Cynog Extension,0
+2312,2952,Operational,Ranson Moor (phase 1),0
+2313,2953,Operational,Ranson Moor Wind Farm (Phase 2),0
+2315,2955,Operational,West Durham Wind Farm,0
+2316,2956,Operational,Dyffryn Brodyn Wind Farm,0
+2326,3718,Operational,Castle of Auchry Farm,0
+2327,2968,Operational,Milton Keynes Wind Farm,0
+2330,3574,Operational,Black Hill (Borders),0
+2335,4591,Operational,Aikengall IIa Community Wind Farm,0
+2336,2983,Operational,Broom Hill Farm,0
+2339,2986,Operational,Winscales Moor,0
+2340,2988,Operational,Wind Farm Africa Alive,0
+2350,3002,Operational,Hellrigg Wind farm,0
+2358,3015,Operational,Bryn titli Windfarm,0
+2360,3019,Operational,Delabole (Repowering),0
+2361,3021,Operational,Whittlesey,0
+2367,3028,Operational,Advanced Manufacturing Research Centre,0
+2372,3034,Operational,Solutia UK Ltd,0
+2383,3050,Operational,High Haswell Wind Farm,0
+2390,3057,Operational,Llandinam Windfarm,0
+2394,3061,Operational,Goonhilly Downs Wind Farm Repower,0
+2400,3068,Operational,MSD Cramlington,0
+2402,3666,Operational,Gordonstown Hill Wind Farm,0
+2408,3077,Operational,Carn Vean,0
+2409,3078,Operational,Dewlay Cheese Wind Turbine,0
+2410,3079,Operational,Coal Clough Wind Farm,0
+2412,11863,Application Submitted,,0
+2416,15204,Application Submitted,,0
+2420,4627,Operational,Mid Hill - Phase II,0
+2421,3092,Operational,High Sharpley Wind Farm,0
+2422,4667,Operational,Mid Hill I,0
+2425,3096,Operational,Little Cheyne Court Wind Farm,0
+2426,3097,Operational,Bessy Bell Wind Farm,0
+2427,12025,Application Submitted,,0
+2428,3101,Operational,Long Hill Road,0
+2430,3103,Operational,Corkey Wind Farm,0
+2432,3105,Operational,Ness point Wind Turbine 1,0
+2433,3106,Operational,Elliot's Hill Wind Farm,0
+2437,3110,Operational,Hare Hill (B),0
+2439,3112,Operational,Rigged Hill Wind Farm,0
+2440,3113,Operational,Bin Mountain,0
+2443,4332,Operational,"Aikengall II, Wester Dod Community Wind Farm",0
+2444,4526,Operational,Aikengall,0
+2445,3118,Operational,Owenreagh Wind Farm,0
+2449,3122,Operational,Slieve Rushen Phase 1 Wind Farm,0
+2454,3128,Operational,Bicker Fen,0
+2455,3129,Operational,Stags Holt,0
+2456,3130,Operational,Tappaghan,0
+2458,3132,Operational,Glass Moor,0
+2459,3133,Operational,Gedney Marsh,0
+2464,3114,Operational,Crystal Rig Phase 1,0
+2467,19577,Application Submitted,,0
+2472,3147,Operational,Knabs Ridge Windfarm,0
+2480,3155,Operational,Ramsey 1,0
+2482,3157,Operational,Bambers Farm,0
+2483,3158,Operational,Ford Wind Park - Dagenham,0
+2484,3159,Operational,Swaffham Plashes II,0
+2486,3161,Operational,Shooters Bottom Wind Park,0
+2491,3168,Operational,Bessy Bell Extension,0
+2493,3171,Operational,Caton Moor Windfarm Repowering,0
+2494,3172,Operational,Moel Maelogen A Phase 2,0
+2499,3177,Operational,Scout Moor Windfarm,0
+2501,3179,Operational,The Haven,0
+2502,3784,Operational,Shielburn Farm,0
+2507,3186,Operational,The Hollies,0
+2512,3191,Operational,Garves Mountain Farm,0
+2514,3194,Operational,Avonmouth Port,0
+2520,20549,Application Submitted,,0
+2521,4631,Under Construction,,0
+2526,3440,Operational,Crystal Rig Wind Farm Phase 2a,0
+2530,3210,Operational,Green Park,0
+2532,13540,Application Submitted,,0
+2534,4215,Operational,Crystal Rig Wind Farm Phase III,0
+2535,15874,Under Construction,,0
+2538,3218,Operational,Butterwick Moor,0
+2543,3223,Operational,Southern Law,0
+2546,3536,Operational,Crystal Rig Extension II,0
+2547,3229,Operational,Llangwyryfon,0
+2551,3233,Operational,Roskrow Wind Turbines,0
+2553,11706,Operational,"Arbikie, Inverkeilor - Green Hydrogen Project & Wind Turbine",0
+2557,3241,Operational,Gruig Wind Farm,0
+2558,3242,Operational,Wolf Bog Wind Farm,0
+2559,3243,Operational,Curryfree Wind Farm,0
+2560,3244,Operational,Altahullion Phase II,0
+2561,3245,Operational,Slieve Divena Phase 1 Wind Farm,0
+2563,3247,Operational,Loscar Farm,0
+2564,3248,Operational,Langley Moor,0
+2567,3251,Operational,Land approx 75m South of 141,0
+2569,3253,Operational,Hunter's Hill,0
+2574,2708,Operational,Strath of Brydock - Extension,0
+2575,2922,Operational,Strath of Brydock,0
+2577,3263,Operational,Screggagh,0
+2578,3264,Operational,Westmill Wind Farm,0
+2584,3272,Operational,Lodge Farm 1,0
+2585,6057,Awaiting Construction,,0
+2586,10865,Awaiting Construction,,0
+2589,3277,Operational,"Carno 'A'and 'B' Wind Farm, (Extension)",0
+2598,18555,Application Submitted,,0
+2600,3290,Operational,High Hedley Hope 2 (Extension),0
+2601,16273,Awaiting Construction,,0
+2604,7304,Operational,Deuchries Windfarm (extension) (Bradley 2),0
+2606,4892,Operational,Gawnsmoss Cluster,0
+2608,3911,Operational,Hill of Tillymorgan (Kirkton Farm) Wind turbines ,0
+2609,4360,Operational,Deuchries,0
+2610,10715,Application Submitted,,0
+2618,3313,Operational,Castle Pill - Repowering,0
+2620,4133,Operational,Easter Tolmauds,0
+2623,3529,Operational,Rothiesholm,0
+2624,4008,Operational,Bu Farm,0
+2626,3325,Awaiting Construction,,0
+2633,13602,Application Submitted,,0
+2636,4671,Operational,Boyndie Airfield,0
+2640,3311,Operational,Glens of Foudland,0
+2643,3354,Operational,Weston Airfield Wind Turbines,0
+2648,3359,Operational,Orton Park Farm,0
+2649,3361,Operational,PROMISED LAND FARM,0
+2652,16693,Awaiting Construction,,0
+2653,2822,Operational,Mornflake Oats Wind Turbine,0
+2654,3368,Operational,Nethercott Farm,0
+2656,3806,Operational,Auchinderran Wind Farm,0
+2660,2691,Operational,Boyndie Airfield Extension,0
+2662,3378,Operational,Princes Gate Spring Water,0
+2665,3382,Operational,Sibelco Brassington,0
+2669,16433,Awaiting Construction,,0
+2670,3390,Operational,Lambrigg Wind Farm,0
+2671,3391,Operational,Askam,0
+2672,3392,Operational,Bears Down Wind Farm,0
+2676,3837,Operational,Spurness Wind Farm Repowering,0
+2677,17400,Awaiting Construction,,0
+2678,18910,Application Submitted,,0
+2683,12289,Application Submitted,,0
+2688,20942,Awaiting Construction,,0
+2689,20940,Awaiting Construction,,0
+2696,3902,Operational,Barns of Ayre Wind Turbines (2),0
+2698,3200,Operational,Dummuie,0
+2704,3432,Operational,Royd Moor,0
+2708,3437,Operational,Little Belhus Restoration Site,0
+2709,4114,Operational,Kildrummy Windfarm,0
+2716,4059,Operational,Fallago Rig,0
+2717,19258,Application Submitted,,0
+2718,3449,Operational,Fen Farm,0
+2719,3450,Operational,Darracott Moor,0
+2721,3594,Operational,Muirake,0
+2726,3458,Operational,Crimp Wind Farm,0
+2729,3466,Operational,Hedley Hope,0
+2740,3479,Operational,Coldham Hall,0
+2741,3480,Operational,Whitemill Wind Farm,0
+2748,17721,Awaiting Construction,,0
+2749,6082,Awaiting Construction,,0
+2751,3491,Operational,Great Orton,0
+2752,3492,Operational,Winscales Phase I and II,0
+2754,3494,Operational,Holmside Hall,0
+2755,3495,Operational,High Volts Wind Farm,0
+2756,3496,Operational,Hare Hill,0
+2762,3504,Operational,Great Eppleton Farm Repowering,0
+2765,3507,Operational,Haswell Moor,0
+2768,3510,Operational,Worksop - B&Q,0
+2769,3511,Operational,Cold Northcott,0
+2780,13538,Application Submitted,,0
+2786,3533,Operational,Port of Liverpool - wind,0
+2787,3370,Operational,Bonerbo Wind Turbines,0
+2788,6147,Operational,Pines Burn Wind Farm,0
+2792,3539,Operational,Lissett Airfield Wind Farm,0
+2798,2534,Operational,Moray East,0
+2801,9300,Application Submitted,,0
+2805,3552,Operational,Rheidol Wind Farm,0
+2808,3556,Operational,Bryn Du,0
+2814,3566,Operational,Lendrum's Bridge Wind Farm ( Extension 2),0
+2815,3568,Operational,Lendrum's Bridge Wind Farm,0
+2818,5373,Awaiting Construction,,0
+2820,3575,Operational,Altahullion,0
+2821,3578,Operational,Four Burrows Wind Farm,0
+2823,2724,Operational,Cairnmore Farm,0
+2831,3592,Operational,Wern Ddu Wind Farm,0
+2837,3600,Awaiting Construction,,0
+2839,3602,Operational,Rusholme Wind Farm,0
+2843,3606,Operational,Walkway,0
+2844,3607,Operational,Coldham,0
+2845,3608,Operational,Red Tile,0
+2846,3609,Operational,Deeping St Nicholas Wind Farm,0
+2847,13407,Awaiting Construction,,0
+2848,3611,Operational,Lowca Wind Farm,0
+2850,3613,Operational,Fairfield Farm,0
+2851,3614,Operational,Haverigg Repowering (Haverigg II),0
+2856,17538,Awaiting Construction,,0
+2857,3321,Operational,New Holland,0
+2860,3804,Operational,Myreton Crossroads,0
+2861,8376,Awaiting Construction,,0
+2880,3645,Operational,Melton Common Wind Cluster,0
+2885,3691,Operational,Netherton of Windyhills,0
+2889,3657,Operational,Twin Rivers,0
+2890,3659,Operational,Blyth Harbour Wind Farm,0
+2891,3660,Operational,Penrhys Wind Farm/Ferndale Power Factory,0
+2894,3664,Operational,Avonmouth Wind Power,0
+2896,17113,Awaiting Construction,,0
+2899,4516,Operational,Keith Hill ,0
+2900,3671,Operational,The Grange Wind Farm,0
+2901,3672,Operational,Humphrey Group,0
+2902,3673,Operational,Rodbaston,0
+2903,3674,Operational,Boundary Lane,0
+2906,3677,Operational,Penny Hill Lane,0
+2907,3678,Operational,Magherafelt,0
+2909,3680,Operational,The Michelin Tyre Factory - Ballymena,0
+2911,3682,Operational,Low Spinney Wind Farm,0
+2914,3685,Operational,Swinford Wind Farm,0
+2915,3686,Operational,Burnt House Farm,0
+2919,3605,Operational,Longpark,0
+2920,4623,Operational,Clashindarroch ,0
+2922,17370,Awaiting Construction,,0
+2923,3694,Operational,Frodsham Marsh,0
+2924,3695,Operational,Brechfa Forest West,0
+2925,2485,Operational,Beatrice Demonstrator,0
+2926,4434,Operational,Pogbie Wind Farm 1,0
+2927,3699,Operational,Severn Trent STW,0
+2928,3700,Operational,Spaldington Airfield,0
+2931,3703,Operational,Orchard End ,0
+2933,3705,Operational,Mynydd Bwllfa Wind Farm - Resubmission,0
+2935,3707,Operational,Tirgwynt,0
+2938,3711,Operational,Garreg Lwyd,0
+2940,3713,Operational,Crockbrack,0
+2943,3716,Operational,Connaught Road,0
+2944,3717,Operational,Crockagarron Ext,0
+2946,3776,Operational,Upper Wheedlemont Farm,0
+2950,5637,Operational,Pogbie Wind Farm 2,0
+2952,3726,Operational,Oakdale Business Park,0
+2957,3732,Operational,Boddington Reservoir,0
+2958,3733,Operational,HMP Standford Hill,0
+2959,3734,Operational,Sharpness Docks,0
+2960,3735,Operational,Sancton Hill,0
+2963,3738,Operational,Port of Sheerness Wind Farm (was Lappel Bank),0
+2964,3739,Operational,Stonish Hill (Bilsthorpe),0
+2966,3741,Operational,Stags Holt Extension,0
+2967,3579,Operational,Dun Law Extension,0
+2969,3570,Operational,Dun Law,0
+2972,3748,Operational,Hyndburn Wind Farm,0
+2973,3749,Operational,Tedder Hill Wind cluster,0
+2975,3752,Operational,Lynemouth Windfarm (Resubmission),0
+2977,3754,Operational,Wingates Wind Farm,0
+2982,3761,Operational,Hameldon Hill extension,0
+2985,3764,Operational,Dalby,0
+2986,3765,Operational,Glass moor Extension,0
+2988,3767,Awaiting Construction,,0
+2996,5198,Awaiting Construction,,0
+3002,4350,Operational,Cairnborrow ,0
+3010,3791,Operational,Seamer Wind Farm - Hambleton,0
+3011,3792,Operational,Fanny House Farm/Heysham Moss,0
+3012,3793,Operational,Newthorpe Wind Turbine,0
+3014,3795,Operational,Chelveston Renewable Energy Park Wind Farm (Bedford),0
+3021,3803,Operational,Lancaster University (wind),0
+3024,14255,Awaiting Construction,,0
+3025,3807,Operational,The Limes Wind Turbines,0
+3029,3457,Operational,Toddleburn,0
+3030,4681,Operational,Michelin Tyre Co Ltd - Dundee,0
+3032,3814,Operational,Lilbourne Wind Farm,0
+3045,3827,Operational,Newton Marsh Wind Project,0
+3046,3828,Operational,North Pickenham Airfield,0
+3049,3832,Operational,Wythegill Wind Turbine,0
+3052,3835,Operational,Roos Wind Farm (Resubmission),0
+3059,3842,Operational,K L Technologies Wind Turbine,0
+3062,17434,Awaiting Construction,,0
+3066,3850,Operational,Altaveedan Wind Farm,0
+3068,3852,Operational,Corkey Wind Farm Extension ,0
+3069,3693,Operational,Gallowhill,0
+3071,3856,Operational,Ystgellog Farm Wind Farm ,0
+3072,2521,Operational,Beatrice,0
+3073,3859,Operational,Greencroft Estate Turbines,0
+3074,3862,Operational,Crossness Sewage Works Turbine,0
+3079,6373,Awaiting Construction,,0
+3083,10075,Application Submitted,,0
+3087,3877,Operational,Clondermot Turbines,0
+3094,3887,Operational,Nash Waste Water Treatment Works Turbine,0
+3097,3890,Operational,Marston Vale Country Park Wind Turbine,0
+3100,3893,Operational,Energy Works Hull - Wind Turbine,0
+3102,3896,Operational,Mynydd Y Gwrhyd Windfarm,0
+3103,3897,Operational,Severn Trent Water - Stoke Bardolph Wind Turbine,0
+3108,4072,Operational,Edintore Wind Farm,0
+3110,3904,Operational,Newton Down,0
+3111,3905,Operational,North Steads Wind Farm ,0
+3119,7394,Awaiting Construction,,0
+3122,17153,Application Submitted,,0
+3123,3917,Operational,Garlenick Estate 2 - Wind Turbines,0
+3124,3918,Operational,Goonabarn Farm Wind Turbines,0
+3129,4620,Operational,Langhope Rig,0
+3130,3924,Operational,Bloodhills - repowering,0
+3131,8004,Awaiting Construction,,0
+3133,3927,Operational,Avonmouth Port II,0
+3134,3928,Operational,Tween Bridge Windfarm,0
+3136,2528,Operational,Levenmouth demonstration turbine (Fife Energy Park),0
+3137,3931,Operational,Mynydd Portref,0
+3138,3932,Operational,Fforch Nest Wind Farm pt2,0
+3139,3933,Operational,Gortfinbar,0
+3140,3934,Operational,Carn Hill,0
+3141,3935,Operational,Wadlow Wind Farm,0
+3142,3936,Operational,Bradwell Wind Farm (Repower),0
+3143,3937,Operational,Hazlehead,0
+3144,3938,Operational,Kiln Pit Hill Windfarm,0
+3147,3941,Operational,Otterham Down Wind Farm,0
+3148,3942,Operational,Sixpenny Wood Windfarm,0
+3149,3943,Operational,Earl's Hall,0
+3150,3944,Operational,Mawdesley Moss,0
+3152,3946,Operational,Chelveston Renewable Energy Park Wind Farm (East Northamptonshire),0
+3153,3947,Operational,Bewick Drift,0
+3154,3948,Operational,Hall Farm Routh,0
+3159,3953,Operational,Slieve Kirk (formerly Glenconway),0
+3161,3955,Operational,Slieve Kirk (formerly Altahullion Phase III & Glenconway 2),0
+3162,3956,Operational,Fforch Nest Wind Farm pt1,0
+3163,3957,Operational,Hampole Wind Farm,0
+3164,3958,Operational,Blackstone Edge,0
+3167,3961,Operational,Glenbuck,0
+3168,3962,Operational,Glenbuck,0
+3169,3963,Operational,Marr Windfarm,0
+3170,3964,Operational,Nissan Motors Plant Extn,0
+3175,3969,Operational,Dunmore,0
+3176,3971,Operational,Cotton Farm,0
+3177,3972,Operational,Land at Flimby Hall Farm ,0
+3181,3976,Operational,Carland Cross Wind Farm Repowering,0
+3183,3978,Operational,Yelvertoft Wind Farm,0
+3187,3982,Operational,Tilbury Docks,0
+3188,3983,Awaiting Construction,,0
+3189,3984,Operational,Seamer Windfarm - Stockton on Tees,0
+3190,3985,Operational,South Sharpley Wind Farm (Revised),0
+3191,3986,Operational,Armistead Wind Farm,0
+3192,3987,Operational,Withernwick,0
+3197,3992,Operational,Burton Pidsea (Wadworth Hill) Wind Farm,0
+3208,9953,Application Submitted,,0
+3216,2697,Operational,Hammar's Hill,0
+3220,14484,Awaiting Construction,,0
+3224,4019,Operational,Middlemoor,0
+3227,4022,Operational,Braich Ddu,0
+3231,4026,Operational,Ray Wind Farm,0
+3234,4029,Operational,High Pow Farm ,0
+3238,4033,Operational,Fullabrook Down Wind Farm,0
+3241,4678,Operational,Flotta,0
+3244,4039,Operational,Pant y wal,0
+3245,3108,Operational,Causeymire,0
+3246,4041,Operational,Crighshane,0
+3247,4042,Operational,Townlands of Carrickatane,0
+3249,4044,Operational,Green Rigg,0
+3252,4047,Operational,Church Hill,0
+3253,4048,Operational,Crockagarran,0
+3257,4053,Operational,Thornog Windfarm,0
+3258,4054,Operational,Slieve Divena Phase 2 Wind Farm,0
+3261,4057,Operational,Batsworthy Cross,0
+3262,4058,Operational,Slieve Kirk,0
+3263,10987,Application Submitted,,0
+3264,8002,Application Submitted,,0
+3265,4061,Operational,Mynydd y Betws,0
+3269,4065,Operational,Slieveglass,0
+3270,4066,Operational,Molly Mountain,0
+3271,4067,Operational,Turncole Wind Farm,0
+3272,4068,Operational,Derby Sewage Treatment Works,0
+3273,4069,Operational,Grange ,0
+3274,4070,Operational,Goole Fields ll Wind Farm,0
+3278,3214,Operational,Carcant Windfarm,0
+3280,4076,Operational,Common Barn Wind Farm,0
+3282,19100,Application Submitted,,0
+3283,9864,Application Submitted,,0
+3285,4081,Operational,Thornog Windfarm Extension,0
+3288,4084,Operational,Kelmarsh Wind Farm (Resubmission),0
+3292,4062,Operational,Ark Hill,0
+3299,4097,Operational,Upper Holton Wind Farm,0
+3306,4104,Operational,Tallentire Hill,0
+3307,2742,Operational,"West Hill, Flotta",0
+3309,4107,Operational,Pollnalaght (Cornavarrow),0
+3310,4108,Operational,Seegronan,0
+3312,18712,Application Submitted,,0
+3313,4111,Operational,Eshmore,0
+3314,4112,Operational,Castlecraig,0
+3315,4113,Operational,East Midlands Airport,0
+3318,4116,Operational,Airfield Farm (Podington) ,0
+3326,4124,Operational,Tievenameenta,0
+3327,3308,Operational,Thorfinn Wind Farm - NM2000,0
+3328,3789,Awaiting Construction,,0
+3331,3120,Operational,Thorfinn Wind Farm - NM1500,0
+3339,4138,Operational,Maerdy,0
+3340,4139,Operational,Altamuskin,0
+3341,4140,Operational,Woodlands Barton Wind Project,0
+3342,4141,Operational,Westnewton,0
+3343,4142,Operational,Windyhill Road (Dunbeg) Wind Farm,0
+3344,4143,Operational,Cloonty Wind Farm,0
+3350,4149,Awaiting Construction,,0
+3352,4151,Operational,Curraghamulkin (Dooish Wind Farm),0
+3353,4152,Operational,Teiges,0
+3356,4155,Operational,Monnaboy Wind Farm,0
+3357,4156,Operational,Crockandun,0
+3358,3307,Operational,Burgar Hill,0
+3359,4158,Application Submitted,,0
+3360,4159,Operational,Avonmouth Port - extension,0
+3362,3408,Operational,"Burgar Hill (land Near), Evie",0
+3364,4163,Operational,Barmoor South Wind Farm ,0
+3365,4164,Operational,Winwick,0
+3366,4165,Awaiting Construction,,0
+3368,4167,Operational,Sisters,0
+3369,4168,Operational,East Youlstone Wind Farm,0
+3374,4174,Operational,Heysham South Wind Farm,0
+3375,4175,Operational,Woolley Hill Wind Farm,0
+3377,4177,Operational,Furness Wind Farm/High Winds (Harlock Repowering) ,0
+3378,4121,Operational,Hill of Stroupster Windfarm,0
+3381,4181,Application Submitted,,0
+3387,4187,Application Submitted,,0
+3389,14535,Application Submitted,,0
+3392,3433,Operational,Stroupster Wind Farm - additional turbine,0
+3393,4193,Operational,Mynydd Brombil Wind Farm,0
+3394,4194,Operational,Mynydd Portref Wind Farm extension,0
+3396,4196,Operational,Longlands Lane,0
+3398,4198,Awaiting Construction,,0
+3399,13176,Application Submitted,,0
+3404,4206,Operational,Ryder Point Quarry Wind Turbines,0
+3406,4210,Operational,Burton Wold Wind Farm - Northern Extension ,0
+3407,3299,Operational,Bowbeat Emly Bank / Rough Side,0
+3408,4363,Operational,Earlseat,0
+3423,4227,Operational,Dunsland Cross Wind Farm,0
+3429,4233,Operational,Potato Pot Wind Farm,0
+3436,8468,Under Construction,,0
+3440,4245,Operational,Inishative,0
+3441,4246,Operational,Corby Knowe,0
+3442,11608,Application Submitted,,0
+3443,4248,Operational,Wryde Croft,0
+3444,4249,Operational,Brockaghboy Wind Farm,0
+3445,4250,Operational,Wandylaw,0
+3446,4251,Awaiting Construction,,0
+3448,4244,Operational,Dorenell Wind Farm (Previously Site A and B Scaut Hill),0
+3450,4255,Operational,Crockbaravally Wind Farm,0
+3451,4256,Operational,Bishopthorpe,0
+3453,4524,Operational,Craig Wind Farm,0
+3455,4260,Operational,Keadby Wind Farm,0
+3456,10999,Application Submitted,,0
+3459,4264,Operational,Eglish Mountain,0
+3461,4266,Operational,Den Brook,0
+3472,3285,Operational,Achairn,0
+3474,5188,Awaiting Construction,,0
+3480,16709,Awaiting Construction,,0
+3486,4295,Operational,Double Arches Quarry Wind Turbine,0
+3488,4297,Operational,Craiggore windfarm,0
+3491,4122,Operational,Burn of Whilk,0
+3492,4301,Awaiting Construction,,0
+3494,13412,Awaiting Construction,,0
+3497,8061,Awaiting Construction,,0
+3503,4312,Awaiting Construction,,0
+3505,4449,Operational,Solwaybank Wind Farm,0
+3507,4316,Operational,Hallburn Farm ,0
+3511,4320,Operational,Crockdun,0
+3512,4321,Operational,Coal Clough Wind Farm Repowering,0
+3516,4325,Operational,Shantavny Scotch,0
+3517,4326,Operational,Shepham Lane ,0
+3518,4327,Operational,Sober Hill Wind Farm ,0
+3519,4425,Operational,Wathegar 2 Wind Farm,0
+3521,15099,Awaiting Construction,,0
+3523,4333,Operational,Alaska Wind Farm ,0
+3524,4351,Operational,Camster II,0
+3525,4335,Operational,Alveston Wind Park,0
+3526,17137,Application Submitted,,0
+3535,4345,Operational,Boardinghouse Wind Farm,0
+3544,4354,Operational,Crook Hill (Calderdale MBC) 1 of 2,0
+3545,3757,Operational,Wathegar wind farm,0
+3547,3701,Operational,Hillhead of Auquhirie,0
+3549,4361,Operational,Draperstown (Brackagh) Wind Farm,0
+3550,11065,Application Submitted,,0
+3557,4369,Operational,Gayton Le Marsh Wind Farm,0
+3559,4093,Operational,Skeddoway Farm Wind Turbine ,0
+3560,4404,Operational,Noble Foods,0
+3561,4373,Operational,Goole Fields,0
+3562,4374,Operational,Greenvale AP Wind Turbine ,0
+3564,8397,Awaiting Construction,,0
+3565,4377,Under Construction,,0
+3568,11854,Application Submitted,,0
+3569,19173,Application Submitted,,0
+3570,4384,Awaiting Construction,,0
+3572,4094,Operational,Middle Balbeggie Wind Turbines,0
+3576,4390,Operational,Lambs Hill,0
+3577,18585,Application Submitted,,0
+3585,4399,Operational,M1 Wind Farm,0
+3588,4403,Operational,New Rides Wind Farm,0
+3589,16878,Application Submitted,,0
+3593,4408,Operational,Ovenden Moor (Repower) ,0
+3594,4409,Operational,Pant y wal extension,0
+3595,4410,Operational,Park Spring Wind Farm,0
+3597,4412,Operational,Pen Bryn Oer Wind Farm,0
+3599,4414,Operational,Ramsey Wind Farm Extension,0
+3600,4415,Operational,Red Gap Moor Wind Farm,0
+3603,4419,Operational,Todmorden Moor  ,0
+3605,10883,Application Submitted,,0
+3608,4424,Operational,Watford Lodge,0
+3609,3207,Operational,Bilbster Wind Farm,0
+3615,4432,Operational,Withernwick extension,0
+3624,4299,Operational,Lochend Wind Farm,0
+3626,10656,Application Submitted,,0
+3630,14110,Awaiting Construction,,0
+3636,4006,Operational,Camster,0
+3643,4633,Operational,Crossdykes,0
+3644,12283,Application Submitted,,0
+3655,4483,Operational,Lawrence Landfill,0
+3657,4485,Operational,Maesgwyn Wind Farm - extension,0
+3664,4493,Operational,Halifax Farm,0
+3668,4497,Operational,Norton Fields Farm,0
+3671,4009,Operational,Drumderg,0
+3674,4504,Operational,Slieve Rushen Extension,0
+3682,4513,Operational,New Albion Wind Farm,0
+3686,18325,Application Submitted,,0
+3688,6158,Operational,Moray West Offshore Wind Farm Project,0
+3696,5195,Under Construction,,0
+3701,4532,Operational,Hawton Wind Farm,0
+3706,4034,Operational,Little Raith Farm,0
+3710,4078,Operational,Clentrie Wind Farm (Gevens),0
+3713,4544,Operational,Beck Burn ,0
+3721,4552,Operational,Clocaenog Forest Wind Farm,0
+3726,4557,Operational,Altamuskin Extension,0
+3727,4558,Operational,Rathsherry ,0
+3732,4563,Operational,Elginny Hill ,0
+3733,4564,Awaiting Construction,,0
+3734,4565,Awaiting Construction,,0
+3739,4570,Application Submitted,,0
+3740,4571,Awaiting Construction,,0
+3754,8046,Operational,Lower Rumster wind turbine,0
+3756,3396,Operational,Welton Of Creuchies,0
+3763,4595,Operational,Pen Y Cymoedd,0
+3766,4598,Operational,M1 J18 Wind Turbines,0
+3772,4604,Operational,St. Breock Re-Power ,0
+3776,6275,Awaiting Construction,,0
+3777,10846,Application Submitted,,0
+3782,7582,Application Submitted,,0
+3790,4624,Operational,Galsworthy Wind Park,0
+3801,4014,Operational,Hill of Towie (Drummuir),0
+3802,4637,Operational,French Farm,0
+3807,4642,Operational,Moor House Wind Farm ,0
+3809,4644,Operational,Llynfi Afan Renewable Energy Park,0
+3812,4647,Operational,Fraisthorpe Wind Farm,0
+3813,4648,Operational,Mynydd Y Gwair Wind Farm ,0
+3814,4649,Operational,Jack's Lane Wind Farm,0
+3815,4650,Under Construction,,0
+3816,4651,Operational,Denzell Downs Wind Farm,0
+3817,4652,Operational,Long Mountain,0
+3818,4653,Operational,Cregganconroe,0
+3819,4654,Operational,Ora More,0
+3820,4655,Operational,Reaps Moss Wind Farm ,0
+3821,4656,Operational,"Llynfi Renewable Energy Park, Land at Mynydd Caerau",0
+3822,4657,Operational,Chiplow,0
+3823,4658,Operational,Hook Moor,0
+3824,4659,Operational,Crook Hill (Rochdale MBC) 2 of 2,0
+3825,4660,Operational,Far Marsh Farm ,0
+3826,4661,Operational,Wear Point,0
+3827,4662,Operational,Middlewick wind farm,0
+3828,4663,Operational,Blyth Harbour Wind Farm (re-power),0
+3829,3684,Operational,Westfield,0
+3830,4665,Operational,Carsington Pasture,0
+3831,4666,Operational,Langford Wind Farm,0
+3832,4599,Operational,Tullymurdoch Wind Farm,0
+3835,4670,Operational,Blaengwen ,0
+3837,4672,Operational,Burton Wold Windfarm,0
+3838,4673,Operational,Callagheen,0
+3839,19511,Application Submitted,,0
+3842,4677,Operational,Ffynnon Oer Wind Farm,0
+3845,4680,Operational,Lough Hill,0
+3849,4684,Operational,Mynydd Clogau Wind Farm,0
+3850,4685,Operational,New Barn Farm,0
+3851,4686,Operational,North Pickenham,0
+3852,3534,Operational,Rothes Wind (Cairn Uish),0
+3853,4688,Operational,Tappaghan Extension,0
+3854,4689,Operational,Tir Mostyn And Foel Goch Wind Farm,0
+3855,4690,Operational,Trimdon Grange,0
+3861,3951,Operational,Rothes Wind Farm (Extension) (II),0
+3889,4728,Application Submitted,,0
+3909,2780,Operational,Mossmorran Wind Farm,0
+3916,4764,Awaiting Construction,,0
+3925,4088,Operational,Goathill Quarry Turbine,0
+3927,4817,Operational,Binn Eco Park - Wind Farm,0
+3933,4790,Operational,Kingspan,0
+3944,10775,Awaiting Construction,,0
+3951,16660,Awaiting Construction,,0
+3968,14399,Application Submitted,,0
+4000,4893,Awaiting Construction,,0
+4001,8134,Awaiting Construction,,0
+4008,4902,Awaiting Construction,,0
+4014,4908,Operational,Quarrendon Fields,0
+4017,17132,Awaiting Construction,,0
+4019,4917,Operational,Newstead and Annesley Wind Turbine ,0
+4020,17133,Awaiting Construction,,0
+4050,4957,Awaiting Construction,,0
+4061,4976,Operational,Beckton Sewage Treatment Works,0
+4075,4995,Operational,Melton Waste Park ,0
+4113,4646,Operational,Bad a Cheo Wind Farm,0
+4123,5082,Awaiting Construction,,0
+4179,5166,Awaiting Construction,,0
+4186,4636,Operational,Halsary Wind Farm,0
+4196,3126,Operational,Boulfruich,0
+4209,5211,Awaiting Construction,,0
+4215,5222,Application Submitted,,0
+4255,5277,Operational,Burton Wold Wind Farm South,0
+4301,4330,Operational,Achlachan Wind Farm,0
+4308,3627,Operational,Ewe Hill (extension),0
+4309,4015,Operational,Ewe Hill,0
+4370,6833,Application Submitted,,0
+4402,4517,Operational,Minsca,0
+4408,18893,Awaiting Construction,,0
+4474,5555,Operational,ANP Newport Wind Turbine,0
+4514,5598,Operational,Brenig Wind Farm,0
+4595,4261,Operational,Berry Burn,0
+4614,10267,Awaiting Construction,,0
+4616,11989,Awaiting Construction,,0
+4636,4687,Operational,Paul's Hill and Extension,0
+4650,6407,Awaiting Construction,,0
+4657,3581,Operational,Lochelbank Wind Farm II,0
+4716,5867,Awaiting Construction,,0
+4721,3538,Operational,Glenkerie Wind Farm,0
+4741,16567,Application Submitted,,0
+4751,2704,Operational,"F M C Land, Pitreavie Business Park",0
+4783,2687,Operational,FMC Technologies,0
+4792,10900,Awaiting Construction,,0
+4822,6013,Operational,"Parc Stormy, Stormy Down",0
+4832,6033,Operational,Bodtegir,0
+4856,6079,Operational,West of Rhiwfelin Fach Farm,0
+4866,6096,Operational,Glengesh Lower Forest (Murley),0
+4881,6120,Operational,Checkley Wood Farm,0
+4894,6143,Awaiting Construction,,0
+4898,6154,Awaiting Construction,,0
+4900,12824,Application Submitted,,0
+4915,6372,Awaiting Construction,,0
+4929,6187,Awaiting Construction,,0
+4984,12855,Application Submitted,,0
+4989,6293,Operational,Accolade Wines,0
+4995,3317,Under Construction,,0
+5018,8909,Awaiting Construction,,0
+5024,10633,Awaiting Construction,,0
+5029,6378,Under Construction,,0
+5031,5949,Awaiting Construction,,0
+5043,4225,Operational,Harburnhead Wind Farm,0
+5044,13624,Application Submitted,,0
+5046,6422,Operational,Graig Fatha Farm,0
+5050,4437,Operational,Minnygap,0
+5052,6439,Application Submitted,,0
+5054,4381,Operational,Hill of Glaschyle Wind Farm,0
+5058,11980,Awaiting Construction,,0
+5062,12307,Awaiting Construction,,0
+5065,17559,Awaiting Construction,,0
+5069,6483,Under Construction,,0
+5081,6501,Operational,Race Bank (Phase 2),0
+5087,6509,Operational,"Longlands Farm, Rush Wall Lane",0
+5096,4021,Operational,Baillie Wind Farm,0
+5107,6556,Under Construction,,0
+5112,6562,Awaiting Construction,,0
+5118,4011,Operational,Clyde Wind Farm,0
+5119,5187,Operational,Hill of Lybster (Wind Turbine - Extension),0
+5126,8196,Application Submitted,,0
+5130,4178,Operational,Clyde Wind Farm Extension (Clyde 2),0
+5133,4211,Operational,Pearie Law Wind Farm,0
+5140,6620,Awaiting Construction,,0
+5145,15147,Awaiting Construction,,0
+5146,3309,Operational,Hill of Lybster,0
+5147,4679,Operational,Forss Wind Farm (Extension),0
+5150,6636,Operational,Forss Wind Farm,0
+5153,6646,Awaiting Construction,,0
+5156,6652,Awaiting Construction,,0
+5163,8847,Awaiting Construction,,0
+5167,10660,Awaiting Construction,,0
+5170,15299,Awaiting Construction,,0
+5171,4683,Operational,Muirhall,0
+5185,7708,Operational,Limekiln Wind Farm (Extension),0
+5186,6725,Application Submitted,,0
+5191,2908,Application Submitted,,0
+5192,4119,Operational,Harestanes,0
+5201,8003,Application Submitted,,0
+5209,8344,Awaiting Construction,,0
+5218,6773,Awaiting Construction,,0
+5219,6774,Awaiting Construction,,0
+5221,3873,Operational,Muirhall Extension,0
+5222,4281,Operational,Muirhall South,0
+5227,6790,Awaiting Construction,,0
+5230,3232,Operational,Pates Hill,0
+5234,6801,Awaiting Construction,,0
+5237,6810,Awaiting Construction,,0
+5238,6812,Awaiting Construction,,0
+5242,6818,Under Construction,,0
+5249,6005,Operational,Limekiln Wind Farm ,0
+5271,6327,Under Construction,,0
+5287,7710,Awaiting Construction,,0
+5315,7868,Application Submitted,,0
+5380,3487,Operational,Green Knowes,0
+5406,7587,Awaiting Construction,,0
+5489,6363,Under Construction,,0
+5498,4263,Operational,Tormywheel,0
+5502,4520,Operational,Dalswinton,0
+5509,17557,Application Submitted,,0
+5535,7213,Awaiting Construction,,0
+5536,6208,Awaiting Construction,,0
+5573,4028,Operational,Griffin Wind farm,0
+5578,7271,Awaiting Construction,,0
+5594,7289,Awaiting Construction,,0
+5605,17554,Application Submitted,,0
+5606,10585,Awaiting Construction,,0
+5610,7312,Operational,The Low Carbon Energy Generation Project at Keele University,0
+5619,7329,Awaiting Construction,,0
+5625,7370,Awaiting Construction,,0
+5627,4747,Operational,Southrigg,0
+5628,7346,Awaiting Construction,,0
+5629,12506,Application Submitted,,0
+5634,7354,Awaiting Construction,,0
+5641,7367,Awaiting Construction,,0
+5656,7387,Awaiting Construction,,0
+5659,7392,Awaiting Construction,,0
+5666,7402,Application Submitted,,0
+5670,7406,Awaiting Construction,,0
+5671,7407,Awaiting Construction,,0
+5675,7415,Application Submitted,,0
+5677,7418,Application Submitted,,0
+5680,6264,Under Construction,,0
+5687,7436,Awaiting Construction,,0
+5689,7445,Awaiting Construction,,0
+5690,14991,Application Submitted,,0
+5693,7450,Application Submitted,,0
+5696,2496,Operational,Robin Rigg East,0
+5706,6324,Operational,Burnfoot East Wind Farm (further extension),0
+5707,4085,Operational,Torrance Farm Wind Park Extension,0
+5708,3799,Operational,Torrance Farm,0
+5718,7489,Awaiting Construction,,0
+5719,7491,Awaiting Construction,,0
+5720,7494,Awaiting Construction,,0
+5725,7504,Awaiting Construction,,0
+5734,7522,Application Submitted,,0
+5735,7524,Operational,Severn Road,0
+5738,7530,Application Submitted,,0
+5747,7543,Awaiting Construction,,0
+5748,7544,Operational,Dundrinne Road,0
+5749,7545,Awaiting Construction,,0
+5756,7560,Awaiting Construction,,0
+5759,7563,Awaiting Construction,,0
+5761,4450,Operational,Burnfoot Hill Extension,0
+5767,2902,Operational,Burnfoot Hill,0
+5775,7588,Operational,Land near Ventonteague ,0
+5778,7592,Application Submitted,,0
+5782,10772,Awaiting Construction,,0
+5787,7603,Awaiting Construction,,0
+5791,4307,Operational,West Benhar wind farm,0
+5794,7612,Awaiting Construction,,0
+5797,7615,Awaiting Construction,,0
+5804,7627,Awaiting Construction,,0
+5809,7633,Awaiting Construction,,0
+5811,7635,Awaiting Construction,,0
+5812,4223,Operational,Rhodders Wind Farm,0
+5813,7639,Awaiting Construction,,0
+5814,7640,Awaiting Construction,,0
+5817,7643,Awaiting Construction,,0
+5818,7644,Awaiting Construction,,0
+5819,7645,Awaiting Construction,,0
+5821,7647,Awaiting Construction,,0
+5823,7650,Awaiting Construction,,0
+5824,7651,Awaiting Construction,,0
+5826,3116,Operational,Black Law,0
+5832,7664,Awaiting Construction,,0
+5834,7667,Application Submitted,,0
+5837,7672,Awaiting Construction,,0
+5838,7673,Application Submitted,,0
+5839,4253,Operational,Black Law Extension - 1a,0
+5840,4580,Operational,Black Law Extension - 1b,0
+5846,7680,Awaiting Construction,,0
+5847,7682,Application Submitted,,0
+5849,13132,Awaiting Construction,,0
+5850,4125,Operational,Burnhead,0
+5854,7691,Awaiting Construction,,0
+5855,7692,Awaiting Construction,,0
+5858,7698,Awaiting Construction,,0
+5859,7699,Awaiting Construction,,0
+5863,7704,Awaiting Construction,,0
+5866,13625,Application Submitted,,0
+5873,7719,Awaiting Construction,,0
+5910,7768,Awaiting Construction,,0
+5915,7991,Under Construction,,0
+5917,7777,Awaiting Construction,,0
+5919,7779,Awaiting Construction,,0
+5924,7784,Awaiting Construction,,0
+5925,4218,Operational,Drumduff,0
+5933,7801,Application Submitted,,0
+5936,7805,Awaiting Construction,,0
+5937,2497,Operational,Robin Rigg West,0
+5939,7809,Awaiting Construction,,0
+5951,7833,Awaiting Construction,,0
+5955,19465,Awaiting Construction,,0
+5956,9317,Application Submitted,,0
+5959,11669,Application Submitted,,0
+5967,7861,Awaiting Construction,,0
+5970,7864,Application Submitted,,0
+5975,18494,Application Submitted,,0
+5976,8263,Awaiting Construction,,0
+5977,5062,Application Submitted,,0
+6001,7920,Awaiting Construction,,0
+6007,7931,Awaiting Construction,,0
+6008,7935,Awaiting Construction,,0
+6019,4484,Operational,Plascow wind cluster ,0
+6022,7952,Awaiting Construction,,0
+6033,7964,Awaiting Construction,,0
+6057,11032,Awaiting Construction,,0
+6060,14768,Application Submitted,,0
+6085,8042,Awaiting Construction,,0
+6096,10998,Awaiting Construction,,0
+6109,8077,Awaiting Construction,,0
+6111,8083,Awaiting Construction,,0
+6120,8095,Application Submitted,,0
+6128,4420,Operational,Tom Nan Clach,0
+6129,8106,Awaiting Construction,,0
+6134,8126,Application Submitted,,0
+6138,5348,Application Submitted,,0
+6139,8135,Awaiting Construction,,0
+6141,16025,Application Submitted,,0
+6154,8166,Application Submitted,,0
+6173,8194,Application Submitted,,0
+6175,3651,Operational,Rosehill Wind Turbines,0
+6178,8200,Awaiting Construction,,0
+6196,8224,Application Submitted,,0
+6203,8231,Awaiting Construction,,0
+6204,8232,Awaiting Construction,,0
+6208,8236,Awaiting Construction,,0
+6209,8237,Awaiting Construction,,0
+6214,4440,Operational,Middle Muir Wind Farm,0
+6218,8252,Application Submitted,,0
+6219,8253,Awaiting Construction,,0
+6223,8258,Awaiting Construction,,0
+6227,8262,Application Submitted,,0
+6230,8266,Awaiting Construction,,0
+6236,8273,Awaiting Construction,,0
+6239,8276,Application Submitted,,0
+6240,8277,Application Submitted,,0
+6242,8279,Awaiting Construction,,0
+6255,6708,Operational,Broken Cross (Former Surface Mine),0
+6264,15125,Awaiting Construction,,0
+6266,13824,Application Submitted,,0
+6276,4027,Operational,Calliachar,0
+6286,13638,Application Submitted,,0
+6289,8422,Awaiting Construction,,0
+6296,8431,Awaiting Construction,,0
+6303,8438,Awaiting Construction,,0
+6314,3435,Operational,Gordonbush (extension),0
+6326,3662,Operational,Gordonbush,0
+6327,15144,Operational,Watsonhead Wind Farm,0
+6353,3415,Operational,Tod Hill Farm Wind Turbines,0
+6400,4110,Operational,Andershaw,0
+6413,19472,Application Submitted,,0
+6425,8867,Awaiting Construction,,0
+6426,8868,Awaiting Construction,,0
+6427,8869,Awaiting Construction,,0
+6429,8871,Application Submitted,,0
+6430,8872,Awaiting Construction,,0
+6431,8873,Awaiting Construction,,0
+6432,8874,Awaiting Construction,,0
+6433,8875,Awaiting Construction,,0
+6434,8876,Awaiting Construction,,0
+6435,8877,Awaiting Construction,,0
+6452,13097,Awaiting Construction,,0
+6459,2673,Operational,Kilbraur Windfarm Farlary - Extension,0
+6493,9017,Application Submitted,,0
+6494,9018,Awaiting Construction,,0
+6506,4584,Under Construction,,0
+6517,12284,Application Submitted,,0
+6524,7456,Operational,Hagshaw Hill (Repowering),0
+6566,17821,Awaiting Construction,,0
+6570,9159,Application Submitted,,0
+6604,4625,Operational,Strathy North,0
+6605,3633,Under Construction,,0
+6607,3328,Under Construction,,0
+6620,9252,Awaiting Construction,,0
+6643,3236,Operational,Greendykeside,0
+6678,2860,Under Construction,,0
+6722,5393,Operational,Douglas West and Dalquhandy Renewable Energy Project,0
+6723,6826,Under Construction,,0
+6725,9468,Awaiting Construction,,0
+6736,9499,Awaiting Construction,,0
+6752,7886,Awaiting Construction,,0
+6785,13249,Application Submitted,,0
+6791,9595,Awaiting Construction,,0
+6792,4213,Operational,Greengairs East Wind Farm,0
+6794,9599,Awaiting Construction,,0
+6840,9675,Awaiting Construction,,0
+6841,9676,Application Submitted,,0
+6844,9685,Awaiting Construction,,0
+6853,6173,Operational,Woodlands Wind Farm,0
+6855,9713,Awaiting Construction,,0
+6860,9725,Awaiting Construction,,0
+6877,9757,Awaiting Construction,,0
+6907,9803,Awaiting Construction,,0
+6915,16991,Application Submitted,,0
+6944,20714,Awaiting Construction,,0
+6955,16396,Application Submitted,,0
+6959,15963,Application Submitted,,0
+6980,6590,Under Construction,,0
+6988,9961,Application Submitted,,0
+6998,9980,Application Submitted,,0
+7005,3915,Operational,LADEHEAD FARM - WIND TURBINES,0
+7018,11481,Awaiting Construction,,0
+7028,10034,Awaiting Construction,,0
+7035,3747,Operational,Damhead Farm,0
+7050,4418,Under Construction,,0
+7076,3676,Operational,Nutberry Wind Farm,0
+7100,3220,Operational,Hagshaw Hill Wind Farm Extension,0
+7101,3301,Operational,Hagshaw Hill Wind Farm,0
+7102,3593,Operational,Hagshaw Hill Wind Farm,0
+7108,6106,Operational,Marshill Farm,0
+7110,7679,Awaiting Construction,,0
+7111,7679,Awaiting Construction,,1
+7114,3202,Operational,Kilbraur Windfarm,0
+7133,10304,Under Construction,,0
+7147,10343,Awaiting Construction,,0
+7238,4385,Under Construction,,0
+7239,11917,Awaiting Construction,,0
+7250,3667,Operational,The Rosti Factory,0
+7255,10591,Awaiting Construction,,0
+7259,3647,Operational,Moy Wind Farm (2nd Application),0
+7264,12079,Awaiting Construction,,0
+7275,4514,Operational,Sunnyside wind cluster,0
+7280,5455,Operational,Cumberhead Wind Farm,0
+7285,15331,Awaiting Construction,,0
+7291,7204,Awaiting Construction,,0
+7317,19950,Awaiting Construction,,0
+7320,3453,Operational,Lochhead Farm,0
+7321,4368,Operational,Galawhistle,0
+7339,4337,Operational,Auchrobert Wind Farm,0
+7370,10783,Awaiting Construction,,0
+7395,8001,Awaiting Construction,,0
+7403,4371,Operational,Glen Kyllachy Wind Farm,0
+7414,7261,Awaiting Construction,,0
+7419,11112,Awaiting Construction,,0
+7425,10880,Awaiting Construction,,0
+7446,10913,Awaiting Construction,North Falls Offshore Wind Farm,0
+7451,10918,Awaiting Construction,,0
+7452,10919,Awaiting Construction,Morgan Offshore Wind Farm,0
+7453,8535,Awaiting Construction,,0
+7454,10922,Awaiting Construction,Morecombe Offshore Windfarm,0
+7491,4676,Operational,Farr Wind Farm,0
+7502,11811,Application Submitted,,0
+7504,7398,Awaiting Construction,,0
+7505,3119,Operational,Braes O'Doune,0
+7534,2940,Operational,Craigengelt,0
+7538,3380,Operational,Phase 1 Bettyhill Wind Farm,0
+7539,11058,Application Submitted,,0
+7569,4628,Operational,Kype Muir Wind Farm Extension,0
+7572,4643,Operational,Kype Muir Wind Farm,0
+7574,11106,Awaiting Construction,,0
+7576,11109,Awaiting Construction,Dogger Bank South East,0
+7578,11652,Application Submitted,,0
+7611,4502,Operational,Whiteside Hill,0
+7666,6318,Operational,Craigannet Farm Wind Turbine,0
+7672,11259,Operational,Mounteneys and Cherry Rock Wind Turbines,0
+7698,11298,Awaiting Construction,,0
+7725,11350,Awaiting Construction,,0
+7739,4032,Operational,Blackcraig,0
+7744,16862,Application Submitted,,0
+7745,4441,Operational,Sanquhar Community Windfarm,0
+7748,4492,Awaiting Construction,,0
+7753,16784,Application Submitted,,0
+7778,6703,Operational,Sandy Knowe Wind Farm ,0
+7780,11427,Awaiting Construction,,0
+7783,4519,Operational,Wether Hill,0
+7807,3201,Operational,Earlsburn,0
+7813,7891,Application Submitted,,0
+7832,11506,Awaiting Construction,,0
+7869,3810,Operational,Blantyre Muir Wind Farm,0
+7872,4240,Operational,Blantyre Muir Wind Farm extension,0
+7894,6629,Under Construction,,0
+7912,6432,Awaiting Construction,,0
+7924,11663,Awaiting Construction,,0
+7926,6827,Awaiting Construction,,0
+7928,4247,Operational,Earlsburn North (Kingsburn) Wind Farm,0
+7932,4362,Operational,Dungavel Hill,0
+7933,12426,Awaiting Construction,,0
+7935,13175,Awaiting Construction,,0
+7959,11718,Application Submitted,,0
+7975,11734,Awaiting Construction,,0
+7989,7848,Awaiting Construction,,0
+8037,11844,Application Submitted,,0
+8038,15384,Application Submitted,,0
+8041,11852,Awaiting Construction,,0
+8053,7654,Awaiting Construction,,0
+8057,11869,Application Submitted,,0
+8085,16176,Application Submitted,,0
+8099,2991,Operational,Beinn Tharsuinn Extension (Beinn nan Oighrean),0
+8100,3586,Application Submitted,,0
+8120,17145,Application Submitted,,0
+8141,6444,Awaiting Construction,,0
+8156,8492,Awaiting Construction,,0
+8158,14764,Application Submitted,,0
+8167,12023,Application Submitted,,0
+8171,12041,Awaiting Construction,,0
+8172,11670,Awaiting Construction,,0
+8173,8418,Awaiting Construction,,0
+8178,13646,Awaiting Construction,,0
+8181,4055,Operational,Bankend Rig,0
+8194,13002,Application Submitted,,0
+8201,2711,Operational,Hare Hill (East Ayrshire),0
+8221,4157,Operational,Hare Hill Extension,0
+8231,10734,Awaiting Construction,,0
+8281,12186,Application Submitted,,0
+8311,3371,Under Construction,,0
+8325,9459,Awaiting Construction,,0
+8331,12265,Awaiting Construction,,0
+8342,12278,Application Submitted,,0
+8350,14744,Awaiting Construction,,0
+8368,4118,Operational,Dunmaglass Wind Farm,0
+8392,7476,Awaiting Construction,,0
+8481,12275,Under Construction,,0
+8501,12505,Awaiting Construction,,0
+8512,3417,Awaiting Construction,,0
+8544,16347,Application Submitted,,0
+8551,4262,Operational,Afton Wind Farm,0
+8553,7711,Awaiting Construction,,0
+8575,17017,Application Submitted,,0
+8581,12655,Awaiting Construction,,0
+8619,4669,Operational,Beinn Tharsuinn Windfarm Project,0
+8629,7562,Operational,Windy Rig Wind Farm ,0
+8639,20651,Application Submitted,,0
+8648,4527,Operational,Brochloch Rig 1 (formerly Windy Standard),0
+8667,2796,Operational,Lairg Wind Farm,0
+8674,4060,Operational,Cathkin Braes Wind Farm (Castlemilk),0
+8691,4427,Operational,West Browncastle,0
+8692,4389,Awaiting Construction,,0
+8693,3688,Operational,Calder Water Community Wind Farm,0
+8696,10539,Awaiting Construction,,0
+8713,4431,Operational,Brochloch Rig (formerly Windy Standard II),0
+8714,12846,Awaiting Construction,,0
+8720,8884,Under Construction,,0
+8819,3846,Operational,Coire Na Cloiche Wind Farm,0
+8857,3855,Operational,Ardoch and Over Enoch Wind Farm (Over Enoch),0
+8888,3925,Operational,Ardoch and Over Enoch Wind Farm (Ardoch),0
+8908,3502,Operational,Enoch Hill,0
+8911,16937,Application Submitted,,0
+8924,5172,Awaiting Construction,,0
+8937,19041,Application Submitted,,0
+8939,4615,Under Construction,,0
+8940,4480,Under Construction,,0
+8954,4664,Operational,Corriegarth,0
+8994,16714,Application Submitted,,0
+9013,9640,Awaiting Construction,,0
+9015,20551,Application Submitted,,0
+9045,3090,Operational,Myres Hill,0
+9053,3489,Operational,Whitelee,0
+9070,3093,Operational,National Wind Turbine Test Site,0
+9097,6796,Awaiting Construction,,0
+9112,11336,Awaiting Construction,,0
+9117,3981,Operational,Whitelee Windfarm Extension Phase 1,0
+9124,8999,Awaiting Construction,,0
+9138,12105,Awaiting Construction,,0
+9139,13237,Application Submitted,,0
+9141,13422,Awaiting Construction,,0
+9144,3296,Operational,"Bendealt Wind Farm, Highland",0
+9145,3297,Operational,Meall an Tuirc Wind Farm,0
+9148,4013,Operational,Novar Wind Farm (Extension),0
+9152,13444,Awaiting Construction,,0
+9174,13473,Awaiting Construction,,0
+9207,17099,Application Submitted,,0
+9241,4586,Operational,South Kyle Wind Farm,0
+9281,2757,Operational,Whitelee Windfarm Extension phase 2,0
+9292,11376,Awaiting Construction,,0
+9295,12027,Application Submitted,,0
+9306,13637,Awaiting Construction,,0
+9315,3503,Operational,Benbrack Wind Farm,0
+9321,3702,Operational,Middleton Wind Farm,0
+9328,13665,Awaiting Construction,,0
+9330,13667,Awaiting Construction,,0
+9331,13668,Awaiting Construction,,0
+9332,13669,Awaiting Construction,,0
+9390,4529,Under Construction,,0
+9398,4300,Operational,Creag Riabhach Wind Farm,0
+9404,13764,Awaiting Construction,,0
+9429,3205,Operational,Achany Wind Farm,0
+9482,10264,Awaiting Construction,,0
+9501,14958,Awaiting Construction,,0
+9535,9048,Awaiting Construction,,0
+9570,13991,Awaiting Construction,,0
+9572,13994,Awaiting Construction,,0
+9573,13995,Awaiting Construction,,0
+9574,13996,Awaiting Construction,,0
+9582,8482,Application Submitted,,0
+9594,6607,Under Construction,,0
+9627,10774,Application Submitted,,0
+9648,17147,Application Submitted,,0
+9663,4051,Operational,Rosehall Hill Forest Windfarm,0
+9665,14112,Awaiting Construction,,0
+9666,14113,Application Submitted,,0
+9667,14114,Awaiting Construction,,0
+9668,14115,Awaiting Construction,,0
+9679,14127,Application Submitted,,0
+9680,14128,Application Submitted,,0
+9681,14129,Application Submitted,,0
+9682,14130,Awaiting Construction,,0
+9684,14132,Awaiting Construction,,0
+9689,17438,Application Submitted,,0
+9727,4128,Under Construction,,0
+9774,14258,Application Submitted,,0
+9800,10708,Application Submitted,,0
+9809,16795,Application Submitted,,0
+9846,4597,Operational,Stronelairg Wind Farm,0
+9869,6733,Awaiting Construction,,0
+9873,11110,Application Submitted,,0
+9940,7475,Awaiting Construction,,0
+9971,6634,Awaiting Construction,,0
+9976,8057,Awaiting Construction,,0
+9980,3857,Operational,NEILSTON WIND FARM,0
+9981,7769,Awaiting Construction,,0
+9983,12290,Awaiting Construction,,0
+10023,14594,Application Submitted,,0
+10041,9669,Awaiting Construction,,0
+10086,4640,Operational,Bhlaraidh (previously Balmacaan),0
+10124,10468,Awaiting Construction,,0
+10130,14745,Application Submitted,,0
+10131,14746,Awaiting Construction,,0
+10146,15535,Application Submitted,,0
+10163,18079,Application Submitted,,0
+10170,14796,Awaiting Construction,Alwen Forest Project,0
+10191,14830,Application Submitted,,0
+10239,4675,Operational,Fairburn,0
+10262,14919,Application Submitted,,0
+10314,4269,Operational,Dersalloch,0
+10322,14770,Application Submitted,,0
+10324,17575,Application Submitted,,0
+10352,9930,Awaiting Construction,,0
+10418,14288,Awaiting Construction,,0
+10422,7473,Awaiting Construction,,0
+10441,15152,Awaiting Construction,,0
+10456,4445,Operational,Balmurrie Fell Wind Farm,0
+10473,7150,Awaiting Construction,,0
+10478,7874,Application Submitted,,0
+10480,15210,Awaiting Construction,,0
+10525,15275,Under Construction,,0
+10530,15281,Awaiting Construction,,0
+10562,11879,Application Submitted,,0
+10571,15346,Application Submitted,,0
+10579,15355,Application Submitted,,0
+10586,15365,Application Submitted,,0
+10597,15378,Application Submitted,,0
+10600,14761,Application Submitted,,0
+10602,8305,Awaiting Construction,,0
+10603,4370,Operational,GlaxoSmithKline Wind Project (Turbine 4),0
+10617,15407,Application Submitted,,0
+10621,4120,Operational,Corriemoillie,0
+10626,3746,Operational,Glenurquhart and Strathglass Wind Farm project,0
+10629,7376,Under Construction,,0
+10630,3841,Operational,GlaxoSmithKline Wind Project,0
+10631,16692,Application Submitted,,0
+10632,15438,Application Submitted,,0
+10639,15445,Application Submitted,,0
+10654,15463,Awaiting Construction,,0
+10706,17249,Application Submitted,,0
+10713,21049,Application Submitted,,0
+10722,15550,Application Submitted,,0
+10793,15654,Awaiting Construction,,0
+10801,4123,Operational,Lochluichart,0
+10941,4395,Operational,Lochluichart (Extension),0
+10951,7877,Awaiting Construction,,0
+10983,4200,Operational,Inverclyde Wind Farm (Corlic Hill),0
+11001,15899,Awaiting Construction,,0
+11053,15975,Application Submitted,,0
+11069,4462,Operational,Airies Farm,0
+11072,16002,Awaiting Construction,,0
+11075,7236,Awaiting Construction,,0
+11084,8364,Awaiting Construction,,0
+11098,15412,Awaiting Construction,,0
+11139,14871,Awaiting Construction,,0
+11157,16105,Awaiting Construction,,0
+11168,14295,Application Submitted,,0
+11205,15787,Application Submitted,,0
+11290,3109,Operational,Hadyard Hill,0
+11302,4988,Operational,Kirk Hill Wind Farm,0
+11316,16333,Awaiting Construction,,0
+11319,16336,Application Submitted,,0
+11330,3690,Operational,Millour Hill Community Windfarm ,0
+11331,16349,Application Submitted,,0
+11335,16353,Application Submitted,,0
+11341,16359,Application Submitted,,0
+11362,2723,Operational,Millennium Extension II,0
+11365,4682,Operational,Millennium Windfarm,0
+11366,4235,Operational,Millour Hill Community Windfarm (Extension) ,0
+11367,16387,Application Submitted,,0
+11370,16391,Awaiting Construction,,0
+11375,3598,Operational,Millennium Extension,0
+11403,3260,Operational,Mark Hill,0
+11404,4501,Operational,Carscreugh Renewable Energy Park,0
+11406,7340,Under Construction,,0
+11411,4691,Operational,Wardlaw Wood,0
+11418,16450,Awaiting Construction,,0
+11421,16453,Application Submitted,,0
+11443,16476,Application Submitted,,0
+11461,4315,Under Construction,,0
+11484,16547,Application Submitted,,0
+11502,7871,Awaiting Construction,,0
+11503,16568,Application Submitted,,0
+11512,16578,Application Submitted,,0
+11520,3149,Operational,Kelburn,0
+11535,4638,Operational,Glenchamber Wind Farm,0
+11549,16624,Application Submitted,,0
+11554,16629,Awaiting Construction,,0
+11555,15422,Application Submitted,,0
+11569,16646,Application Submitted,,0
+11572,3117,Operational,Ardrossan,0
+11573,16651,Awaiting Construction,,0
+11577,4668,Operational,Ardrossan Extension,0
+11580,4645,Operational,Assel Valley Wind Farm,0
+11582,16663,Application Submitted,,0
+11639,2767,Awaiting Construction,,0
+11652,4518,Operational,Artfield Fell,0
+11668,4073,Operational,Tralorg Wind Farm,0
+11684,3258,Operational,Arecleoch Windfarm,0
+11687,6798,Under Construction,,0
+11693,6751,Awaiting Construction,,0
+11694,4435,Operational,Barlockhart Moor,0
+11723,8400,Awaiting Construction,,0
+11734,4386,Operational,Kilgallioch wind farm,0
+11743,15795,Application Submitted,,0
+11748,3619,Operational,Beinneun Windfarm Extension,0
+11757,3787,Operational,Beinneun,0
+11784,16929,Awaiting Construction,,0
+11825,15584,Application Submitted,,0
+11873,17053,Application Submitted,,0
+11902,17098,Awaiting Construction,,0
+11911,17112,Application Submitted,,0
+11915,17116,Awaiting Construction,,0
+11922,17126,Awaiting Construction,,0
+11930,3448,Operational,Clachan Flats Wind Farm,0
+11931,9417,Awaiting Construction,,0
+11940,16077,Application Submitted,,0
+11944,17164,Application Submitted,,0
+12002,17257,Application Submitted,,0
+12053,17318,Application Submitted,Wind Turbine Development in Ballymoney,0
+12054,6600,Awaiting Construction,,0
+12057,16930,Application Submitted,,0
+12063,17336,Awaiting Construction,,0
+12086,17368,Application Submitted,,0
+12096,4189,Operational,Dalquhandy Windfarm,0
+12131,17425,Application Submitted,,0
+12132,17426,Application Submitted,,0
+12162,17461,Application Submitted,,0
+12178,17480,Application Submitted,,0
+12181,7459,Application Submitted,,0
+12215,12389,Application Submitted,,0
+12266,15784,Awaiting Construction,,0
+12276,17620,Application Submitted,,0
+12281,17627,Application Submitted,,0
+12315,17672,Application Submitted,Scout Moor 2 -  Wind Farm,0
+12325,17689,Awaiting Construction,,0
+12328,17698,Awaiting Construction,,0
+12336,4593,Operational,Glen App,0
+12339,17712,Awaiting Construction,,0
+12378,11936,Application Submitted,,0
+12391,17774,Awaiting Construction,,0
+12412,10537,Awaiting Construction,,0
+12425,12766,Application Submitted,,0
+12427,17825,Application Submitted,,0
+12430,17828,Awaiting Construction,,0
+12441,17841,Awaiting Construction,,0
+12458,15044,Application Submitted,,0
+12510,17944,Application Submitted,,0
+12537,17980,Awaiting Construction,,0
+12588,18043,Awaiting Construction,,0
+12609,18071,Awaiting Construction,,0
+12657,18147,Application Submitted,,0
+12658,18149,Awaiting Construction,,0
+12665,6405,Awaiting Construction,,0
+12680,3585,Operational,Cruach Mhor,0
+12736,4465,Operational,Craig Wind Farm (Extension),0
+12762,4508,Operational,North Rhins,0
+12836,18380,Application Submitted,,0
+12840,3298,Operational,An Suidhe,0
+12863,11843,Awaiting Construction,,0
+12880,18442,Application Submitted,,0
+12881,18443,Awaiting Construction,,0
+12882,18444,Application Submitted,,0
+12883,18445,Application Submitted,,0
+12893,18456,Application Submitted,,0
+12909,13151,Awaiting Construction,,0
+12910,14032,Awaiting Construction,,0
+12914,11667,Application Submitted,,0
+12925,13805,Application Submitted,,0
+12927,3295,Operational,Beinn Ghlas Wind Farm,0
+12928,18507,Application Submitted,,0
+12933,4619,Operational,Carraig Gheal,0
+12943,4331,Operational,A'Chruach (Phase 1),0
+12960,18545,Awaiting Construction,,0
+12967,18553,Awaiting Construction,,0
+12969,14548,Application Submitted,,0
+12997,18596,Application Submitted,,0
+13008,18609,Awaiting Construction,,0
+13018,18627,Application Submitted,,0
+13019,18628,Application Submitted,,0
+13020,18629,Application Submitted,,0
+13022,18631,Awaiting Construction,,0
+13043,18659,Awaiting Construction,,0
+13109,7873,Application Submitted,,0
+13113,18760,Awaiting Construction,,0
+13125,18774,Application Submitted,,0
+13142,18792,Awaiting Construction,,0
+13146,18796,Application Submitted,,0
+13158,14299,Application Submitted,,0
+13168,15542,Application Submitted,,0
+13246,5123,Awaiting Construction,,0
+13261,18979,Awaiting Construction,,0
+13272,18994,Awaiting Construction,,0
+13283,3758,Operational,Allt Dearg Wind Farmers LLP,0
+13284,4328,Operational,Srondoire Community Wind Farm,0
+13285,3886,Operational,Freasdail Wind Farm,0
+13319,3772,Operational,Cour Wind Farm,0
+13340,19129,Awaiting Construction,,0
+13354,7345,Awaiting Construction,,0
+13438,8490,Application Submitted,,0
+13446,19273,Application Submitted,,0
+13465,19294,Application Submitted,,0
+13529,19384,Awaiting Construction,,0
+13539,19396,Application Submitted,,0
+13542,19399,Application Submitted,,0
+13543,19400,Application Submitted,,0
+13554,11357,Application Submitted,,0
+13596,3554,Operational,Deucheran Hill,0
+13598,4024,Operational,Tangy Wind Farm Extension/Tangy 2,0
+13607,19479,Awaiting Construction,,0
+13608,19480,Awaiting Construction,,0
+13609,3294,Operational,Cnoc Donn Arnicle,0
+13633,19514,Application Submitted,,0
+13642,19535,Application Submitted,,0
+13650,3292,Operational,Beinn an Tuirc,0
+13667,4525,Operational,Beinn an Tuirc Phase 2,0
+13671,21164,Awaiting Construction,,0
+13680,14997,Application Submitted,,0
+13707,19667,Awaiting Construction,,0
+13748,19715,Awaiting Construction,,0
+13778,3387,Under Construction,,0
+13794,19775,Application Submitted,,0
+13804,19788,Awaiting Construction,,0
+13813,13569,Application Submitted,,0
+13818,19819,Awaiting Construction,,0
+13836,8000,Awaiting Construction,,0
+13837,19840,Application Submitted,,0
+13853,19861,Application Submitted,,0
+13857,19866,Awaiting Construction,,0
+13862,19873,Awaiting Construction,,0
+13869,4605,Operational,Blary Hill Wind Farm,0
+13883,19930,Awaiting Construction,,0
+13892,19939,Awaiting Construction,,0
+13897,4184,Operational,Auchadaduie Wind Farm,0
+13899,19946,Application Submitted,,0
+13903,3467,Operational,Tangy Wind Farm/Tangy 1,0
+13907,19956,Awaiting Construction,,0
+13915,6734,Awaiting Construction,,0
+13918,19968,Awaiting Construction,,0
+13919,19969,Awaiting Construction,,0
+13938,19990,Awaiting Construction,,0
+13941,19994,Awaiting Construction,,0
+13956,19493,Application Submitted,,0
+13963,20027,Awaiting Construction,,0
+13966,20030,Awaiting Construction,,0
+13974,20039,Awaiting Construction,,0
+13983,20049,Awaiting Construction,,0
+14033,20111,Awaiting Construction,,0
+14035,8534,Awaiting Construction,,0
+14044,9662,Awaiting Construction,,0
+14079,20169,Application Submitted,,0
+14093,20185,Application Submitted,,0
+14112,20217,Awaiting Construction,Dogger Bank South West,0
+14113,20218,Awaiting Construction,,0
+14125,20271,Awaiting Construction,,0
+14130,20276,Awaiting Construction,,0
+14143,20293,Application Submitted,,0
+14178,20353,Awaiting Construction,,0
+14197,20380,Awaiting Construction,,0
+14205,11875,Application Submitted,,0
+14234,20425,Application Submitted,,0
+14244,20441,Awaiting Construction,,0
+14256,20454,Awaiting Construction,,0
+14268,6573,Awaiting Construction,,0
+14306,20515,Awaiting Construction,,0
+14314,20523,Application Submitted,,0
+14320,20539,Application Submitted,,0
+14327,20547,Awaiting Construction,,0
+14338,20565,Application Submitted,,0
+14368,6665,Awaiting Construction,,0
+14387,3306,Operational,Arnish Moor,0
+14393,3988,Operational,Loch Sminig Wind Project,0
+14405,6323,Awaiting Construction,,0
+14428,4272,Operational,Point Wind / Beinn Ghrideag Farm,0
+14433,11154,Application Submitted,,0
+14452,4063,Operational,Pentland Road Wind Farm,0
+14455,2859,Awaiting Construction,,0
+14456,20747,Awaiting Construction,,0
+14474,11000,Application Submitted,,0
+14490,4674,Operational,Edinbane Wind Farm,0
+14496,20795,Application Submitted,,0
+14500,20805,Awaiting Construction,,0
+14514,20820,Awaiting Construction,,0
+14530,20854,Awaiting Construction,,0
+14533,16317,Application Submitted,,0
+14568,3135,Operational,Ben Aketil,0
+14570,3668,Operational,Ben Aketil Extension,0
+14574,11872,Awaiting Construction,,0
+14584,20920,Application Submitted,,0
+14588,20926,Awaiting Construction,,0
+14599,6673,Application Submitted,,0
+14603,20945,Awaiting Construction,,0
+14616,20963,Application Submitted,,0
+14644,6178,Awaiting Construction,,0
+14649,21008,Application Submitted,,0
+14651,21010,Application Submitted,,0
+14664,21023,Application Submitted,,0
+14667,21026,Application Submitted,,0
+14681,4629,Operational,Monan Hill Wind Turbines,0
+14685,16751,Awaiting Construction,,0
+14705,21101,Application Submitted,,0
+14706,21102,Application Submitted,,0
+14711,3670,Operational,Lochcarnan Community Windfarm,0
+14732,21130,Application Submitted,,0
+14743,21143,Application Submitted,,0
+14753,10920,Application Submitted,Morven North Offshore Wind Farm,0
+14772,11613,Application Submitted,Fraserburgh - Buchan Floating Wind Project,0
+14773,21193,Application Submitted,,0
+14787,21213,Application Submitted,,0
+14789,13417,Application Submitted,Cluaran Deas Ear / Ayre Wind Farm  (Thistle South East) (NE2),0
+14790,13428,Application Submitted,Machair,0
+14799,13429,Application Submitted,Ossian,0
+14800,13431,Application Submitted,Muir Mhòr,0
+14808,13432,Application Submitted,Marram,0
+14815,13528,Application Submitted,Cenos Offshore Wind Farm,0
+14843,21295,Application Submitted,,0
+14858,13735,Application Submitted,Spiorad na Mara,0
+14865,14546,Application Submitted,Back Fell Wind Farm,0
+14873,21348,Application Submitted,,0
+14899,15385,Application Submitted,Hare Hill  Wind Farm Repowering,0
+14908,21407,Application Submitted,,0
+14913,21415,Application Submitted,,0
+14926,21428,Application Submitted,,0
+14956,21087,Application Submitted,Morven South Offshore Wind Farm,0

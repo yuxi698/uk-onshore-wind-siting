@@ -1,0 +1,37 @@
+ref,station,capacity,repd,repd_mw,match
+R00313RQEN,Keadby Wind Farm,68.0,Keadby Wind Farm,68,include
+R00236RQEN,Fullabrook Wind Farm,66.0,Fullabrook Down Wind Farm,66,include
+R00200RQEN,Scout Moor Wind Farm,65.0,Scout Moor Windfarm,65,include
+R00201RQEN,Little Cheyne Court Wind Farm,59.8,Little Cheyne Court Wind Farm,59.8,include
+R00374RQEN,Ray Wind Farm,54.4,Ray Wind Farm,54.4,include
+R00308RQEN,Middlemoor Wind Farm,54.0,Middlemoor,54,include
+R00357RQEN,Frodsham Wind Farm,51.3,Frodsham Marsh,50.4,capacity or year
+R00266RQEN,Tween Bridge Wind Farm,44.0,Tween Bridge Windfarm,44,include
+R00341RQEN,Crook Hill,37.4,,,unresolved name or phase
+R00279RQEN,Green Rigg,36.0,Green Rigg,36,include
+R00402RQEN,Goole Fields II Wind Farm,34.85,Goole Fields ll Wind Farm,34.9,include
+R00320RQEN,Goole Fields Wind Farm,32.8,Goole Fields,32.8,include
+R00377RQEN,Beckburn Wind Farm,31.05,Beck Burn ,31,include
+R00211RQEN,Lissett Wind Farm,30.0,Lissett Airfield Wind Farm,30,include
+R00348RQEN,Fraisthorpe Wind Farm Ltd,29.7,Fraisthorpe Wind Farm,29.7,include
+R00380RQEN,Twin Rivers Wind Farm,28.7,Twin Rivers,28.7,include
+R00312RQEN,Chelveston Renewable Energy,28.125,,,unresolved name or phase
+R00265RQEN,Lynemouth,26.91,Lynemouth Windfarm (Resubmission),26,capacity or year
+R00290RQEN,Withernwick Wind Farm,26.65,,,unresolved name or phase
+R00283RQEN,Wadlow Wind Farm,26.0,Wadlow Wind Farm,26,include
+R00345RQEN,Wryde Croft Wind Farm,26.0,Wryde Croft,26,include
+R00194RQEN,Bicker,26.0,Bicker Fen,26.7,capacity or year
+R00244RQEN,Rusholme Wind Farm,24.6,Rusholme Wind Farm,24,capacity or year
+R00257RQEN,Hyndburn Wind Farm,24.6,Hyndburn Wind Farm,24,capacity or year
+R00273RQEN,Hall Wind Farm,24.6,,,unresolved name or phase
+R00219RQEN,West Durham Windfarm ltd,24.0,West Durham Wind Farm,24,include
+R00252RQEN,Swinford Wind Farm,22.0,Swinford Wind Farm,22,include
+R00304RQEN,Carland Cross Repowering Windfarm,20.7,Carland Cross Wind Farm Repowering,20,capacity or year
+R00332RQEN,Middlewick Generating Station,20.7,Middlewick wind farm,20.7,include
+R00274RQEN,Wandylaw Wind Farm,20.5,Wandylaw,20.5,include
+R00280RQEN,Sixpenny Wood Wind Farm,20.5,Sixpenny Wood Windfarm,33,capacity or year
+R00303RQEN,Bradwell,20.5,Bradwell Wind Farm (Repower),20,capacity or year
+R00285RQEN,Penny Hill Wind Farm,20.22,Penny Hill Lane,19.8,capacity or year
+R00321RQEN,Biggleswade Wind Generating Station,20.0,,,unresolved name or phase
+R00163RQEN,Burton Wold Windfarm - A,20.0,Burton Wold Windfarm,20,include
+R00181RQEN,"Stags Holt Wind Farm - A, E (5/07/07)",20.0,,,unresolved name or phase
