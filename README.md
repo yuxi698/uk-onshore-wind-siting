@@ -61,7 +61,22 @@ python run.py
 python run.py --check
 ~~~
 
-The calculation runs offline after installation and takes several minutes. It creates outputs/logs and stops on a failed check. Disconnected spatial weights can occur around islands. Use the check command alone for an existing complete run. To repeat the allocation and subsequent analysis after a completed upstream run, use `python run.py --from-step 15`. Run a fresh copy after changing an input archive.
+The calculation runs offline after installation and takes several minutes. It creates outputs/logs and stops on a failed check. Disconnected spatial weights can occur around islands. Use the check command alone for an existing complete run. To repeat the allocation and subsequent analysis after a completed upstream run, use `python run.py --from-step 15`. Both input archives are checked against their published checksums. To reproduce the snapshot, start with a clean directory.
+
+## Checking the report
+
+The two connection assumptions explain why the first shortlist has four or five loss-making sites. C20 has an NPV of £7.67m using the nearest line and −£17.07m using a route to the grid supply point. The four-site exchange retains C20. The proposed allocation reopens all twenty places.
+
+| Report item | File relative to the project root | What to check |
+|---|---|---|
+| Section 4.4 and Appendix B.2 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
+| Table 3 | `outputs/recommended/portfolios.csv` | Filter `case` to GSP. C, P and N have 15, 19 and 20 positive projects. |
+| Figure 6 and Appendix C | `sites.csv` | Match N01–N20 against `outputs/recommended/portfolio.csv`. |
+| Section 4.5 | `outputs/evidence/layout.csv` | Each footprint contains 119 revised positions. |
+| Section 4.7 | `outputs/recommended/simulation.csv` | Select series `difference` and scale 30 for the paired 69% result. |
+| Table A5 | `outputs/comparison/ageing.csv` | The final row gives the annual decline at break-even. |
+
+Use `python -m unittest -v test_study` for small, independent examples before running the study. The full `python run.py --check` command calls the subject-specific checks in `verify_run.py`. It compares rounded public values with fresh outputs. These checks expect the published assumptions. Keep any changes to inputs in a separate experiment directory.
 
 ## Read the outputs
 

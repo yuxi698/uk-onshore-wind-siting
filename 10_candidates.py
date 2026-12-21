@@ -21,7 +21,9 @@ score = np.load(OUT / "suitability.npz")["s0"]
 valid = np.load(baseline / "viability.npz")["connected"]
 welsh = np.load(ROOT / "wales_screen.npz")["policy17"]
 gsp = pd.read_csv(ROOT / "grid_points.csv")
-tr = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(BNG)
+tr = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
+    BNG
+)
 kv = (
     tr.voltage.fillna("0")
     .str.split(";")
@@ -86,7 +88,9 @@ y = 1229.5 - rr.mean(1)
 pts = gpd.GeoSeries(gpd.points_from_xy(x * 1000, y * 1000), crs=BNG)
 ll = pts.to_crs(4326)
 admin = gpd.read_file(DL / "ne_admin1_uk.gpkg").to_crs(BNG)
-order, ad = shapely.STRtree(admin.geometry.to_numpy()).query_nearest(pts.to_numpy(), all_matches=False)
+order, ad = shapely.STRtree(admin.geometry.to_numpy()).query_nearest(
+    pts.to_numpy(), all_matches=False
+)
 
 
 def avg(key):
@@ -132,7 +136,9 @@ for tol in [1, 2, 5, 999]:
 
 
 def val(length, scale=1.0, price=72.24):
-    return (d.cf * 4380 * scale * price / 1000 - 19.95) * A - 848 - 2.08 * length - 15.95 / 1.076**25
+    return (
+        (d.cf * 4380 * scale * price / 1000 - 19.95) * A - 848 - 2.08 * length - 15.95 / 1.076**25
+    )
 
 
 d["npv"] = val(d.line_km)

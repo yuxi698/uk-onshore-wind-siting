@@ -28,7 +28,9 @@ assert len(base) == 20 and masks.sum() == 2000 and (masks.sum(0) <= 1).all()
 assert pdist(ref).min() >= 20 and all(
     ndi.label(m)[1] == 1 and m.sum() == 100 and L["avail"][m].all() for m in masks
 )
-line = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(BNG)
+line = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 kv = (
     line.voltage.fillna("0")
     .str.split(";")
@@ -58,7 +60,9 @@ class Grid:
     def __init__(self, valid):
         self.valid = valid
         self.pad = np.pad(valid, RADIUS)
-        self.candidates = (fftconvolve(valid.astype("f"), DISK, mode="same") >= NEED - 0.5) & L["land"]
+        self.candidates = (fftconvolve(valid.astype("f"), DISK, mode="same") >= NEED - 0.5) & L[
+            "land"
+        ]
         self.connected = np.zeros_like(valid)
         for y, x in zip(*np.where(self.candidates)):
             self.connected[y, x] = component(window(self.pad, y, x) & (DISK > 0))[0] >= NEED
@@ -193,11 +197,11 @@ def cases(t):
         ("Delivered", dict(stress=True)),
         ("20 + 5 delivered", dict(stress=True, tail=True)),
     ]:
-        c, n, l = price_table(*args, **kw)
-        rows.append(dict(case=label, **c))
+        summary, npv, lcoe = price_table(*args, **kw)
+        rows.append(dict(case=label, **summary))
         if not kw:
-            np.testing.assert_allclose(n, t.npv_m, atol=0.00001)
-            np.testing.assert_allclose(l, t.lcoe, atol=0.00001)
+            np.testing.assert_allclose(npv, t.npv_m, atol=0.00001)
+            np.testing.assert_allclose(lcoe, t.lcoe, atol=0.00001)
     return pd.DataFrame(rows)
 
 
@@ -253,7 +257,7 @@ def evaluate_selection(name, grid, s, variant="B", **kw):
         np.testing.assert_allclose(t.grid_km, base.grid_km)
         np.testing.assert_allclose(t.cf, base.cf)
     args = t.cf.to_numpy(), t.grid_km.to_numpy(), t.nation.to_numpy()
-    c, n, l = price_table(*args)
+    c, _, _ = price_table(*args)
     stress = price_table(*args, stress=True)[0]
     twh = 4.38 * t.cf
     return dict(
@@ -298,7 +302,9 @@ tests = [
 for k, label in [(1, "equal"), (2, "technical"), (3, "social"), (4, "wind_A"), (5, "wind_C")]:
     s = suit["s" + str(k)]
     this = g if k <= 3 else Grid(np.isfinite(s))
-    tests.append(evaluate_selection(label, this, s, variant=("A" if k == 4 else "C" if k == 5 else "B")))
+    tests.append(
+        evaluate_selection(label, this, s, variant=("A" if k == 4 else "C" if k == 5 else "B"))
+    )
 for label, condition in [
     ("residents10", L["pop"] <= 10),
     ("slope10pct", L["slope"] <= np.degrees(np.arctan(0.1))),
@@ -403,7 +409,9 @@ print(stats)
 KEYS = list(keys)
 w0 = pd.read_csv(TAB / "03_ahp_weights.csv").weight.to_numpy()
 pool = pd.read_csv(TAB / "04_candidate_pool.csv")
-X = pool[[f"score_{k}" for k in KEYS]].to_numpy()  # all criteria are "larger is better" scores (1-5)
+X = pool[
+    [f"score_{k}" for k in KEYS]
+].to_numpy()  # all criteria are "larger is better" scores (1-5)
 V = X / np.sqrt((X**2).sum(axis=0)) * w0  # vector-normalised, weighted decision matrix
 d_best, d_worst = np.sqrt(((V - V.max(0)) ** 2).sum(1)), np.sqrt(((V - V.min(0)) ** 2).sum(1))
 pool["topsis"] = (d_worst / (d_best + d_worst)).round(4)

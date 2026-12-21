@@ -5,7 +5,8 @@ from scipy.optimize import milp, Bounds, LinearConstraint
 from scipy.sparse import coo_matrix
 from scipy.spatial import cKDTree
 from scipy.spatial.distance import pdist, squareform
-import pandas as pd, numpy as np
+import pandas as pd
+import numpy as np
 
 p = OUT / "final"
 q = OUT / "recommended"
@@ -176,10 +177,8 @@ if __name__ == "__main__":
     tn, sn = 4.38 * y.cf.sum(), 4.38 * y.loc[y.nation == "Scotland", "cf"].sum()
     tp, sp = 4.38 * comp.cf.sum(), 4.38 * comp.loc[comp.nation == "Scotland", "cf"].sum()
 
-
     def threshold(npv_m, twh, scot_twh):
         return 0.005 + (npv_m / (72.24 * A) - 0.005 * twh) / scot_twh
-
 
     pd.Series(
         {

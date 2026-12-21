@@ -111,4 +111,3 @@ a.solve("strict_topsis", score=0, zone=6, extra="safe>0")
 a.m = orig.copy()
 a.solve("strict_ahp", score=3.25, zone=6, extra="safe>0")
 print("strict common", len(set(rank.head(ks).id) & set(pool.loc[pool.ahp >= 3.25, "id"])))
-

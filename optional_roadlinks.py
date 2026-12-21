@@ -1,7 +1,11 @@
 """Optional OS Open Roads regeneration. Supply the GB shapefile ZIP."""
 
 from pathlib import Path
-import pyogrio as ogr, pandas as pd, numpy as np, shapely, zipfile
+import pyogrio as ogr
+import pandas as pd
+import numpy as np
+import shapely
+import zipfile
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
@@ -17,8 +21,8 @@ z = zipfile.ZipFile(sys.argv[1])
 def tile(x, y):
     letters = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
     k = (19 - y) - (19 - y) % 5 + (x + 10) // 5
-    l = ((19 - y) * 5) % 25 + x % 5
-    return letters[k] + letters[l]
+    second_letter = ((19 - y) * 5) % 25 + x % 5
+    return letters[k] + letters[second_letter]
 
 
 sets = {}

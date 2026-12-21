@@ -9,6 +9,8 @@ from matplotlib.colors import ListedColormap
 from matplotlib.ticker import PercentFormatter
 from config import ROOT, OUT, PROVIDED, BNG
 from style import load_countries
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 p = OUT / "final"
 dest = p / "figures"
@@ -24,9 +26,9 @@ for u, z in enumerate(np.load(p / "final_cells.npz")["cells"]):
     masks[u].flat[z] = True
 uk = load_countries()
 uk.geometry = uk.geometry.scale(xfact=0.001, yfact=0.001, origin=(0, 0))
-lines = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
-    BNG
-)
+lines = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 kv = (
     lines.voltage.fillna("0")
     .str.split(";")
@@ -247,7 +249,11 @@ for x, col, lab in [
 ]:
     fig.add_artist(
         Rectangle(
-            (x, 0.025), 0.014, 0.019 if col != "#8297a8" else 0.006, transform=fig.transFigure, fc=col
+            (x, 0.025),
+            0.014,
+            0.019 if col != "#8297a8" else 0.006,
+            transform=fig.transFigure,
+            fc=col,
         )
     )
     fig.text(x + 0.02, 0.025, lab, fontsize=8.4)
@@ -333,16 +339,14 @@ for ax, (_, r), mask in zip(axes.flat, c.iterrows(), masks):
     ax.set_axis_off()
 save(fig, "figB1_sites")
 
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 
 # The eight markers are projects, not matched pairs. Display in descending NPV.
 fig, (a, b) = plt.subplots(
     1, 2, figsize=(8.4, 3.62), gridspec_kw={"wspace": 0.13, "width_ratios": [1.5, 1]}
 )
-u = pd.concat([c[c.site.str.startswith("R")], m[m.site.isin(["C11", "C12", "C15", "C18"])]]).sort_values(
-    "node_npv", ascending=False
-)
+u = pd.concat(
+    [c[c.site.str.startswith("R")], m[m.site.isin(["C11", "C12", "C15", "C18"])]]
+).sort_values("node_npv", ascending=False)
 labels = ["East Riding" if s.startswith("East Riding") else s for s in u.area]
 y = np.arange(len(u))
 a.barh(y, u.node_npv, color=[teal] * 4 + [red] * 4, height=0.58)
@@ -443,7 +447,13 @@ fig, (a, b) = plt.subplots(
 net = pd.read_csv(p / "paired_draws.csv").difference
 bins = np.arange(-1.5, 3.05, 0.1)
 hist, edges = np.histogram(net, bins)
-a.bar(edges[:-1], hist / 100, width=0.096, color=np.where(edges[:-1] < -0.001, red, teal), align="edge")
+a.bar(
+    edges[:-1],
+    hist / 100,
+    width=0.096,
+    color=np.where(edges[:-1] < -0.001, red, teal),
+    align="edge",
+)
 a.set(xlim=(-1.4, 2.63), xlabel="NPV gain (£bn)", xticks=[-1, 0, 1, 2])
 a.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
 a.axvline(0, color=ink, lw=0.8)
@@ -471,7 +481,10 @@ for i, lab, col, line in [
     )
 b.axvline(0.28, color=grey, lw=0.8, ls=":", zorder=1)
 b.set(
-    xlim=(0, 0.349), ylim=(24.3, 30.45), xlabel="Scottish output curtailed", xticks=[0, 0.1, 0.164, 0.28]
+    xlim=(0, 0.349),
+    ylim=(24.3, 30.45),
+    xlabel="Scottish output curtailed",
+    xticks=[0, 0.1, 0.164, 0.28],
 )
 b.set_xticklabels(["0%", "10%", "16.4%", "28%"])
 b.set_title("B   Delivered output (TWh/year)", loc="left")
@@ -494,7 +507,9 @@ a.scatter(v.x, v.y, c=ink, s=17, edgecolor="white", lw=0.35, zorder=5)
 a.set_title("A   Test blocks", loc="left")
 bar(a, 72, 93, 100)
 b.plot([14, 80], [14, 80], color=grey, lw=0.9, ls="--")
-b.scatter(v.observed, v.predicted, c=np.where(v.error.abs() > 15, red, blue), s=28, ec="white", lw=0.5)
+b.scatter(
+    v.observed, v.predicted, c=np.where(v.error.abs() > 15, red, blue), s=28, ec="white", lw=0.5
+)
 b.set(
     xlabel="Observed tariff load factor (%)",
     ylabel="Held-out prediction (%)",
@@ -506,7 +521,11 @@ b.set(
 b.set_aspect("equal")
 b.set_title("B   Spatially held-out estimates", loc="left")
 b.grid(lw=0.6, color=grid)
-for name, offset in [("TRALORG", (-30, 12)), ("GLEN APP", (0, 16)), ("HALSARY WIND FARM", (7, -15))]:
+for name, offset in [
+    ("TRALORG", (-30, 12)),
+    ("GLEN APP", (0, 16)),
+    ("HALSARY WIND FARM", (7, -15)),
+]:
     u = v.loc[v.neso == name].iloc[0]
     b.annotate(
         name.split(" WIND")[0].title(),

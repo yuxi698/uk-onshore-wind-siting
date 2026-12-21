@@ -2,12 +2,12 @@
 
 import geopandas as gpd
 import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+from config import BNG, DL, X0, X1, Y0, Y1
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-from config import BNG, DL, X0, X1, Y0, Y1  # noqa: E402
 
 # categorical hues (max three on a map), text inks, neutrals
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
@@ -71,9 +71,18 @@ def base_map(ax, countries, sea=True, edge="#b5b5b5", face=LAND, lw=0.4):
 def scale_bar(ax, km=100, x=0.06, y=0.035):
     x0 = X0 + x * (X1 - X0)
     y0 = Y0 + y * (Y1 - Y0)
-    ax.plot([x0, x0 + km * 1000], [y0, y0], color=INK, linewidth=1.8, solid_capstyle="butt", zorder=30)
+    ax.plot(
+        [x0, x0 + km * 1000], [y0, y0], color=INK, linewidth=1.8, solid_capstyle="butt", zorder=30
+    )
     ax.text(
-        x0 + km * 500, y0 + 9_000, f"{km} km", ha="center", va="bottom", fontsize=8, color=INK, zorder=30
+        x0 + km * 500,
+        y0 + 9_000,
+        f"{km} km",
+        ha="center",
+        va="bottom",
+        fontsize=8,
+        color=INK,
+        zorder=30,
     )
 
 

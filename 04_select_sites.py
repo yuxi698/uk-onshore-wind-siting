@@ -58,7 +58,9 @@ SU = np.load(OUT / "suitability.npz", allow_pickle=True)
 schemes = {str(n): SU[f"s{i}"] for i, n in enumerate(SU["names"])}
 base = schemes["AHP (base case)"]
 admin = gpd.read_file(DL / "ne_admin1_uk.gpkg").to_crs(BNG)
-hv = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(BNG)
+hv = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
+    BNG
+)
 hv["kv"] = (
     hv.voltage.fillna("0")
     .str.split(";")
@@ -122,14 +124,14 @@ def describe(chosen_sites, s):
 quality = site_quality(base)
 chosen = pick(quality)
 sites, masks = describe(chosen, base)
-gpd.GeoDataFrame(sites, geometry=gpd.points_from_xy(sites.x, sites.y), crs=BNG).to_crs(4326).to_file(
-    OUT / "sites.geojson", driver="GeoJSON"
-)
+gpd.GeoDataFrame(sites, geometry=gpd.points_from_xy(sites.x, sites.y), crs=BNG).to_crs(
+    4326
+).to_file(OUT / "sites.geojson", driver="GeoJSON")
 np.savez_compressed(OUT / "site_footprints.npz", masks=np.array(masks), quality=quality)
 print(
-    sites.drop(columns=["x", "y", "row", "col"] + [c for c in sites if c.startswith("score_")]).to_string(
-        index=False
-    )
+    sites.drop(
+        columns=["x", "y", "row", "col"] + [c for c in sites if c.startswith("score_")]
+    ).to_string(index=False)
 )
 print("sites per nation:", sites.nation.value_counts().to_dict())
 print("sites per region:", sites.region.value_counts().to_dict())

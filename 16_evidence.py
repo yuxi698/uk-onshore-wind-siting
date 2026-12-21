@@ -66,10 +66,10 @@ def evaluate(t):
     t["capex_m"] = 848 + t.route_km * 2.08
     t["gen_gwh"] = 4380 * t.cf
     t["rev_m"] = t.gen_gwh * 0.07224
-    _, n, l = value(t)
+    _, n, lcoe = value(t)
     assert abs(n - t.node_npv).max() < 1e-5
-    t["lcoe"] = l
-    t["break_cf"] = t.cf * l / 72.24
+    t["lcoe"] = lcoe
+    t["break_cf"] = t.cf * lcoe / 72.24
     t["route_limit"] = t.route_km + t.node_npv / 2.08
     t["long_npv"] = value(t, route=1.5)[1]
     t["tail_npv"] = value(t, yr=20)[1]
@@ -134,7 +134,11 @@ for variant in ["cf", "cf_A", "cf_C"]:
 y = pd.read_csv(OUT / "baseline" / "policies.csv").iloc[:3]
 g = pd.DataFrame(
     [
-        dict(label=k, T=z.gen_gwh.sum() / 1000, S=z.loc[z.nation == "Scotland", "gen_gwh"].sum() / 1000)
+        dict(
+            label=k,
+            T=z.gen_gwh.sum() / 1000,
+            S=z.loc[z.nation == "Scotland", "gen_gwh"].sum() / 1000,
+        )
         for k, z in [("N", t), ("P", old)]
     ]
     + [dict(label=v.case, T=v.energy_twh, S=v.output_scot) for v in y.itertuples()]
@@ -259,7 +263,8 @@ beta = brentq(lambda alpha: forecast(train, alpha).mean() - null, 0.3, 3)
 eng["predicted"] = forecast(eng, beta)
 eng["null"] = null
 eng["fleet"] = np.mean(
-    [100 * fleet_cf(v, 10, fleet_class(eng.turbine.to_numpy()), 1.098) for v in speed(eng).T], axis=0
+    [100 * fleet_cf(v, 10, fleet_class(eng.turbine.to_numpy()), 1.098) for v in speed(eng).T],
+    axis=0,
 )
 eng["block"] = (eng.east // 100000) * 100 + eng.north // 100000
 eng.to_csv(q / "english.csv", index=False)
@@ -292,7 +297,9 @@ h = gain.groupby(eng.block).agg(["sum", "size"]).to_numpy()
 idx = np.random.default_rng(42).integers(0, len(h), size=(10000, len(h)))
 num, den = h[idx].sum(axis=1).T
 pcts = np.quantile(num / den, [0.025, 0.975])
-pd.Series(dict(blocks=len(h), gain=gain.mean(), low=pcts[0], high=pcts[1])).to_csv(q / "bootstrap.csv")
+pd.Series(dict(blocks=len(h), gain=gain.mean(), low=pcts[0], high=pcts[1])).to_csv(
+    q / "bootstrap.csv"
+)
 
 # Transfer the signed English discrepancy only as a stress. It is not a bias correction for new designs.
 eng["national"] = 25.0
@@ -314,7 +321,9 @@ fixed = (
 )
 num, den = fixed[idx].sum(axis=1).T
 print(
-    "National benchmark", abs(eng.national - eng.observed).mean(), np.quantile(num / den, [0.025, 0.975])
+    "National benchmark",
+    abs(eng.national - eng.observed).mean(),
+    np.quantile(num / den, [0.025, 0.975]),
 )
 pd.DataFrame(
     [

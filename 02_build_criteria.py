@@ -139,7 +139,9 @@ def burn(geoms, all_touched=True, transform=T, shape=SHAPE):
 
 def share_of_cell(geoms):
     """Share of every 1 km cell covered by the polygons (rasterised at 200 m, then averaged)."""
-    fine = burn(geoms, all_touched=False, transform=from_origin(X0, Y1, 200, 200), shape=(NY * 5, NX * 5))
+    fine = burn(
+        geoms, all_touched=False, transform=from_origin(X0, Y1, 200, 200), shape=(NY * 5, NX * 5)
+    )
     return fine.reshape(NY, 5, NX, 5).mean(axis=(1, 3)).astype("float32")
 
 
@@ -179,7 +181,9 @@ print(
 )
 
 # ------------------------------------------------------------------ wind: three variants, each a list of mean-speed fields
-ws = xr.open_dataset(PROVIDED / "wind_speed_5km.nc", engine="h5netcdf")["wind_speed_baseline_median"]
+ws = xr.open_dataset(PROVIDED / "wind_speed_5km.nc", engine="h5netcdf")[
+    "wind_speed_baseline_median"
+]
 src_t = from_origin(float(ws.x[0]) - 2500, float(ws.y[0]) + 2500, 5000, 5000)
 seasons = []
 for s in ws.season.values:
@@ -244,9 +248,9 @@ for v, (fields, ref) in WIND.items():
     raw_cf = float(np.average(modelled(1.0), weights=mw))
     beta = brentq(lambda sc: np.average(modelled(sc), weights=mw) - OBSERVED_FLEET_CF, 0.3, 3.0)
     hub = np.mean([to_height(f, ref, NEW_HUB) for f in fields], axis=0) * beta
-    cf = np.mean([capacity_factor(to_height(f, ref, NEW_HUB) * beta) for f in fields], axis=0).astype(
-        "float32"
-    )
+    cf = np.mean(
+        [capacity_factor(to_height(f, ref, NEW_HUB) * beta) for f in fields], axis=0
+    ).astype("float32")
     W[v] = dict(hub=hub.astype("float32"), cf=cf)
     cal_rows.append(
         dict(
@@ -324,9 +328,9 @@ pop5 = ndimage.convolve(pop, disk(5), mode="constant")
 print("population on grid: %.1f million" % (pop.sum() / 1e6))
 
 # ------------------------------------------------------------------ grid, roads, aerodromes
-lines = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
-    BNG
-)
+lines = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 lines["kv"] = (
     lines.voltage.fillna("0")
     .str.split(";")
@@ -334,7 +338,10 @@ lines["kv"] = (
     / 1000
 )
 hv = lines[lines.kv >= GRID_MIN_KV]
-print("transmission lines ≥%d kV: %d segments, %.0f km" % (GRID_MIN_KV, len(hv), hv.length.sum() / 1000))
+print(
+    "transmission lines ≥%d kV: %d segments, %.0f km"
+    % (GRID_MIN_KV, len(hv), hv.length.sum() / 1000)
+)
 d_grid = dist_km(burn(hv.geometry))
 roads = pyogrio.read_dataframe(DL / "ne_roads_uk.gpkg").to_crs(BNG)
 d_road = dist_km(burn(roads.geometry))
@@ -378,7 +385,9 @@ ex = repd[
     & repd.x.notna()
     & repd.mw.notna()
 ]
-radius = np.sqrt(ex.mw / WIND_DENSITY / np.pi) * 1000 + 1000  # footprint radius plus a 1 km separation
+radius = (
+    np.sqrt(ex.mw / WIND_DENSITY / np.pi) * 1000 + 1000
+)  # footprint radius plus a 1 km separation
 existing = burn(
     gpd.GeoSeries(gpd.points_from_xy(ex.x, ex.y), crs=BNG).buffer(radius.values), all_touched=False
 ).astype(bool)
@@ -415,7 +424,9 @@ for i, (name, m) in enumerate(C.items(), start=1):
             constraint=name,
             km2=int(m.sum()),
             share_of_land_pct=round(100 * m.sum() / land.sum(), 1),
-            only_this_km2=int((m & ~np.any([x & land for k, x in C.items() if k != name], axis=0)).sum()),
+            only_this_km2=int(
+                (m & ~np.any([x & land for k, x in C.items() if k != name], axis=0)).sum()
+            ),
         )
     )
 excluded = land & ~avail
@@ -496,7 +507,11 @@ np.savez_compressed(
     **{f"{key}_{v}": W[v][key] for v in W for key in ("cf", "hub", "avail", "s_wind")},
 )
 (TAB / "02_names.txt").write_text(
-    "nations=" + "|".join(nation_names) + "\nregions=" + "|".join(region_names) + f"\nmain_wind={MAIN}",
+    "nations="
+    + "|".join(nation_names)
+    + "\nregions="
+    + "|".join(region_names)
+    + f"\nmain_wind={MAIN}",
     encoding="utf-8",
 )
 
@@ -533,7 +548,8 @@ ax2 = fig.add_axes([0.52, 0.47, 0.46, 0.48])
 ax2.axis("off")
 ax2.legend(
     handles=[
-        Patch(facecolor=cols[i], edgecolor="#b5b5b5", linewidth=0.4, label=n) for i, n in enumerate(names)
+        Patch(facecolor=cols[i], edgecolor="#b5b5b5", linewidth=0.4, label=n)
+        for i, n in enumerate(names)
     ],
     loc="upper left",
     frameon=False,
@@ -588,7 +604,9 @@ for ax, (k, f) in zip(axes.ravel(), FACTORS.items()):
         landcover="Area-weighted score",
         road="Major road (km)",
     )[k]
-    ax.set_xlabel(f"{unit}\n{f['worst']:,g} to {f['best']:,g}", fontsize=6.8, color=INK2, labelpad=3)
+    ax.set_xlabel(
+        f"{unit}\n{f['worst']:,g} to {f['best']:,g}", fontsize=6.8, color=INK2, labelpad=3
+    )
 axl = axes.ravel()[-1]
 axl.axis("off")
 cax = axl.inset_axes([0.08, 0.55, 0.84, 0.06])
@@ -620,7 +638,9 @@ for j, v in enumerate("ABC"):
         fontweight="bold",
         loc="left",
     )
-    ax.set_xlabel(f"wind-speed multiplier {cal.wind_speed_multiplier[j]:.2f}", fontsize=7.5, color=INK2)
+    ax.set_xlabel(
+        f"wind-speed multiplier {cal.wind_speed_multiplier[j]:.2f}", fontsize=7.5, color=INK2
+    )
 cax = fig.add_axes([0.02, 0.045, 0.60, 0.02])
 cb = fig.colorbar(im, cax=cax, orientation="horizontal")
 cb.set_label("Calibrated net capacity factor of the modern turbine (%)", fontsize=8)

@@ -1,149 +1,193 @@
-"""Use settlement dates to compare delivery at peak demand and coincident losses.
+"""Compare wind and solar at peak demand and stress the Scottish export boundary.
 
-The solar series is an embedded-fleet proxy. The SCOTEX experiment assumes
-non-compensated spill and fixed network flows, not endogenous redispatch.
+Energy is measured in TWh, costs in GBP/MWh and cash flows in GBP millions.
+Each hourly wind value covers two consecutive half-hour settlement periods.
 """
 
-from config import OUT, ROOT
 import numpy as np
 import pandas as pd
 
-q = OUT / "comparison"
-q.mkdir(exist_ok=True)
-t = pd.read_csv(OUT / "recommended/portfolio.csv")
-z = np.load(OUT / "evidence/profiles.npz")
-dates = pd.date_range(pd.Timestamp(z["utc"][0], tz="UTC"), periods=17520, freq="30min")
-j = (
-    pd.read_csv(ROOT / "settlement.csv", parse_dates=["utc"])
-    .set_index("utc")
-    .loc[dates]
-    .reset_index()
-)
-d = pd.read_csv(ROOT / "neso_2025.csv")
-assert sorted(d.groupby("SETTLEMENT_DATE").size().unique()) == [46, 48, 50]
-df = j.merge(
-    d,
-    left_on=["SettlementDate", "SettlementPeriod"],
-    right_on=["SETTLEMENT_DATE", "SETTLEMENT_PERIOD"],
-    validate="one_to_one",
-    how="inner",
-    sort=False,
-)
-assert len(df) == 17520 and pd.DatetimeIndex(df.utc).equals(dates)
-mw = np.repeat(z["net"], 2, axis=0)
-assert np.allclose(mw.sum(0) / 2000, t.gen_gwh)
-wind = mw.sum(1)
-sun = (df.EMBEDDED_SOLAR_GENERATION / df.EMBEDDED_SOLAR_CAPACITY).to_numpy()
-nd = df.ND.to_numpy()
-gross = nd + df.EMBEDDED_SOLAR_GENERATION.to_numpy() + df.EMBEDDED_WIND_GENERATION.to_numpy()
-mix = pd.DataFrame(dict(wind=wind / 10000, solar=sun, net=nd, adjusted=gross), index=dates)
-out = []
-for name, frame in [
-    ("half_hour", mix),
-    ("winter_day", mix.resample("D").mean().loc[lambda x: x.index.month.isin([12, 1, 2])]),
-]:
-    for load in ["net", "adjusted"]:
-        for fraction in [1, 0.1, 0.05, 0.01]:
-            n = int(np.ceil(len(frame) * fraction))
-            peak = frame.nlargest(n, load)
-            out.append(
-                dict(
-                    scale=name,
-                    load=load,
-                    share=fraction,
-                    n=n,
-                    threshold_mw=peak[load].min(),
-                    wind=peak.wind.mean(),
-                    solar=peak.solar.mean(),
-                    wind_p05=peak.wind.quantile(0.05),
-                    both_low=((peak.wind < 0.1) & (peak.solar < 0.1)).mean(),
-                )
-            )
-tab = pd.DataFrame(out)
-tab.to_csv(q / "peak.csv", index=False)
-print(tab.round(4).to_string(index=False))
-# Compare timing at the same annual output and the same price index.
-# 2030 generic costs are simple DESNZ Annex A inputs, in real 2024 GBP per MWh.
-prices = df.Price.to_numpy()
-traded = df.Volume.to_numpy() > 0
-assert np.isfinite(prices[traded]).all()
-nominal = prices[traded].mean()
-lcoe = np.average(t.lcoe, weights=t.gen_gwh)
-study = wind.sum() / 2e6
-rows = []
-for label, profile, cost in [("portfolio", wind / 10000, lcoe), ("solar_proxy", sun, 60)]:
-    factor = profile.mean()
-    ratio = np.average(prices[traded], weights=profile[traded]) / nominal
-    rows.append(
-        dict(
-            series=label,
-            profile_cf=factor,
-            gw_for_same_energy=study / (8.76 * factor),
-            lcoe=cost,
-            capture_ratio=ratio,
-            value=72.24 * ratio,
-            margin=72.24 * ratio - cost,
-            required_mean=cost / ratio,
+from config import OUT, ROOT
+
+PERIODS = 365 * 48
+WIND_MW = 10_000
+BENCHMARK = 72.24
+SOLAR_LCOE = 60.0
+ANNUITY = (1 - 1.076**-25) / 0.076
+UNCONSTRAINED = -1  # Historical CSV convention for the control row.
+
+
+def align_periods(portfolio):
+    """Join by local settlement day and period, preserving UTC order across clock changes."""
+    with np.load(OUT / "evidence/profiles.npz") as profiles:
+        dates = pd.date_range(
+            pd.Timestamp(profiles["utc"][0], tz="UTC"), periods=PERIODS, freq="30min"
+        )
+        wind_mw = np.repeat(profiles["net"], 2, axis=0)
+    market = pd.read_csv(ROOT / "settlement.csv", parse_dates=["utc"]).set_index("utc")
+    demand = pd.read_csv(ROOT / "neso_2025.csv")
+    assert set(demand.groupby("SETTLEMENT_DATE").size()) == {46, 48, 50}
+    periods = (
+        market.loc[dates]
+        .reset_index()
+        .merge(
+            demand,
+            left_on=["SettlementDate", "SettlementPeriod"],
+            right_on=["SETTLEMENT_DATE", "SETTLEMENT_PERIOD"],
+            validate="one_to_one",
+            sort=False,
         )
     )
-table = pd.DataFrame(rows)
-# Timing comparison only. Embedded-fleet CF is distinct from the DESNZ
-# reference project CF (12%). There is no cost curve for a new solar fleet.
-high = mix.nlargest(876, "adjusted")
-table["peak_05_gw"] = table.gw_for_same_energy * high[["wind", "solar"]].mean().to_numpy()
-table["equal_energy_shortfall_m"] = -table.margin * study
-table["reference_lcoe"] = [58.0, 60.0]
-table["reference_margin"] = table.value - table.reference_lcoe
-table["reference_solar_gw"] = [np.nan, study / (8.76 * 0.12)]
-assert np.allclose(table.peak_05_gw, [4.43115, 2.56394], atol=0.0001)
-assert (
-    abs(table.equal_energy_shortfall_m.iloc[0] - table.equal_energy_shortfall_m.iloc[1] - 98.0316)
-    < 0.001
-)
-table.to_csv(q / "technology.csv", index=False)
-print(table.round(4))
-# Apply the two risks to the same MWh before annualising. Zero-volume and
-# incomplete grid intervals are left out of every row, including the control.
-ok = traded & df.Limit_MW.notna().to_numpy() & df.Flow_MW.notna().to_numpy()
-price = prices[ok] * 72.24 / prices[ok].mean()
-x = wind[ok]
-gap = (df.Limit_MW - df.Flow_MW).to_numpy()[ok]
-A = (1 - 1.076**-25) / 0.076
-test = []
-for name, mask in [
-    ("Scotland", t.nation.eq("Scotland")),
-    ("Eccles included", t.nation.eq("Scotland") | t.station.eq("Eccles")),
-]:
-    north = mw[ok][:, mask].sum(axis=1)
-    for headroom in [-1, 0, 1000, 2000, 4000]:
-        spill = (
-            np.zeros_like(x)
-            if headroom < 0
-            else np.maximum(0.5 * north - np.maximum(gap + headroom, 0), 0)
-        )
-        y = x - spill
-        sales = study * price.dot(y) / x.sum()
-        flat = study * 72.24 * y.sum() / x.sum()
-        revenue0 = study * 72.24
-        test.append(
+    assert pd.DatetimeIndex(periods.utc).equals(dates)
+    assert np.allclose(wind_mw.sum(axis=0) / 2000, portfolio.gen_gwh)
+    return periods, wind_mw
+
+
+def demand_profiles(periods, wind_mw):
+    """Add embedded output back to national demand before ranking peak periods."""
+    solar = periods.EMBEDDED_SOLAR_GENERATION
+    gross = periods.ND + solar + periods.EMBEDDED_WIND_GENERATION
+    return pd.DataFrame(
+        {
+            "wind": wind_mw.sum(axis=1) / WIND_MW,
+            "solar": (solar / periods.EMBEDDED_SOLAR_CAPACITY).to_numpy(),
+            "net": periods.ND.to_numpy(),
+            "adjusted": gross.to_numpy(),
+        },
+        index=pd.DatetimeIndex(periods.utc),
+    )
+
+
+def peak_comparison(profiles):
+    daily = profiles.resample("D").mean()
+    winter = daily[daily.index.month.isin([12, 1, 2])]
+    rows = []
+    for scale, frame in [("half_hour", profiles), ("winter_day", winter)]:
+        for load in ("net", "adjusted"):
+            for share in (1, 0.1, 0.05, 0.01):
+                peak = frame.nlargest(int(np.ceil(len(frame) * share)), load)
+                rows.append(
+                    dict(
+                        scale=scale,
+                        load=load,
+                        share=share,
+                        n=len(peak),
+                        threshold_mw=peak[load].min(),
+                        wind=peak.wind.mean(),
+                        solar=peak.solar.mean(),
+                        wind_p05=peak.wind.quantile(0.05),
+                        both_low=((peak.wind < 0.1) & (peak.solar < 0.1)).mean(),
+                    )
+                )
+    return pd.DataFrame(rows)
+
+
+def equal_energy(portfolio, profiles, prices, traded, energy_twh):
+    """Scale embedded solar to annual wind energy. Keep the DESNZ reference case separate."""
+    mean_price = prices[traded].mean()
+    wind_lcoe = np.average(portfolio.lcoe, weights=portfolio.gen_gwh)
+    rows = []
+    for label, profile, cost in [
+        ("portfolio", profiles.wind.to_numpy(), wind_lcoe),
+        ("solar_proxy", profiles.solar.to_numpy(), SOLAR_LCOE),
+    ]:
+        factor = profile.mean()
+        ratio = np.average(prices[traded], weights=profile[traded]) / mean_price
+        rows.append(
             dict(
-                group=name,
-                extra_mw=headroom,
-                n=len(y),
-                delivered_twh=study * y.sum() / x.sum(),
-                loss_pct=100 * spill.sum() / x.sum(),
-                capture=np.average(price, weights=y),
-                spill_price=np.average(price, weights=spill) if spill.sum() else np.nan,
-                annual_m=sales,
-                fixed_m=t.node_npv.sum() + (flat - revenue0) * A,
-                merchant_m=t.node_npv.sum() + (sales - revenue0) * A,
-                interaction_m=study * A * spill.dot(72.24 - price) / x.sum(),
+                series=label,
+                profile_cf=factor,
+                gw_for_same_energy=energy_twh / (8.76 * factor),
+                lcoe=cost,
+                capture_ratio=ratio,
+                value=BENCHMARK * ratio,
+                margin=BENCHMARK * ratio - cost,
+                required_mean=cost / ratio,
             )
         )
-joint = pd.DataFrame(test)
-joint.to_csv(q / "joint.csv", index=False)
-assert np.allclose(
-    joint.merchant_m,
-    joint.fixed_m + joint.merchant_m.iloc[0] - t.node_npv.sum() + joint.interaction_m,
-)
-print(joint.round(3).to_string(index=False))
+    table = pd.DataFrame(rows)
+    peak = profiles.nlargest(int(np.ceil(0.05 * len(profiles))), "adjusted")
+    table["peak_05_gw"] = table.gw_for_same_energy * peak[["wind", "solar"]].mean().to_numpy()
+    table["equal_energy_shortfall_m"] = -table.margin * energy_twh
+    # DESNZ 2030 generic costs in 2024 GBP/MWh. Reference solar capacity factor is 12%.
+    table["reference_lcoe"] = [58.0, SOLAR_LCOE]
+    table["reference_margin"] = table.value - table.reference_lcoe
+    table["reference_solar_gw"] = [np.nan, energy_twh / (8.76 * 0.12)]
+    assert np.allclose(table.peak_05_gw, [4.43115, 2.56394], atol=0.0001)
+    wind_gap, solar_gap = table.equal_energy_shortfall_m
+    assert abs(wind_gap - solar_gap - 98.0316) < 0.001
+    return table
+
+
+def joint_stress(portfolio, periods, wind_mw, prices, traded, energy_twh):
+    """Price only delivered energy. Every case uses the same complete settlement periods."""
+    complete = traded & periods[["Limit_MW", "Flow_MW"]].notna().all(axis=1).to_numpy()
+    price = prices[complete] * BENCHMARK / prices[complete].mean()
+    generated = wind_mw.sum(axis=1)[complete]
+    gap = (periods.Limit_MW - periods.Flow_MW).to_numpy()[complete]
+    baseline_npv = portfolio.node_npv.sum()
+    baseline_revenue = energy_twh * BENCHMARK
+    scottish = portfolio.nation.eq("Scotland")
+    rows = []
+    for group, mask in [
+        ("Scotland", scottish),
+        ("Eccles included", scottish | portfolio.station.eq("Eccles")),
+    ]:
+        northern = wind_mw[complete][:, mask].sum(axis=1)
+        for extra_mw in (UNCONSTRAINED, 0, 1000, 2000, 4000):
+            # Existing flows are fixed. Half of the northern output seeks export.
+            if extra_mw == UNCONSTRAINED:
+                spill = np.zeros_like(generated)
+            else:
+                available = np.maximum(gap + extra_mw, 0)
+                spill = np.maximum(0.5 * northern - available, 0)
+            delivered = generated - spill
+            sales = energy_twh * price.dot(delivered) / generated.sum()
+            flat = baseline_revenue * delivered.sum() / generated.sum()
+            rows.append(
+                dict(
+                    group=group,
+                    extra_mw=extra_mw,
+                    n=len(delivered),
+                    delivered_twh=energy_twh * delivered.sum() / generated.sum(),
+                    loss_pct=100 * spill.sum() / generated.sum(),
+                    capture=np.average(price, weights=delivered),
+                    spill_price=np.average(price, weights=spill) if spill.sum() else np.nan,
+                    annual_m=sales,
+                    fixed_m=baseline_npv + (flat - baseline_revenue) * ANNUITY,
+                    merchant_m=baseline_npv + (sales - baseline_revenue) * ANNUITY,
+                    interaction_m=energy_twh
+                    * ANNUITY
+                    * spill.dot(BENCHMARK - price)
+                    / generated.sum(),
+                )
+            )
+    joint = pd.DataFrame(rows)
+    assert np.allclose(
+        joint.merchant_m,
+        joint.fixed_m + joint.merchant_m.iloc[0] - baseline_npv + joint.interaction_m,
+    )
+    return joint
+
+
+def main():
+    output = OUT / "comparison"
+    output.mkdir(exist_ok=True)
+    portfolio = pd.read_csv(OUT / "recommended/portfolio.csv")
+    periods, wind_mw = align_periods(portfolio)
+    profiles = demand_profiles(periods, wind_mw)
+    prices = periods.Price.to_numpy()
+    traded = periods.Volume.to_numpy() > 0
+    assert np.isfinite(prices[traded]).all()
+    energy_twh = wind_mw.sum(axis=1).sum() / 2e6
+    for name, results in [
+        ("peak", peak_comparison(profiles)),
+        ("technology", equal_energy(portfolio, profiles, prices, traded, energy_twh)),
+        ("joint", joint_stress(portfolio, periods, wind_mw, prices, traded, energy_twh)),
+    ]:
+        results.to_csv(output / f"{name}.csv", index=False)
+        print(results.round(4).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

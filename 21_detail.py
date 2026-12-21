@@ -108,14 +108,23 @@ for j, i in enumerate([3, 19]):
     a.set_title(r.site + "   " + r.area, loc="left", fontsize=9.5, pad=6)
     a.text(0.05, 0.92, "N ↑", transform=a.transAxes, weight="bold", fontsize=8.2)
     bar(a, x - 9.8, y - 9.5, 5)
-    a.text(0.5, -0.10, f"Min. spacing  {spacing:.0f} m", transform=a.transAxes, ha="center", fontsize=9)
+    a.text(
+        0.5, -0.10, f"Min. spacing  {spacing:.0f} m", transform=a.transAxes, ha="center", fontsize=9
+    )
 a = fig.add_axes([0.752, 0.155, 0.229, 0.74])
 labs = ["Zone cap 6", "Zone cap 5", "Zone cap 4", "700 m grid", "Index ≥3.25", "One per GSP"]
 n = (
     pd.read_csv(p / "certificates.csv")
     .set_index("case")
     .loc[
-        ["recommended", "five_positive", "four_positive", "wider_positive", "higher_score", "single"],
+        [
+            "recommended",
+            "five_positive",
+            "four_positive",
+            "wider_positive",
+            "higher_score",
+            "single",
+        ],
         "count",
     ]
     .tolist()
@@ -153,7 +162,9 @@ cash = pd.read_csv(q / "price_sites.csv")
 v = np.array([cash.node_npv.sum(), cash["tail"].sum(), cash.merchant.sum()]) / 1e3
 b.barh(np.arange(3), v, color=[blue, teal, red], height=0.47)
 b.axvline(0, color=grey, lw=0.8)
-for i, (name, u) in enumerate(zip(["Fixed benchmark", "20 years fixed", "Full market exposure"], v)):
+for i, (name, u) in enumerate(
+    zip(["Fixed benchmark", "20 years fixed", "Full market exposure"], v)
+):
     b.text(
         -0.05 if u > 0 else 0.04,
         i,
@@ -172,7 +183,9 @@ for i, (name, u) in enumerate(zip(["Fixed benchmark", "20 years fixed", "Full ma
         color="white",
         weight="bold",
     )
-b.set(xlim=(-2.0, 2.02), ylim=(2.57, -0.58), yticks=[], xlabel="NPV (£bn)", xticks=[-2, -1, 0, 1, 2])
+b.set(
+    xlim=(-2.0, 2.02), ylim=(2.57, -0.58), yticks=[], xlabel="NPV (£bn)", xticks=[-2, -1, 0, 1, 2]
+)
 b.set_title("B   Same mean price, different timing", loc="left", fontsize=9.7)
 b.grid(axis="x", color=grid, lw=0.55)
 save(fig, "fig10_market")
@@ -212,7 +225,12 @@ j = np.arange(1, 13)
 a.fill_between(j, g[0.25], g[0.75], fc="#c3e0f0", label="Middle 50%")
 a.plot(j, g[0.5], c=blue, marker="o", ms=3.8, label="Median")
 a.axhline(0, c=red, ls="--", lw=0.9)
-a.set(xticks=j, xticklabels=list("JFMAMJJASOND"), ylabel="Limit less scheduled flow (GW)", xlabel="2025")
+a.set(
+    xticks=j,
+    xticklabels=list("JFMAMJJASOND"),
+    ylabel="Limit less scheduled flow (GW)",
+    xlabel="2025",
+)
 a.legend(loc="lower left", ncols=2, fontsize=8)
 a.set_title("A   Day-ahead Scottish export margin", loc="left", fontsize=9.6)
 v = pd.read_csv(q / "boundary.csv")

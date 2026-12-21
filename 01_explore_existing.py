@@ -35,6 +35,10 @@ from style import (
     scale_bar,
     setup_style,
 )
+from libpysal.weights import w_subset
+from esda.moran import Moran_Local
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 
 sys.stdout.reconfigure(encoding="utf-8")
 setup_style()
@@ -90,7 +94,9 @@ allren = repd[
         ]
     )
 ]
-tech = allren.groupby("Technology Type").mw.agg(["count", "sum"]).sort_values("sum", ascending=False)
+tech = (
+    allren.groupby("Technology Type").mw.agg(["count", "sum"]).sort_values("sum", ascending=False)
+)
 print(
     "Operational onshore renewable capacity in REPD by technology (MW):\n",
     tech.round(0).head(8).to_string(),
@@ -101,9 +107,9 @@ stats["tech_share_pct"] = (100 * tech["sum"] / tech["sum"].sum()).round(1).head(
 by = on.pivot_table(index="Country", columns="status", values="mw", aggfunc="sum", fill_value=0)[
     list(COL)
 ]
-by_n = on.pivot_table(index="Country", columns="status", values="mw", aggfunc="count", fill_value=0)[
-    list(COL)
-]
+by_n = on.pivot_table(
+    index="Country", columns="status", values="mw", aggfunc="count", fill_value=0
+)[list(COL)]
 by.loc["UK"] = by.sum()
 by_n.loc["UK"] = by_n.sum()
 summary = by.round(0).add_suffix(" (MW)").join(by_n.add_suffix(" (n)"))
@@ -114,7 +120,9 @@ op = on[on.status == "Operational"]
 land_km2 = countries.set_index("country").area / 1e6
 stats["onshore_operational_gw"] = round(op.mw.sum() / 1000, 2)
 stats["onshore_operational_sites"] = int(len(op))
-stats["onshore_under_construction_gw"] = round(on[on.status == "Under construction"].mw.sum() / 1000, 2)
+stats["onshore_under_construction_gw"] = round(
+    on[on.status == "Under construction"].mw.sum() / 1000, 2
+)
 stats["onshore_planned_gw"] = round(on[on.status == "Planned"].mw.sum() / 1000, 2)
 stats["offshore_operational_gw"] = round(off[off.status == "Operational"].mw.sum() / 1000, 2)
 stats["share_of_operational_capacity_pct"] = (
@@ -165,7 +173,6 @@ on_land = (
 )
 w = lat2W(*H.shape, rook=False)
 keep = np.flatnonzero(on_land)
-from libpysal.weights import w_subset  # noqa: E402
 
 ws = w_subset(w, keep.tolist())
 ws.transform = "r"
@@ -180,7 +187,9 @@ if (PROVIDED / "wind_speed_5km.nc").is_file():
         "wind_speed_baseline_median"
     ].mean("season")
     at_sites = wind.sel(
-        x=xr.DataArray(op.x.values, dims="p"), y=xr.DataArray(op.y.values, dims="p"), method="nearest"
+        x=xr.DataArray(op.x.values, dims="p"),
+        y=xr.DataArray(op.y.values, dims="p"),
+        method="nearest",
     ).values
     ok = ~np.isnan(at_sites)
     stats["wind10m_capacity_weighted_at_sites"] = round(
@@ -190,11 +199,14 @@ if (PROVIDED / "wind_speed_5km.nc").is_file():
     stats["share_capacity_in_top_quartile_wind_pct"] = round(
         100
         * float(
-            op.mw.values[ok][at_sites[ok] >= float(wind.quantile(0.75))].sum() / op.mw.values[ok].sum()
+            op.mw.values[ok][at_sites[ok] >= float(wind.quantile(0.75))].sum()
+            / op.mw.values[ok].sum()
         ),
         1,
     )
-(TAB / "01_existing_stats.json").write_text(json.dumps(stats, indent=1, default=str), encoding="utf-8")
+(TAB / "01_existing_stats.json").write_text(
+    json.dumps(stats, indent=1, default=str), encoding="utf-8"
+)
 print(json.dumps(stats, indent=1, default=str))
 
 # ------------------------------------------------------------------ Figure 1: status map
@@ -210,7 +222,14 @@ def size(mw):
 for st in ("Planned", "Under construction", "Operational"):
     s = shown[shown.status == st].sort_values("mw", ascending=False)
     ax.scatter(
-        s.x, s.y, s=size(s.mw), color=COL[st], alpha=0.75, edgecolor="white", linewidth=0.35, zorder=3
+        s.x,
+        s.y,
+        s=size(s.mw),
+        color=COL[st],
+        alpha=0.75,
+        edgecolor="white",
+        linewidth=0.35,
+        zorder=3,
     )
 scale_bar(ax)
 h = [
@@ -359,12 +378,11 @@ for ax, sub, title in ((axes[0], on, "Onshore wind"), (axes[1], off, "Offshore w
 scale_bar(axes[0])
 
 # third panel: local Moran's I (LISA) of operational onshore capacity on the 25 km grid used for the global statistic
-from esda.moran import Moran_Local  # noqa: E402
-from matplotlib.colors import ListedColormap  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
 
 lisa = Moran_Local(H.ravel()[keep], ws, permutations=999, seed=1)
-klass = np.zeros(H.size, int)  # 0 = sea, 1 = not significant, 2 = high-high, 3 = low-low, 4 = outlier
+klass = np.zeros(
+    H.size, int
+)  # 0 = sea, 1 = not significant, 2 = high-high, 3 = low-low, 4 = outlier
 klass[keep] = 1
 sig = (lisa.p_sim < 0.05) & (np.asarray([ws.cardinalities[a] for a in ws.id_order]) > 0)
 print("Moran cells, isolated cells, included MW", len(keep), len(ws.islands), H.ravel()[keep].sum())
@@ -376,7 +394,9 @@ stats["lisa_low_low_cells"] = int((klass == 3).sum())
 stats["lisa_share_of_capacity_in_high_high_pct"] = round(
     100 * float(H.ravel()[klass == 2].sum() / H.sum()), 1
 )
-(TAB / "01_existing_stats.json").write_text(json.dumps(stats, indent=1, default=str), encoding="utf-8")
+(TAB / "01_existing_stats.json").write_text(
+    json.dumps(stats, indent=1, default=str), encoding="utf-8"
+)
 print(
     "LISA: %d high-high cells hold %.0f%% of operational capacity; %d low-low cells"
     % (

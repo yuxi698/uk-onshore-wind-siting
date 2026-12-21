@@ -19,6 +19,7 @@ from rasterio.transform import from_origin
 
 from config import BNG, CELL, FIG, NX, NY, OUT, TAB, X0, Y1
 from style import INK, INK2, SEA, bar_axes, base_map, load_countries, plt, scale_bar, setup_style
+from matplotlib.patches import Patch
 
 sys.stdout.reconfigure(encoding="utf-8")
 setup_style()
@@ -87,7 +88,9 @@ def ahp(upper, keys):
 
 A, w, w_eig, lam, ci, cr = ahp(UPPER, KEYS)
 pd.DataFrame(A, index=LABELS, columns=LABELS).round(3).to_csv(TAB / "03_ahp_matrix.csv")
-wt = pd.DataFrame(dict(factor=LABELS, key=KEYS, weight=w.round(4), weight_eigenvector=w_eig.round(4)))
+wt = pd.DataFrame(
+    dict(factor=LABELS, key=KEYS, weight=w.round(4), weight_eigenvector=w_eig.round(4))
+)
 wt.to_csv(TAB / "03_ahp_weights.csv", index=False)
 print(pd.DataFrame(A, index=KEYS, columns=KEYS).round(2).to_string())
 print(wt.to_string(index=False))
@@ -95,7 +98,8 @@ print(
     f"lambda_max {lam:.3f}  CI {ci:.4f}  CR {cr:.4f}  ({'consistent' if cr <= 0.10 else 'NOT consistent'}: threshold 0.10)"
 )
 (TAB / "03_ahp_consistency.txt").write_text(
-    f"lambda_max={lam:.4f}\nCI={ci:.4f}\nRI={RANDOM_INDEX[len(KEYS)]}\nCR={cr:.4f}\n", encoding="utf-8"
+    f"lambda_max={lam:.4f}\nCI={ci:.4f}\nRI={RANDOM_INDEX[len(KEYS)]}\nCR={cr:.4f}\n",
+    encoding="utf-8",
 )
 
 # alternative weightings for the sensitivity test in step 4
@@ -145,7 +149,9 @@ with rasterio.open(
 # suitability classes
 BINS = [1, 2.5, 3.0, 3.5, 4.0, 5.01]
 NAMES = ["Low (<2.5)", "Moderate (2.5–3.0)", "Good (3.0–3.5)", "High (3.5–4.0)", "Very high (≥4.0)"]
-nation_names = (TAB / "02_names.txt").read_text(encoding="utf-8").splitlines()[0].split("=")[1].split("|")
+nation_names = (
+    (TAB / "02_names.txt").read_text(encoding="utf-8").splitlines()[0].split("=")[1].split("|")
+)
 rows = []
 for i, nm in enumerate(NAMES):
     m = (base >= BINS[i]) & (base < BINS[i + 1])
@@ -199,7 +205,6 @@ base_map(ax, countries, face="none", edge="#8f8f8f", lw=0.3)
 scale_bar(ax)
 axl = fig.add_axes([0.53, 0.58, 0.45, 0.36])
 axl.axis("off")
-from matplotlib.patches import Patch  # noqa: E402
 
 axl.legend(
     handles=[Patch(facecolor=c, label=n) for c, n in zip(cols[::-1], NAMES[::-1])]

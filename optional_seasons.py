@@ -2,7 +2,10 @@
 
 from pathlib import Path
 import sys
-import numpy as np, pandas as pd, xarray as xr, rasterio
+import numpy as np
+import pandas as pd
+import xarray as xr
+import rasterio
 from scipy import ndimage
 from rasterio.transform import from_origin
 from rasterio.warp import reproject, Resampling
@@ -19,7 +22,9 @@ def fill_nearest(a):
     return a[tuple(idx)]
 
 
-ws = xr.open_dataset(PROVIDED / "wind_speed_5km.nc", engine="h5netcdf")["wind_speed_baseline_median"]
+ws = xr.open_dataset(PROVIDED / "wind_speed_5km.nc", engine="h5netcdf")[
+    "wind_speed_baseline_median"
+]
 src_t = from_origin(float(ws.x[0]) - 2500, float(ws.y[0]) + 2500, 5000, 5000)
 seasons = []
 for s in ws.season.values:

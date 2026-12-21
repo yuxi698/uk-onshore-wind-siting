@@ -16,9 +16,9 @@ setup_style()
 scores = np.load(OUT / "suitability.npz")["s0"]
 q = np.load(OUT / "site_footprints.npz")["quality"]
 sites = pd.read_csv(TAB / "04_sites.csv")
-lines = pyogrio.read_dataframe(PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]).to_crs(
-    BNG
-)
+lines = pyogrio.read_dataframe(
+    PROVIDED / "uk_transmission_lines.geojson", columns=["voltage"]
+).to_crs(BNG)
 kv = (
     lines.voltage.fillna("0")
     .str.split(";")

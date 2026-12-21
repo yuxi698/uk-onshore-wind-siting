@@ -8,6 +8,8 @@ import importlib
 import numpy as np
 import pandas as pd
 from config import TAB, OUT
+from matplotlib import pyplot as plt
+from matplotlib.patches import Rectangle, Patch
 
 a = importlib.import_module("15_portfolios")
 a.q = OUT / "robustness"
@@ -78,8 +80,6 @@ print(pd.DataFrame(results).to_string(index=False))
 
 # Trace the changes by unique catalogue ID. Rows in a new solution are ordered
 # geographically, so a site label alone would not establish a match.
-from matplotlib import pyplot as plt
-from matplotlib.patches import Rectangle, Patch
 
 alt = pd.read_csv(a.q / "social.csv")
 old = portfolio[~portfolio.id.isin(alt.id)].copy()
