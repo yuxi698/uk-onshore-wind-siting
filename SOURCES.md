@@ -100,8 +100,3 @@ python optional_roadlinks.py OPEN_ROADS_SHAPEFILE_ZIP
 ~~~
 
 LOCAL_EXTRACTS should contain pcdom.csv (P002), the extracted Scottish postcode shapefile under ps/, the Scottish GeoPackage at scot/SPA_SCOTLAND.gpkg, and engspa.geojson (Natural England layer 0, EPSG:27700, fields SPA_NAME, SPA_CODE and OBJECTID, maxAllowableOffset 5, ordered by OBJECTID). Export the first 13 columns of the JNCC SPA interest features worksheet from row 4 including headers as UTF-8 interests.csv. Source versions and geometry precision matter. Outputs go into outputs/spatial_check and outputs/road_check. These scripts use separate source archives. Keep all raw files and caches outside a public repository.
-
-## Assistance
-
-The student supplied the research plan. OpenAI Codex assisted with data collection, coding, testing, interpretation, maps, writing and typesetting.
-

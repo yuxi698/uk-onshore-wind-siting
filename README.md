@@ -118,6 +118,6 @@ The optimisation certificate covers the finite initial catalogue. Post-allocatio
 * **node_npv** is the GSP benchmark in £m. The field **npv** in the full portfolio table is the line-only diagnostic. In portfolios.csv the aggregate NPV is in £bn. **km2** is distance in km to the nearest GSP within 2 km of a qualifying line. **route_km** includes the route allowance.
 * Capacity factors are fractions. Annual output is in GWh. LCOE is £/MWh. The financial model uses 500 MW per project. Each layout represents 119 machines at 4.2 MW, or 499.8 MW.
 * For flat cell ID i, row = i // 660 and column = i % 660. British National Grid cell centres in metres are 1,000 × (column + 0.5) east and 1,230,000 − 1,000 × (row + 0.5) north. Site east/north fields are in km. Layout x/y fields are in metres.
-* The December 2026 input snapshot contains aggregated land indicators. Inputs, assistance and reproduction limits are documented in [SOURCES.md](SOURCES.md). Supported by National Energy SO Open Data.
+* The December 2026 input snapshot contains aggregated land indicators. Inputs and reproduction limits are documented in [SOURCES.md](SOURCES.md). Supported by National Energy SO Open Data.
 
 
