@@ -86,10 +86,10 @@ The two connection assumptions explain why the first shortlist has four or five 
 | Report item | File relative to the project root | What to check |
 |---|---|---|
 | Appendix B.1 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
-| Table 3 | `outputs/recommended/portfolios.csv` | Filter `case` to GSP. C, P and N have 15, 19 and 20 positive projects. |
+| Table 5 | `outputs/recommended/portfolios.csv` | Filter `case` to GSP. C, P and N have 15, 19 and 20 positive projects. |
 | Figure 6 and Appendix C | `sites.csv` | Match N01–N20 against `outputs/recommended/portfolio.csv`. |
 | Section 4.5 | `outputs/evidence/layout.csv` | Each footprint contains 119 revised positions. |
-| Section 4.7 | `outputs/recommended/simulation.csv` | Select series `difference` and scale 30 for the paired 69% result. |
+| Appendix D.2 | `outputs/recommended/simulation.csv` | Select series `difference` and scale 30 for the paired 69% result. |
 | Table A5 | `outputs/comparison/ageing.csv` | The final row gives the annual decline at break-even. |
 | Tables D4 and D5 | `verify_d6.py` and `results/rules.csv` | The script prints Table D4. The file gives Table D5 before rounding. |
 | Appendix D.6, three prices | `results/three_prices.csv` | Under scenario `asymmetric` all twenty NPVs are positive. N02 is lowest at £9.48m. |
