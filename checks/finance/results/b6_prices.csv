@@ -1,0 +1,7 @@
+grouping,contract_prices,lowest_mean_gbp_mwh,within_72_24
+"Scottish sites, as reported",1,75.5,no
+"Scottish sites, as reported",2,72.705,no
+"Scottish sites, as reported",3,71.565,yes
+Sites connected north of B6,1,75.5,no
+Sites connected north of B6,2,73.058,no
+Sites connected north of B6,3,71.87,yes
