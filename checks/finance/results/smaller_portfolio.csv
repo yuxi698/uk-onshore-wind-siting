@@ -1,0 +1,14 @@
+id,zone,station,node_npv,stress_m
+0,Scotland (north),Thurso,158.2843258486,158.2843258486
+22053,Scotland (north),Inverness,23.1705563649,23.1705563649
+11101,Scotland (north),Keith,118.6279618446,118.6279618446
+225,Scotland (south),Cockenzie,249.1843606402,249.1843606402
+22378,Scotland (south),Kaimes,190.6666494474,190.6666494474
+22422,Scotland (south),Currie,240.7210252270,240.7210252270
+15115,Scotland (south),Ayr,79.4391932693,79.4391932693
+4925,Scotland (south),Ayr,97.7456120597,97.7456120597
+27221,Scotland (south),Coylton,95.6284837030,95.6284837030
+23398,North East (England),Eccles,77.2094661648,21.8708735517
+24225,North East (England),Eccles,63.3201963487,7.9816037356
+17341,Yorkshire and The Humber,Osbaldwick,76.4814784824,21.1428858694
+28014,Yorkshire and The Humber,Creyke Beck,65.6402572373,10.3016646243
