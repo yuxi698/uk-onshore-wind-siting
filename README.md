@@ -28,6 +28,12 @@ The weakest project has a £4.46m margin at the footprint mean and £1.47m under
 
 The full-market case leaves an annual gap of £115.50m across the portfolio or £138.90m if each project must break even separately. The calculation discounts constant annual payments at 7.6% over 25 years. In **outputs/evidence/support.csv**, years_paid is the duration of the hypothetical payment, with 25 years of generation in every case. The rate per MWh uses total portfolio generation even for the separate rule. Actual support payments would depend on the contract terms and future market prices.
 
+## Unpaid curtailment and contract prices
+
+With market prices in years 21–25 and a 0.5% unpaid loss at every site, the portfolio keeps £1.29bn of NPV while N16, N17 and N18 fall below zero. A higher contract price at Creyke Beck and Osbaldwick, offset by a lower price elsewhere, makes all twenty positive. If Scottish losses rise to 5%, no two price levels cover every project at a delivered mean of £72.24/MWh. Three do. These prices are fitted to the stress itself and do not forecast an auction.
+
+Run `python verify_d6.py` from the project root to repeat the tests. It needs only the standard library and `sites.csv`. [Method and tables](results/README.md).
+
 ## Existing wind capacity
 
 [Map of onshore projects by stage](register.png) · [Matched density maps](density.png) · [Project coordinates and capacities](onshore.csv)
@@ -75,12 +81,16 @@ The two connection assumptions explain why the first shortlist has four or five 
 
 | Report item | File relative to the project root | What to check |
 |---|---|---|
-| Section 4.4 and Appendix B.2 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
+| Section 4.4 and Appendix B.1 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
 | Table 3 | `outputs/recommended/portfolios.csv` | Filter `case` to GSP. C, P and N have 15, 19 and 20 positive projects. |
 | Figure 6 and Appendix C | `sites.csv` | Match N01–N20 against `outputs/recommended/portfolio.csv`. |
 | Section 4.5 | `outputs/evidence/layout.csv` | Each footprint contains 119 revised positions. |
 | Section 4.7 | `outputs/recommended/simulation.csv` | Select series `difference` and scale 30 for the paired 69% result. |
 | Table A5 | `outputs/comparison/ageing.csv` | The final row gives the annual decline at break-even. |
+| Tables D4 and D5 | `verify_d6.py` and `results/rules.csv` | The script prints Table D4. The file gives Table D5 before rounding. |
+| Appendix D.6, three prices | `results/three_prices.csv` | Under scenario `asymmetric` all twenty NPVs are positive. N02 is lowest at £9.48m. |
+
+Figure labels in this guide follow the archive file names. In the report dated 25 December 2026, Figures A1, A2, B2 and E1 are archive plots A3, A4, B4 and A1. Archive plots B2, B3, D1, D2, E2, E3 and F2 are not reproduced there. The archive folder **initial** holds the tables from **outputs/baseline**.
 
 Use `python -m unittest -v test_study` for small, independent examples before running the study. The full `python run.py --check` command calls the subject-specific checks in `verify_run.py`. It compares rounded public values with fresh outputs. These checks expect the published assumptions. Keep any changes to inputs in a separate experiment directory.
 
