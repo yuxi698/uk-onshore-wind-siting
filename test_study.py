@@ -12,12 +12,11 @@ import pandas as pd
 import run
 
 delivery = importlib.import_module("25_delivery")
-planning = importlib.import_module("26_planning")
 
 
 class PipelineTests(unittest.TestCase):
     def test_default_stages(self):
-        self.assertEqual(len(run.STAGES), 26)
+        self.assertEqual(len(run.STAGES), 25)
         self.assertEqual(run.stage_path(run.STAGES[-1]).name, "29_contract.py")
         self.assertEqual(run.stage_path(15).name, "15_portfolios.py")
         self.assertNotIn(2, run.STAGES)
@@ -34,43 +33,6 @@ class PipelineTests(unittest.TestCase):
             (Path(temp) / "inputs.zip").write_bytes(b"unexpected content")
             with self.assertRaisesRegex(ValueError, "inputs.zip"):
                 run.prepare_inputs()
-
-
-class PlanningTests(unittest.TestCase):
-    def setUp(self):
-        data = pd.DataFrame(
-            {
-                "id": range(6),
-                "country": "England",
-                "mw": [1, 20, 25, 25, 5, 0.99],
-                "submitted": "2015-01-01",
-                "granted": ["2018-01-01", None, "2018-01-02", "2016-05-01", None, None],
-                "refused": [None, "2016-01-02", None, "2016-05-01", None, None],
-                "appeal_granted": [None, "2016-02-01", None, None, "2016-03-03", None],
-                "appeal_refused": None,
-            }
-        )
-        for field in ["submitted", *planning.OUTCOMES]:
-            data[field] = pd.to_datetime(data[field])
-        self.records = planning.classify_applications(data)
-
-    def test_capacity_and_three_year_limits_are_inclusive(self):
-        self.assertEqual(list(self.records.id), [0, 1, 2, 3, 4])
-        self.assertEqual(self.records.loc[1, "band"], "20 or more")
-        self.assertTrue(self.records.loc[0, "first_grant"])
-        self.assertFalse(self.records.loc[2, "any_grant"])
-
-    def test_appeal_and_tied_dates(self):
-        self.assertTrue(self.records.loc[1, "first_refusal"])
-        self.assertTrue(self.records.loc[1, "appealed_success"])
-        self.assertFalse(self.records.loc[3, "recorded"])
-        self.assertFalse(self.records.loc[4, "recorded"])
-        self.assertTrue(self.records.loc[4, "any_grant"])
-
-    def test_different_denominators(self):
-        summary = planning.summary(self.records, ["country"]).loc["England"]
-        self.assertEqual(summary.share, 1 / 2)
-        self.assertEqual(summary.all_submissions_share, 4 / 5)
 
 
 class ElectricityTests(unittest.TestCase):

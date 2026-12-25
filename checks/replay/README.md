@@ -2,7 +2,7 @@
 
 ## Reproduction
 
-Use the dependencies in the [wind study](https://github.com/yuxi698/uk-onshore-wind-siting) at commit [7bd3a6c](https://github.com/yuxi698/uk-onshore-wind-siting/tree/7bd3a6c9eeee3e74c7e543faab67ff891ac44188). Keep this directory at `checks/replay/` under the repository root. Run `python checks/replay/replay.py` from that root. Alternatively run from this directory with `python replay.py --root /path/to/uk-onshore-wind-siting --out /path/to/results`. No online requests or prior GIS run are required. Keep Python assertions enabled.
+Use the dependencies in `requirements.txt`. Run `python checks/replay/replay.py` from the repository root. Alternatively run from this directory with `python replay.py --root /path/to/uk-onshore-wind-siting --out /path/to/results`. No online requests or prior GIS run are required. Keep Python assertions enabled.
 
 The script reads the existing `sites.csv`, `hourly.npz`, `settlement.csv`, `inputs.zip` and `reference.zip`. It uses the archived recommended portfolio and final layout, together with the E-141/4200 power curve. It rebuilds 36 directional wake sectors including cross-project interactions, applies the 500 MW cap and verifies all 20 published 2025 capture prices to within £0.00001/MWh.
 
