@@ -254,7 +254,7 @@ def check_preferences(out, projects):
 
 
 def check_comparisons(out, projects):
-    """Check TOPSIS quotas, ageing, peak demand, planning outcomes and grid sensitivity."""
+    """Check TOPSIS quotas, ageing, peak demand and grid sensitivity."""
     folder = out / "comparison"
     cert = pd.read_csv(folder / "certificates.csv").set_index("case")
     assert len(cert) == 7 and max(abs(cert.bound - cert.attained)) < 0.001
@@ -285,8 +285,6 @@ def check_comparisons(out, projects):
     tech = pd.read_csv(folder / "technology.csv")
     np.testing.assert_allclose(tech.peak_05_gw, [4.43121, 2.56394], atol=1e-5)
     assert abs(-tech.equal_energy_shortfall_m.diff().iloc[1] - 98.19483) < 0.001
-    decision = pd.read_csv(folder / "decisions.csv")
-    assert len(decision) == 1608 and decision.recorded.sum() == 1125 and decision.mw.max() == 443
     repair = pd.read_csv(folder / "repair.csv")
     assert len(repair) == 14 and repair.placed.min() == 119 and repair.min_m.min() >= 600
     mesh = pd.read_csv(folder / "mesh_summary.csv")

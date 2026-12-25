@@ -1,6 +1,6 @@
 # Can a ranking rule exclude a viable 10 GW portfolio?
 
-Use Python with NumPy, SciPy and pandas. No GIS installation, live network connection or prior pipeline run is needed. From the top of [the archived repository](https://github.com/yuxi698/uk-onshore-wind-siting/tree/7bd3a6c9eeee3e74c7e543faab67ff891ac44188), run the following command after extracting the supplement.
+Use Python with NumPy, SciPy and pandas. No GIS installation, live network connection or prior pipeline run is needed. From the repository root, run the following command.
 
 ```sh
 python checks/rank_limits/check_rank_limits.py
