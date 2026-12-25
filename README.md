@@ -34,6 +34,10 @@ With market prices in years 21–25 and a 0.5% unpaid loss at every site, the po
 
 Run `python verify_d6.py` from the project root to repeat the tests. It needs only the standard library and `sites.csv`. [Method and tables](results/README.md).
 
+## Further tests
+
+[Four additional checks](checks/EXTENSIONS.md) cover connected high-scoring land, ranking thresholds, land shared by every feasible portfolio, and the same contract prices in 2023 and 2024. They run on the archived inputs from the project root. Each folder under `checks/` holds its script, results and source credits.
+
 ## Existing wind capacity
 
 [Map of onshore projects by stage](register.png) · [Matched density maps](density.png) · [Project coordinates and capacities](onshore.csv)
@@ -81,7 +85,7 @@ The two connection assumptions explain why the first shortlist has four or five 
 
 | Report item | File relative to the project root | What to check |
 |---|---|---|
-| Section 4.4 and Appendix B.1 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
+| Appendix B.1 | `outputs/final/original.csv` | Compare `npv` and `node_npv` for C20 in £m. |
 | Table 3 | `outputs/recommended/portfolios.csv` | Filter `case` to GSP. C, P and N have 15, 19 and 20 positive projects. |
 | Figure 6 and Appendix C | `sites.csv` | Match N01–N20 against `outputs/recommended/portfolio.csv`. |
 | Section 4.5 | `outputs/evidence/layout.csv` | Each footprint contains 119 revised positions. |

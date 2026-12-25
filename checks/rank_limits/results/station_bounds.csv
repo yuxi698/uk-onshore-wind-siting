@@ -1,0 +1,20 @@
+key,zone,station,variants,centres,diameter_km,station_bound
+0,East (England),Walpole (_A),237,81,12.041594578792296,1
+1,East Midlands (England),Bicker Fen,33,11,4.0,1
+2,North East (England),Blyth 66kV,87,37,8.94427190999916,1
+3,North East (England),Eccles,1739,605,37.73592452822641,2
+4,North East (England),Fourstones,621,208,17.204650534085253,1
+5,North West (England),Harker,362,148,15.811388300841896,1
+6,Scotland (north),Inverness,33,11,4.242640687119285,1
+7,Scotland (north),Keith,243,81,12.36931687685298,1
+8,Scotland (north),Thurso,72,24,5.385164807134504,1
+9,Scotland (south),Ayr,732,256,59.0592922409336,2
+10,Scotland (south),Bathgate,24,8,8.94427190999916,1
+11,Scotland (south),Cockenzie,34,13,23.853720883753127,2
+12,Scotland (south),Coylton,452,155,63.00793600809346,2
+13,Scotland (south),Currie,577,193,18.681541692269406,1
+14,Scotland (south),Eccles,1309,446,33.83784863137726,2
+15,Scotland (south),Hunterston Farm,3,1,0.0,1
+16,Scotland (south),Kaimes,317,107,18.601075237738275,1
+17,Yorkshire and The Humber,Creyke Beck,1205,426,38.07886552931954,2
+18,Yorkshire and The Humber,Osbaldwick,871,313,25.238858928247925,2
