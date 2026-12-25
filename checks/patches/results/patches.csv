@@ -1,0 +1,5 @@
+patch,country,area_km2,max_contiguous_in_disc_km2,qualifying_centres,best_centre_easting_m,best_centre_northing_m,nearest_C,nearest_C_area,distance_to_C_km,overlap_N
+102,Scotland,104,104,24,318500,960500,C02,Highland,1.00000,N01(100)
+761,Scotland,137,121,73,364500,656500,C01,Scottish Borders,4.24264,
+780,Scotland,114,111,33,311500,656500,C03,Scottish Borders,1.41421,N06(94)
+1019,England,127,127,98,401500,577500,C04,Northumberland,2.23607,N11(80)

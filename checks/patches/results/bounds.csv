@@ -1,0 +1,5 @@
+cell_min,km2,area_bound,edge_patches,edge_largest,edge_patches_ge100,edge_bound,corner_bound
+3.25000,10724,107,2247,375,13,17,27
+3.50000,4697,46,1259,137,4,4,7
+3.75000,1885,18,591,99,0,0,1
+4.00000,654,6,250,36,0,0,0
