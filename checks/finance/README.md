@@ -1,17 +1,18 @@
 # Financial checks for 20 onshore wind projects
 
-Prepared with OpenAI Codex for BENV0093. These supplementary checks read the archived data without modifying the project. Extract the folder into a checkout of [the study repository](https://github.com/yuxi698/uk-onshore-wind-siting) or supply the checkout separately. The input data and original model remain in that repository.
+Prepared with OpenAI Codex for BENV0093. These supplementary checks read the archived data without modifying the project.
 
-## Reproduce both checks
+## Reproduce the checks
 
-From the root of the study repository, run
+From the repository root, run
 
 ```sh
 python -B checks/finance/check_shortfalls.py . --out rerun/shortfalls
 python -B checks/finance/check_payback.py . --out rerun/payback
+python -B checks/finance/check_b6.py . --out rerun/b6
 ```
 
-The results in `results/` are the reference outputs. The payback calculation uses only the Python standard library. The shortfall calculation requires NumPy, pandas, SciPy and the existing `checks/rank_limits/check_rank_limits.py`. Keep the default floating-point precision. Run times depend on the computer.
+The results in `results/` are the reference outputs. The payback and B6 calculations use only the Python standard library. The shortfall calculation requires NumPy, pandas, SciPy and the existing `checks/rank_limits/check_rank_limits.py`. Keep the default floating-point precision. Run times depend on the computer.
 
 ## Where each result appears
 
@@ -22,9 +23,7 @@ The results in `results/` are the reference outputs. The payback calculation use
 | 5 | stages.csv | Annual deficits by proposed survey phase, before any pooling. |
 | E.4 | portfolios.csv and weakest_k.csv | Site-level cash shortfalls, catalogue IDs and all eleven upper bounds. |
 | E.4 | local_counterexample.csv | Apply a loss at Eccles only to test the scope of the claim. |
-
-The new input and stress tables shift the original report table numbers. Screening criteria now appear in Table 2, real financial assumptions in Table 3, and the initial, exchange and proposed portfolios in Table 5. Any reference to the earlier financial comparison as Table 3 in the project documentation points to Table 5 in this revision.
-
+| D.3 and D.6 | b6_limits.csv and b6_prices.csv | Compare Scottish sites with all sites connected north of B6. |
 
 ## What changes the decision?
 
@@ -46,6 +45,10 @@ The comparison assumes a fixed £72.24/MWh for 25 years, real discounting at 7.6
 3. Sort the 11 English baseline NPVs from smallest to largest. Let S(k) be the sum of the k smallest, with S(0) = 0. The proposed plan attains the upper bound for every k from 1 to 11. See results/weakest_k.csv.
 4. For any common NPV loss t per English project, the total discounted shortfall equals max over k of [k × t − S(k)]. The maximising k includes exactly the projects with negative post-stress NPV, up to ties at zero. Maximising all S(k) therefore minimises the total shortfall for every t. Each lost capacity-factor percentage point reduces each English NPV by £34.963m. Scottish NPVs are unaffected and positive throughout.
 5. At the unrounded E.4 stress, the relaxed set admits at most three profitable English projects. The alternative attains three alongside nine Scottish sites. It maximises English NPV at that count, and minimises shortfalls among those plans. The original Scottish component is optimal given the reported B.6 baseline optimum. Every admissible Scottish component in a full portfolio could accompany the original English sites, as the script verifies from distances and station assignments.
+
+## Which side of the B6 boundary?
+
+N07 and N08 stand in Northumberland but connect at Eccles, on the Scottish side of B6. The report groups its curtailment stress by country and then adds these two sites. With 0.5% lost elsewhere, the fixed-price portfolio breaks even at 13.73% unpaid loss across the nine Scottish sites, or 11.49% across all eleven sites connected north of B6. At 5% loss across the wider group, the three contract prices in D.6 leave N08 £12.33m short. Three refitted prices still cover all twenty sites, at a delivered mean of £71.870/MWh. Two would need £73.058/MWh, above the £72.24/MWh benchmark.
 
 ## Where the result stops
 
