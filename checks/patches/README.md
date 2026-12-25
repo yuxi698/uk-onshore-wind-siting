@@ -19,3 +19,4 @@ The counts impose no turbine layout, grid access, profitability, jurisdiction or
 - `centres.csv` lists all qualifying centres with the size of the relevant connected component inside their 10 km disc. Surrounding land can belong to other components.
 - `cells.csv` lists the centres of all cells in the four large patches at the 3.5 threshold.
 
+Input sources and licences follow SOURCES.md in the repository.

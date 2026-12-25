@@ -22,6 +22,7 @@ Each test orders the same pool by descending score, then ascending catalogue ID.
 4. Full portfolios in `ahp_witness.csv` and `topsis_witness.csv` attain those lower bounds. The script checks disjoint cells, centre distances, regional limits, station limits and positive NPVs. Removing the last variant leaves nineteen feasible projects. In `thresholds.csv` the first quotas for twenty are 8,509 for AHP and 8,716 for TOPSIS. The latter allows nineteen throughout the gap because the archived strict TOPSIS allocation already provides nineteen at 7,281. Use the quota or unrounded scores for replication.
 5. The greatest minimum squared centre distance across the eleven groups is 405 square kilometres. Requiring more than 20.125 km eliminates all eleven. The archived strict TOPSIS allocation still supplies nineteen profitable sites with centre spacing above 20.39 km and all AHP scores above three. These are sensitivity results for this discrete catalogue. Centre distance is a project-selection rule and does not measure turbine clearance or site safety.
 
+
 ## Counts between the two endpoints
 
 Run `python checks/rank_limits/strict.py` from the repository root to reproduce the interval starting at 7,281 admitted variants. This optional extension uses the same source files. The archived strict allocations already reach all five bounds outside the East of England and Yorkshire and The Humber. Those five zones therefore account for fifteen projects. Walpole supplies the first candidate in the East of England. In Yorkshire, every triple must combine two mutually compatible choices at one GSP with a single choice at the other. The calculation checks both possible directions and uses the earliest entry of a complete quartet from the main test.
@@ -50,4 +51,4 @@ Run `python checks/rank_limits/floors.py` from the repository root. It takes abo
 | 3.20 | 7,706 | 18 | |
 | 3.25 | 7,281 | 17 | |
 
-The same twenty sites stay optimal up to 3.09. The results apply to this finite catalogue.  assisted with this check.
+The same twenty sites stay optimal up to 3.09. The results apply to this finite catalogue. 

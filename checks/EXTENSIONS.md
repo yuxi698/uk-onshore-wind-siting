@@ -31,3 +31,4 @@ Each script rewrites results inside its own directory. Use the module notes for 
 
 The 3.5 screen applies to each cell in the fragmentation test. For the baseline study a footprint needs a mean of at least 3.0. Rank tests begin with 8,951 otherwise admissible variants. The shared-land result uses the 8,895 that pass the baseline AHP floor. Redesigns explicitly relax membership in that catalogue. All results concern modelled screening decisions.
 
+See [source notes](../SOURCES.md) and the individual directories for attribution.

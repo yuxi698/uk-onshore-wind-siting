@@ -14,4 +14,3 @@ Appendix C assumes initial investment in year zero and 25 equal years of output 
 - `payback_years.csv` gives the portfolio cash flows and number of sites with nonnegative cumulative balances at each year-end. Column names ending in `_m` denote millions of pounds.
 
 Simple payback is 10.11 years. With year-end receipts the undiscounted balance first turns positive in year 11. Discounting moves that point to year 20, when the portfolio has recovered its investment by £10.97m but only seven sites have done so individually. Years 21–25 contribute £1,652.01m of the £1,662.98m portfolio NPV (99.34%), including decommissioning.
-

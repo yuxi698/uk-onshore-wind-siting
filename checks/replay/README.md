@@ -26,6 +26,8 @@ The output `results/annual.csv` summarises all scenarios and `results/site_year.
 
 The extra capacity threshold in MW is the minimum associated with a non-negative NPV for every project under frozen prices. In export rows it is blank when even unrestricted Scottish exports fail. It is inapplicable in proportional-loss rows. A strictly positive NPV defines a profitable site.
 
+The two earlier years test transfer of the fitted 2025 specification retrospectively. Their annual yields are simulated. These are conditional comparisons and give no probability of future success.
+
 ## Annual energy and timing
 
 Use `results/attribution.csv` for the controls in E.6. In the Scottish stress case take each site's discounted revenue before deducting costs and multiply it by the ratio of target to original annual MWh. This accounting exercise keeps all capture prices fixed. In `portfolio_total` one multiplier restores portfolio energy to 30.807606 TWh. In `each_site` separate multipliers restore the site's reference energy. The label `observed_weather` indicates simulated generation based on historical reanalysis. These tests do not alter the actual weather data. The separate `timing_only` simulation re-fits the output scale before applying the capacity cap, which can shift capture prices slightly.

@@ -20,4 +20,4 @@ The model discounts costs at 7.6% for 25 years. The first 20 years have a contra
 
 In each scenario the adjustment restores a delivered mean of £72.24/MWh. This controls for total payments within that scenario and uses its realised generation. The frozen columns show the alternative of applying the original price levels without adjustment. Displayed prices are rounded in the PDF. The calculations use unrounded levels. Positive means NPV strictly above zero.
 
-7 of the report.
+These tests reuse the selected sites and assumed yields. They do not verify physical connection rights, actual auction participation, future curtailment or subsidy expenditure.

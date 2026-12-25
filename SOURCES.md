@@ -40,7 +40,7 @@ Generation XLSX   0a27cee9813da0550ec98178d4295d438dcde2acbfaff9817881e1be190d7f
 
 ## Scope of the estimates
 
-The model uses maximum permitted generation under fixed assumptions before network loss, then tests losses separately. The national monetary values are scenario estimates in 2024 pounds with a 2023 line proxy. Plant finance uses published DESNZ assumptions and the [Mott MacDonald transmission comparison, p. 53](https://www.theiet.org/media/axwkktkb/100110238_001-rev-j-electricity-transmission-costs-and-characteristics_final-full.pdf). The higher route cost sensitivity and price tail are analyst assumptions. Ground-truth surveys and connection offers are unavailable.
+The model uses maximum permitted generation under fixed assumptions before network loss, then tests losses separately. The national monetary values are scenario estimates in 2024 pounds with a 2023 line proxy. Plant finance uses published DESNZ assumptions and the [Mott MacDonald transmission comparison, p. 43](https://www.theiet.org/media/axwkktkb/100110238_001-rev-j-electricity-transmission-costs-and-characteristics_final-full.pdf). The higher route cost sensitivity and price tail are analyst assumptions. Ground-truth surveys and connection offers are unavailable.
 
 ## National data credits
 
