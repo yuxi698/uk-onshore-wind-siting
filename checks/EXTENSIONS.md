@@ -8,6 +8,7 @@ From the project root, keep `inputs.zip`, `reference.zip`, `exposure.csv`, `site
 python checks/patches/patches.py
 python checks/rank_limits/check_rank_limits.py
 python checks/rank_limits/strict.py
+python checks/rank_limits/floors.py
 python checks/spatial/land.py
 python checks/replay/replay.py
 ```
@@ -18,6 +19,7 @@ Each script rewrites results inside its own directory. Use the module notes for 
 |---|---|---|
 | Figure 5 | How much high-scoring land forms usable sites? | [Land patches](patches/README.md), especially `bounds.csv` |
 | A.7 and Table A4 | Which method first admits twenty profitable projects? | [Rank limits](rank_limits/README.md), especially `steps.csv` and `thresholds.csv` |
+| Section 4.2 and A.7 | When does a suitability floor start to cost money or capacity? | [Rank limits](rank_limits/README.md) and `floors.csv` |
 | Figure 6C, A.6 and B.6 | Which cells recur in every catalogue portfolio? Can local changes avoid them? | [Shared land](spatial/README.md) and `site_summary.csv` |
 | E.6 | Do the same prices work in other wind and market years? | [Annual replay](replay/README.md) and `attribution.csv` |
 

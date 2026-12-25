@@ -37,3 +37,19 @@ Run `python checks/rank_limits/strict.py` from the repository root to reproduce 
 | 8,716–8,951 | 20 | 20 |
 
 `strict.csv` gives the first admissible triple and the Walpole entry point. `steps.csv` supplies the lower endpoints for each plateau. `step_witnesses.csv` verifies the intermediate allocations, and the full-size witnesses come from the main test. The bounds apply to the archived finite catalogue and the stated zone and station limits.
+
+## Where the suitability floor starts to bind
+
+Run `python checks/rank_limits/floors.py` from the repository root. It takes about a minute. For each mean AHP floor it solves the twenty-site allocation on the archived pool with the same zone, station and spacing limits. When twenty projects cannot fit it reports the largest feasible number, and `npv_m` is blank because that solution does not maximise value.
+
+| Floor | Variants | Projects | NPV, £m |
+|---:|---:|---:|---:|
+| none to 3.09 | 8,951 to 8,671 | 20 | 1,662.978 |
+| 3.10 | 8,599 | 20 | 1,662.316 |
+| 3.11 | 8,527 | 20 | 1,659.888 |
+| 3.12 | 8,428 | 19 | |
+| 3.15 | 8,061 | 19 | |
+| 3.20 | 7,706 | 18 | |
+| 3.25 | 7,281 | 17 | |
+
+The same twenty sites stay optimal up to 3.09. The results apply to this finite catalogue. Claude assisted with this check.
